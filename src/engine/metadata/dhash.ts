@@ -4,17 +4,19 @@ export type PixelSource = {
   height: number;
 };
 
+export type PerceptualHash = {
+  /** Hash of the image as-is. */
+  hash: string;
+  /** Hash of the horizontally mirrored image. */
+  mirrored: string;
+};
+
 const HASH_WIDTH = 9;
 const HASH_HEIGHT = 8;
 const BIT_WIDTH = HASH_WIDTH - 1;
-const BITS = BIT_WIDTH * HASH_HEIGHT;
 
-/**
- * Perceptual difference hash: average luminance per cell of a 9x8 grid,
- * then one bit per horizontal neighbour pair (left brighter than right).
- * Accepts RGBA pixels, which matches `ImageData` from a canvas.
- */
-export function dHash(pixels: PixelSource): string {
+/** Average luminance per cell of a 9x8 grid (RGBA input, like `ImageData`). */
+function cellAverages(pixels: PixelSource): number[] {
   const { data, width, height } = pixels;
   if (width < 1 || height < 1) {
     throw new RangeError("Pixel source must not be empty");
@@ -42,26 +44,25 @@ export function dHash(pixels: PixelSource): string {
     }
   }
 
-  const bits: number[] = [];
-  for (let y = 0; y < HASH_HEIGHT; y++) {
-    for (let x = 0; x < BIT_WIDTH; x++) {
-      const left = cellAverage(sums, counts, y, x);
-      const right = cellAverage(sums, counts, y, x + 1);
-      bits.push(left > right ? 1 : 0);
-    }
-  }
-
-  return bitsToHex(bits);
+  return sums.map((sum, cell) => (counts[cell] === 0 ? 0 : sum / counts[cell]));
 }
 
-function cellAverage(
-  sums: number[],
-  counts: number[],
-  y: number,
-  x: number,
-): number {
-  const cell = y * HASH_WIDTH + x;
-  return counts[cell] === 0 ? 0 : sums[cell] / counts[cell];
+/**
+ * One bit per horizontal neighbour pair (left brighter than right). With
+ * `mirror`, the same comparison runs over the mirrored row, which is exactly
+ * what hashing the horizontally flipped image would produce - including ties.
+ */
+function bitsOf(cells: number[], mirror: boolean): number[] {
+  const bits: number[] = [];
+  for (let y = 0; y < HASH_HEIGHT; y++) {
+    const row = y * HASH_WIDTH;
+    for (let step = 0; step < BIT_WIDTH; step++) {
+      const left = mirror ? HASH_WIDTH - 1 - step : step;
+      const right = mirror ? left - 1 : left + 1;
+      bits.push(cells[row + left] > cells[row + right] ? 1 : 0);
+    }
+  }
+  return bits;
 }
 
 function bitsToHex(bits: number[]): string {
@@ -77,30 +78,21 @@ function bitsToHex(bits: number[]): string {
   return hex;
 }
 
-function hexToBits(hex: string): number[] {
-  const bits: number[] = [];
-  for (const character of hex.toLowerCase()) {
-    const nibble = Number.parseInt(character, 16);
-    if (Number.isNaN(nibble)) throw new Error(`Invalid hash: ${hex}`);
-    bits.push((nibble >> 3) & 1, (nibble >> 2) & 1, (nibble >> 1) & 1, nibble & 1);
-  }
-  return bits;
+export function dHash(pixels: PixelSource): string {
+  return bitsToHex(bitsOf(cellAverages(pixels), false));
 }
 
-/**
- * Hash a mirrored image would produce: reverse each row and invert it.
- * A horizontal flip reverses the comparison direction, so the gradient
- * bits come out complemented.
- */
-export function flipHash(hash: string): string {
-  const bits = hexToBits(hash);
-  if (bits.length !== BITS) throw new Error(`Invalid hash length: ${hash}`);
-  const flipped: number[] = [];
-  for (let y = 0; y < HASH_HEIGHT; y++) {
-    const row = bits.slice(y * BIT_WIDTH, (y + 1) * BIT_WIDTH).reverse();
-    for (const bit of row) flipped.push(bit === 1 ? 0 : 1);
-  }
-  return bitsToHex(flipped);
+export function mirroredDHash(pixels: PixelSource): string {
+  return bitsToHex(bitsOf(cellAverages(pixels), true));
+}
+
+/** Both orientations, so flips can be compared without guessing from bits. */
+export function dHashPair(pixels: PixelSource): PerceptualHash {
+  const cells = cellAverages(pixels);
+  return {
+    hash: bitsToHex(bitsOf(cells, false)),
+    mirrored: bitsToHex(bitsOf(cells, true)),
+  };
 }
 
 export function hammingDistance(a: string, b: string): number {
@@ -119,16 +111,23 @@ export function hammingDistance(a: string, b: string): number {
   return distance;
 }
 
-/** Distance that also accepts a horizontally flipped image. */
-export function perceptualDistance(a: string, b: string): number {
-  return Math.min(hammingDistance(a, b), hammingDistance(a, flipHash(b)));
+/** Smallest distance across the mirrored orientations. */
+export function perceptualDistance(
+  a: PerceptualHash,
+  b: PerceptualHash,
+): number {
+  return Math.min(
+    hammingDistance(a.hash, b.hash),
+    hammingDistance(a.hash, b.mirrored),
+    hammingDistance(a.mirrored, b.hash),
+  );
 }
 
 export const PERCEPTUAL_DUPLICATE_THRESHOLD = 10;
 
 export function isPerceptualDuplicate(
-  a: string,
-  b: string,
+  a: PerceptualHash,
+  b: PerceptualHash,
   threshold = PERCEPTUAL_DUPLICATE_THRESHOLD,
 ): boolean {
   return perceptualDistance(a, b) <= threshold;

@@ -123,12 +123,12 @@
 | J1 | | done | 8fde624 | 9ebca12 | | |
 | J2 | | done | 8fde624 | 041ff8c | | |
 | J3 | | done | 8fde624 | 9ebca12 | | |
-| J4 | Near-duplicate guard | done | 3be629c | 659ec41 | | Recipe-diff + dHash guard (flip-aware); flags recolors and flips |
+| J4 | Near-duplicate guard | done | 3be629c | 659ec41 | | Recipe-diff + dHash guard (flip-aware); flags recolors and flips; mirror hashing made exact after J9 review |
 | J5 | | done | 8fde624 | 041ff8c | | |
 | J6 | | done | 8fde624 | 041ff8c | | |
 | J7 | | done | 8fde624 | 041ff8c | | |
 | J8 | Read file metadata locally | done | 634465b | d7c9ef1 | | PNG tEXt/iTXt + JPEG EXIF/XMP parsed in browser; files never leave the browser |
-| J9 | | todo | | | | |
+| J9 | Optional BYOK AI | review | 0439356 | | | Four providers, direct browser calls, in-memory keys; independent review fixes applied (Claude CORS header, dHash ties, Gemini key header) |
 | J10 | Embed metadata + sidecar | done | 124a53c | | | CSV + JSON sidecar; metadata embedded in PNG tEXt and JPEG XMP |
 | K1 | | todo | | | | |
 | K2 | | todo | | | | |

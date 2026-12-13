@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 
 import { buildPatternScene } from "@/features/pattern/build-scene";
+import { applyPostProcessing } from "@/lib/export/post";
 import type { Recipe } from "@/recipe/schema";
 import { renderScene } from "@/renderers/canvas";
 
@@ -47,6 +48,11 @@ export function PatternCanvas({
     const scene = buildPatternScene(recipe);
     tileContext.scale(cellW / scene.width, cellH / scene.height);
     renderScene(tileContext, scene);
+    applyPostProcessing(tile, {
+      grain: recipe.post.grain,
+      blur: recipe.post.blur,
+      seed: recipe.seed,
+    });
 
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
     context.clearRect(0, 0, width, height);

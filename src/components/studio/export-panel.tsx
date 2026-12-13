@@ -16,7 +16,13 @@ import { Slider } from "@/components/ui/slider";
 import { checkExport } from "@/config/marketplace";
 import { buildPatternScene } from "@/features/pattern/build-scene";
 import { downloadBlob } from "@/lib/download";
-import { planSize, setJpegDpi, setPngDpi } from "@/lib/export";
+import {
+  applyPostProcessing,
+  planSize,
+  repeatScene,
+  setJpegDpi,
+  setPngDpi,
+} from "@/lib/export";
 import { encodeRecipe } from "@/recipe/codec";
 import { DEFAULT_RECIPE } from "@/recipe/schema";
 import { renderScene } from "@/renderers/canvas";
@@ -38,6 +44,7 @@ export function ExportPanel() {
   const setRecipe = useStudio((state) => state.setRecipe);
   const [format, setFormat] = useState<Format>("png");
   const [longSide, setLongSide] = useState(4000);
+  const [repeats, setRepeats] = useState(1);
   const [quality, setQuality] = useState(92);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -48,21 +55,45 @@ export function ExportPanel() {
 
     try {
       if (format === "svg") {
-        const svg = renderSvg(buildPatternScene(recipe));
+        const svg = renderSvg(
+          repeatScene(buildPatternScene(recipe), repeats),
+        );
         const blob = new Blob([svg], {
           type: "image/svg+xml;charset=utf-8",
         });
         downloadBlob(blob, `microstockguru-${recipe.seed}.svg`);
         setMessage(
-          `${(blob.size / 1024).toFixed(1)} KB · grouped, Illustrator-editable`,
+          `${(blob.size / 1024).toFixed(1)} KB · ${repeats}×${repeats} repeats · grouped, Illustrator-editable`,
         );
         return;
       }
 
       const plan = planSize({
-        width: recipe.tile.w,
-        height: recipe.tile.h,
+        width: recipe.tile.w * repeats,
+        height: recipe.tile.h * repeats,
         longSide,
+      });
+
+      const cellWidth = Math.ceil(plan.width / repeats);
+      const cellHeight = Math.ceil(plan.height / repeats);
+
+      const tile = document.createElement("canvas");
+      tile.width = cellWidth;
+      tile.height = cellHeight;
+      const tileContext = tile.getContext("2d");
+      if (!tileContext) throw new Error("Canvas is unavailable");
+
+      tileContext.save();
+      tileContext.scale(
+        cellWidth / recipe.tile.w,
+        cellHeight / recipe.tile.h,
+      );
+      renderScene(tileContext, buildPatternScene(recipe));
+      tileContext.restore();
+      applyPostProcessing(tile, {
+        grain: recipe.post.grain,
+        blur: recipe.post.blur,
+        seed: recipe.seed,
       });
 
       const canvas = document.createElement("canvas");
@@ -76,10 +107,11 @@ export function ExportPanel() {
         context.fillRect(0, 0, plan.width, plan.height);
       }
 
-      context.save();
-      context.scale(plan.width / recipe.tile.w, plan.height / recipe.tile.h);
-      renderScene(context, buildPatternScene(recipe));
-      context.restore();
+      for (let row = 0; row < repeats; row++) {
+        for (let column = 0; column < repeats; column++) {
+          context.drawImage(tile, column * cellWidth, row * cellHeight);
+        }
+      }
 
       const raw = await new Promise<Blob | null>((resolve) =>
         canvas.toBlob(
@@ -104,7 +136,7 @@ export function ExportPanel() {
 
       downloadBlob(blob, `microstockguru-${recipe.seed}.${format}`);
       setMessage(
-        `${plan.width}×${plan.height} px · ${(blob.size / 1048576).toFixed(2)} MB · ${
+        `${plan.width}×${plan.height} px · ${repeats}×${repeats} repeats · ${(blob.size / 1048576).toFixed(2)} MB · ${
           check.ok ? "Adobe Stock ready" : check.issues.join(" · ")
         }`,
       );
@@ -140,6 +172,25 @@ export function ExportPanel() {
             {option.label}
           </Button>
         ))}
+      </div>
+
+      <div className="space-y-2">
+        <Label className="text-xs">Repeats in file</Label>
+        <Select
+          value={String(repeats)}
+          onValueChange={(value) => setRepeats(Number(value))}
+        >
+          <SelectTrigger aria-label="Repeats in file" className="w-full">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {[1, 2, 3].map((value) => (
+              <SelectItem key={value} value={String(value)}>
+                {value}×{value}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
       {format !== "svg" ? (

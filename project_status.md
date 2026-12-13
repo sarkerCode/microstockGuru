@@ -59,7 +59,7 @@
 | D16 | | done | 538e555 | 6e3047d | | Layer store actions done; panel UI pending |
 | D17 | | done | 9bca94e | 14368e9 | | |
 | D18 | | done | 538e555 | c15b4b2 | | Zoom at 9b4a79a; repeats-in-file at c15b4b2; transparent background |
-| D19 | | review | 538e555 | a702c7e | | Categories and favorites done; Random N behavior ambiguous, confirm with owner |
+| D19 | Preset categories, favorites and random | done | 46a17af | 8b30583 | | Random variant implemented (changes left-panel params); owner confirmed reference behavior |
 | D20a | | done | 9bca94e | a702c7e | | |
 | D20b | | done | 538e555 | 10ee455 | | Gingham, grid, dots and waves backdrop |
 | E1 | | done | 8844f60 | f6bb28b | | |

@@ -11,12 +11,12 @@
 |---|---|---|---|---|---|---|
 | A0 | Repo intake | done | - | fde4548 | - | Initial commit on main |
 | A1 | Next.js spike/scaffold | done | 26b5a4a | 38dc988 | - | Next 16.5.1; local lint/typecheck/test/build green; preview live at https://microstock-guru.vercel.app/ |
-| A2 | Test harness | done | 86ebb3f | | | Local Chrome e2e + axe passed; CI workflow configured; Chromium CDN blocked locally |
-| A3 | Theme tokens + toggle | done | c578e84 | | | Brand tokens (ink/citron, paper/teal); custom provider, no next-themes; contrast pairs 5.47+ |
-| A4 | App shell | done | 6712c03 | | | Header, nav, mobile rail, footer + placeholder studio routes; axe e2e passes |
-| A5 | Brand | done | d04195d | | | Brand mark, icon.svg, metadata and viewport |
-| A6 | Env + security + errors | done | abe4e8d | | | Typed env, CSP/security headers, 404/error/global-error; tests pass |
-| A7 | Observability | done | 3faa3a6 | | | Vercel Analytics + Speed Insights; sanitized server error logging; provider DSN later |
+| A2 | Test harness | done | 86ebb3f | c578e84 | | Local Chrome e2e + axe passed; CI workflow configured; Chromium CDN blocked locally |
+| A3 | Theme tokens + toggle | done | c578e84 | 6712c03 | | Brand tokens (ink/citron, paper/teal); custom provider, no next-themes; contrast pairs 5.47+ |
+| A4 | App shell | done | 6712c03 | d04195d | | Header, nav, mobile rail, footer + placeholder studio routes; axe e2e passes |
+| A5 | Brand | done | d04195d | abe4e8d | | Brand mark, icon.svg, metadata and viewport |
+| A6 | Env + security + errors | done | abe4e8d | 068fa42 | | Typed env, CSP/security headers, 404/error/global-error; tests pass |
+| A7 | Observability | done | 3faa3a6 | b2f48ae | | Vercel Analytics + Speed Insights; sanitized server error logging; provider DSN later |
 | B0 | | todo | | | | |
 | B1 | | todo | | | | |
 | B1b | | todo | | | | |

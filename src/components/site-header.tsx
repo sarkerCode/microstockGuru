@@ -22,7 +22,7 @@ export function SiteHeader() {
           <ThemeToggle />
           <Button
             size="sm"
-            className="hidden md:inline-flex"
+            className="hidden lg:inline-flex"
             nativeButton={false}
             render={<Link href="/studio/pattern" />}
           >

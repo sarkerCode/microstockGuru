@@ -1,0 +1,467 @@
+"use client";
+
+import { FileArchive, FileSpreadsheet, Loader2, Wand2 } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { strToU8, zipSync } from "fflate";
+
+import { SliderRow } from "@/components/studio/slider-row";
+import { StudioShell } from "@/components/studio/studio-shell";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { MARKETPLACE_PROFILES } from "@/config/marketplace";
+import {
+  isNearDuplicate,
+} from "@/engine/metadata/duplicate";
+import {
+  generateMetadata,
+  type GeneratedMetadata,
+} from "@/engine/metadata/generate";
+import { buildPatternScene } from "@/features/pattern/build-scene";
+import { randomRecipe } from "@/features/pattern/random-recipe";
+import { downloadBlob } from "@/lib/download";
+import { planSize } from "@/lib/export";
+import { toAdobeCsv } from "@/lib/metadata/csv";
+import type { Recipe } from "@/recipe/schema";
+import { renderScene } from "@/renderers/canvas";
+import { useStudio } from "@/store/studio";
+
+type Variant = {
+  id: string;
+  recipe: Recipe;
+  selected: boolean;
+  metadata: GeneratedMetadata;
+  duplicateOf: number | null;
+};
+
+function Thumb({ recipe, size = 96 }: { recipe: Recipe; size?: number }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return;
+    const context = canvas.getContext("2d");
+    if (!context) return;
+
+    canvas.width = size;
+    canvas.height = size;
+
+    const scene = buildPatternScene(recipe);
+    context.clearRect(0, 0, size, size);
+    context.save();
+    context.scale(size / scene.width, size / scene.height);
+    renderScene(context, scene);
+    context.restore();
+  }, [recipe, size]);
+
+  return <canvas ref={ref} aria-hidden className="rounded-md border bg-muted" />;
+}
+
+async function recipeBlob(recipe: Recipe, longSide = 1200): Promise<Blob> {
+  const plan = planSize({
+    width: recipe.tile.w,
+    height: recipe.tile.h,
+    longSide,
+    minMP: 4.2,
+  });
+  const canvas = document.createElement("canvas");
+  canvas.width = plan.width;
+  canvas.height = plan.height;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Canvas is unavailable");
+
+  context.scale(plan.width / recipe.tile.w, plan.height / recipe.tile.h);
+  renderScene(context, buildPatternScene(recipe));
+
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, "image/png"),
+  );
+  if (!blob) throw new Error("Could not encode the image");
+  return blob;
+}
+
+export function MetadataStudio() {
+  const baseRecipe = useStudio((state) => state.recipe);
+  const [platform, setPlatform] = useState("adobe");
+  const [count, setCount] = useState(8);
+  const [variants, setVariants] = useState<Variant[]>([]);
+  const [active, setActive] = useState(0);
+  const [keywordInput, setKeywordInput] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+
+  const profile = MARKETPLACE_PROFILES[platform] ?? MARKETPLACE_PROFILES.adobe;
+  const current = variants[active];
+  const selected = variants.filter((variant) => variant.selected);
+
+  const generateBatch = () => {
+    const items: Variant[] = [];
+
+    for (let index = 0; index < count; index++) {
+      const recipe =
+        index === 0
+          ? baseRecipe
+          : randomRecipe(baseRecipe, `${baseRecipe.seed}-batch-${index}`);
+      const metadata = generateMetadata(recipe, {
+        maxKeywords: profile.maxKeywords,
+      });
+      const duplicateOf = items.findIndex((item) =>
+        isNearDuplicate(item.recipe, recipe),
+      );
+
+      items.push({
+        id: `${index}`,
+        recipe,
+        selected: duplicateOf < 0,
+        metadata,
+        duplicateOf: duplicateOf < 0 ? null : duplicateOf,
+      });
+    }
+
+    setVariants(items);
+    setActive(0);
+    setMessage(
+      `${items.length} variants generated · ${items.filter((item) => item.duplicateOf !== null).length} flagged as similar`,
+    );
+  };
+
+  const toggleSelected = (index: number) => {
+    setVariants((items) =>
+      items.map((item, i) =>
+        i === index ? { ...item, selected: !item.selected } : item,
+      ),
+    );
+  };
+
+  const updateMetadata = (patch: Partial<GeneratedMetadata>) => {
+    setVariants((items) =>
+      items.map((item, index) =>
+        index === active
+          ? { ...item, metadata: { ...item.metadata, ...patch } }
+          : item,
+      ),
+    );
+  };
+
+  const addKeyword = () => {
+    if (!current) return;
+    const value = keywordInput.trim().toLowerCase();
+    if (!value) return;
+
+    updateMetadata({
+      keywords: [
+        ...current.metadata.keywords.filter((keyword) => keyword !== value),
+        value,
+      ].slice(0, profile.maxKeywords),
+    });
+    setKeywordInput("");
+  };
+
+  const csv = useMemo(
+    () =>
+      toAdobeCsv(
+        selected.map((variant) => ({
+          filename: `microstockguru-${variant.recipe.seed}.png`,
+          title: variant.metadata.title,
+          description: variant.metadata.description,
+          keywords: variant.metadata.keywords,
+          category: variant.metadata.category,
+        })),
+      ),
+    [selected],
+  );
+
+  const exportCsv = () => {
+    downloadBlob(
+      new Blob([csv], { type: "text/csv;charset=utf-8" }),
+      "microstockguru-metadata.csv",
+    );
+  };
+
+  const exportZip = async () => {
+    setBusy(true);
+    setMessage("");
+
+    try {
+      const files: Record<string, Uint8Array> = {};
+
+      for (const variant of selected) {
+        const blob = await recipeBlob(variant.recipe);
+        files[`microstockguru-${variant.recipe.seed}.png`] = new Uint8Array(
+          await blob.arrayBuffer(),
+        );
+      }
+
+      files["metadata.csv"] = strToU8(csv);
+      const zipped = zipSync(files);
+      const buffer = new ArrayBuffer(zipped.byteLength);
+      new Uint8Array(buffer).set(zipped);
+
+      downloadBlob(
+        new Blob([buffer], { type: "application/zip" }),
+        "microstockguru-batch.zip",
+      );
+      setMessage(`${selected.length} images + metadata.csv zipped`);
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "ZIP export failed");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <StudioShell
+      left={
+        <div className="space-y-3">
+          <section className="space-y-3 rounded-xl border bg-card p-3">
+            <h2 className="text-sm font-semibold">Base design</h2>
+            <div className="flex items-center gap-2">
+              <Thumb recipe={baseRecipe} size={64} />
+              <div className="min-w-0 text-xs">
+                <p className="truncate font-mono">{baseRecipe.seed}</p>
+                <p className="text-muted-foreground">
+                  {baseRecipe.tile.w}×{baseRecipe.tile.h}
+                </p>
+              </div>
+            </div>
+            <p className="text-[11px] text-muted-foreground">
+              Uses the current Pattern Studio recipe.
+            </p>
+          </section>
+
+          <section className="space-y-3 rounded-xl border bg-card p-3">
+            <h2 className="text-sm font-semibold">Batch</h2>
+            <div className="space-y-2">
+              <Label className="text-xs">Platform</Label>
+              <Select
+                value={platform}
+                onValueChange={(value) => setPlatform(value ?? "adobe")}
+              >
+                <SelectTrigger aria-label="Platform" className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {Object.values(MARKETPLACE_PROFILES).map((item) => (
+                    <SelectItem key={item.id} value={item.id}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <SliderRow
+              label="Variants"
+              value={count}
+              min={2}
+              max={24}
+              onChange={setCount}
+            />
+            <Button className="w-full" onClick={generateBatch}>
+              <Wand2 /> Generate metadata
+            </Button>
+            <p className="text-[11px] text-muted-foreground">
+              {profile.label}: title ≤ {profile.maxTitleChars} chars, up to{" "}
+              {profile.maxKeywords} keywords.
+            </p>
+          </section>
+        </div>
+      }
+      center={
+        <div className="space-y-3">
+          <div className="flex items-center justify-between rounded-xl border bg-card p-2 text-xs">
+            <span className="font-medium">Contact sheet</span>
+            <span className="text-muted-foreground">
+              {selected.length} / {variants.length} selected
+            </span>
+          </div>
+
+          {variants.length === 0 ? (
+            <div className="grid min-h-64 place-items-center rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">
+              Generate a batch to see variants here.
+            </div>
+          ) : (
+            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+              {variants.map((variant, index) => (
+                <li
+                  key={variant.id}
+                  className={`space-y-2 rounded-xl border p-2 ${
+                    active === index ? "ring-2 ring-ring" : ""
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setActive(index)}
+                    className="block w-full"
+                    aria-label={`Edit variant ${index + 1}`}
+                  >
+                    <Thumb recipe={variant.recipe} />
+                  </button>
+                  <div className="flex items-center justify-between gap-1">
+                    <label className="flex items-center gap-1.5 text-[11px]">
+                      <input
+                        type="checkbox"
+                        checked={variant.selected}
+                        onChange={() => toggleSelected(index)}
+                        aria-label={`Select variant ${index + 1}`}
+                        className="size-3.5 accent-primary"
+                      />
+                      #{index + 1}
+                    </label>
+                    {variant.duplicateOf !== null ? (
+                      <Badge variant="destructive" className="text-[9px]">
+                        similar to #{variant.duplicateOf + 1}
+                      </Badge>
+                    ) : (
+                      <Badge variant="secondary" className="text-[9px]">
+                        unique
+                      </Badge>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      }
+      right={
+        <div className="space-y-3">
+          <section className="space-y-3 rounded-xl border bg-card p-3">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-semibold">Metadata</h2>
+              {current ? (
+                <span className="font-mono text-[10px] text-muted-foreground">
+                  #{active + 1}
+                </span>
+              ) : null}
+            </div>
+
+            {current ? (
+              <>
+                <div className="space-y-2">
+                  <Label className="text-xs">Title</Label>
+                  <Input
+                    aria-label="Title"
+                    value={current.metadata.title}
+                    maxLength={profile.maxTitleChars}
+                    onChange={(event) =>
+                      updateMetadata({ title: event.target.value })
+                    }
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label className="text-xs">Description</Label>
+                  <Textarea
+                    aria-label="Description"
+                    value={current.metadata.description}
+                    rows={3}
+                    maxLength={200}
+                    onChange={(event) =>
+                      updateMetadata({ description: event.target.value })
+                    }
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <Label className="text-xs">Keywords</Label>
+                    <span className="text-[10px] text-muted-foreground">
+                      {current.metadata.keywords.length} / {profile.maxKeywords} ·
+                      first 10 weigh most
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    {current.metadata.keywords.map((keyword) => (
+                      <button
+                        key={keyword}
+                        type="button"
+                        aria-label={`Remove ${keyword}`}
+                        onClick={() =>
+                          updateMetadata({
+                            keywords: current.metadata.keywords.filter(
+                              (value) => value !== keyword,
+                            ),
+                          })
+                        }
+                        className="rounded-full border bg-secondary px-2 py-0.5 text-[10px] hover:border-destructive hover:text-destructive"
+                      >
+                        {keyword} ×
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex gap-1">
+                    <Input
+                      aria-label="Add keyword"
+                      value={keywordInput}
+                      onChange={(event) => setKeywordInput(event.target.value)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter") {
+                          event.preventDefault();
+                          addKeyword();
+                        }
+                      }}
+                      placeholder="Add keyword"
+                      className="h-7 text-xs"
+                    />
+                    <Button size="sm" variant="outline" onClick={addKeyword}>
+                      Add
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <Label className="text-xs">Category</Label>
+                  <Input
+                    aria-label="Category"
+                    value={current.metadata.category}
+                    onChange={(event) =>
+                      updateMetadata({ category: event.target.value })
+                    }
+                  />
+                </div>
+              </>
+            ) : (
+              <p className="text-xs text-muted-foreground">
+                No variant selected.
+              </p>
+            )}
+          </section>
+
+          <section className="space-y-3 rounded-xl border bg-card p-3">
+            <h2 className="text-sm font-semibold">Export</h2>
+            <Button
+              className="w-full"
+              variant="outline"
+              onClick={exportCsv}
+              disabled={selected.length === 0}
+            >
+              <FileSpreadsheet /> Export CSV ({selected.length})
+            </Button>
+            <Button
+              className="w-full"
+              onClick={exportZip}
+              disabled={busy || selected.length === 0}
+            >
+              {busy ? <Loader2 className="animate-spin" /> : <FileArchive />}
+              Export ZIP (images + CSV)
+            </Button>
+            {message ? (
+              <p className="break-words text-xs text-muted-foreground">
+                {message}
+              </p>
+            ) : null}
+          </section>
+        </div>
+      }
+    />
+  );
+}

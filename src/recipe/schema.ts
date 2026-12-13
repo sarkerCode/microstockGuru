@@ -36,6 +36,14 @@ export const recipeSchema = z.object({
     vignette: z.number().min(0).max(100),
     blur: z.number().min(0).max(100),
   }),
+  tune: z
+    .object({
+      hue: z.number().min(-180).max(180).default(0),
+      saturation: z.number().min(-100).max(100).default(0),
+      contrast: z.number().min(-100).max(100).default(0),
+      brightness: z.number().min(-100).max(100).default(0),
+    })
+    .default({ hue: 0, saturation: 0, contrast: 0, brightness: 0 }),
   meta: z.object({
     name: z.string().max(120),
     keywords: z.array(z.string().max(64)).max(49),
@@ -67,6 +75,7 @@ export const DEFAULT_RECIPE: Recipe = recipeSchema.parse({
   palette: ["#0b0d10", "#c6f24e", "#f5f5f2", "#84cc16", "#1c2229"],
   background: { type: "solid", color: "#fafaf7" },
   post: { grain: 0, vignette: 0, blur: 0 },
+  tune: { hue: 0, saturation: 0, contrast: 0, brightness: 0 },
   meta: { name: "Untitled pattern", keywords: ["seamless", "pattern"] },
 });
 

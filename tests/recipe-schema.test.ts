@@ -20,6 +20,17 @@ describe("recipe schema", () => {
     );
   });
 
+  it("fills tune defaults for old recipes", () => {
+    const old: Record<string, unknown> = { ...DEFAULT_RECIPE };
+    delete old.tune;
+    expect(recipeSchema.parse(old).tune).toEqual({
+      hue: 0,
+      saturation: 0,
+      contrast: 0,
+      brightness: 0,
+    });
+  });
+
   it("migrates known versions and rejects the future", () => {
     expect(migrate(DEFAULT_RECIPE).seed).toBe(DEFAULT_RECIPE.seed);
     expect(() => migrate({ ...DEFAULT_RECIPE, v: 99 })).toThrow(/newer/);

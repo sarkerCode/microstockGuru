@@ -5,6 +5,7 @@ import {
   FileJson,
   FileSpreadsheet,
   Loader2,
+  Sparkles,
   Upload,
   Wand2,
 } from "lucide-react";
@@ -30,16 +31,26 @@ import {
   isNearDuplicate,
 } from "@/engine/metadata/duplicate";
 import {
-  dHash,
+  dHashPair,
   isPerceptualDuplicate,
+  type PerceptualHash,
 } from "@/engine/metadata/dhash";
 import {
   generateMetadata,
   type GeneratedMetadata,
 } from "@/engine/metadata/generate";
+import {
+  buildKeywordPrompt,
+  parseKeywordResponse,
+} from "@/engine/metadata/prompt";
 import { buildPatternScene } from "@/features/pattern/build-scene";
 import { randomRecipe } from "@/features/pattern/random-recipe";
 import { downloadBlob } from "@/lib/download";
+import {
+  askByok,
+  BYOK_PROVIDERS,
+  type ByokProviderId,
+} from "@/lib/byok";
 import { planSize } from "@/lib/export";
 import { toAdobeCsv } from "@/lib/metadata/csv";
 import { embedPngMetadata, toMetadataJson } from "@/lib/metadata/embed";
@@ -53,7 +64,7 @@ type Variant = {
   recipe: Recipe;
   selected: boolean;
   metadata: GeneratedMetadata;
-  hash: string | null;
+  hash: PerceptualHash | null;
   duplicateOf: number | null;
 };
 
@@ -61,7 +72,7 @@ const HASH_RENDER_WIDTH = 72;
 const HASH_RENDER_HEIGHT = 64;
 
 /** Perceptual hash of the rendered design, or null when canvas is unavailable. */
-function recipeDHash(recipe: Recipe): string | null {
+function recipeDHash(recipe: Recipe): PerceptualHash | null {
   const canvas = document.createElement("canvas");
   canvas.width = HASH_RENDER_WIDTH;
   canvas.height = HASH_RENDER_HEIGHT;
@@ -73,7 +84,7 @@ function recipeDHash(recipe: Recipe): string | null {
     HASH_RENDER_HEIGHT / recipe.tile.h,
   );
   renderScene(context, buildPatternScene(recipe));
-  return dHash(
+  return dHashPair(
     context.getImageData(0, 0, HASH_RENDER_WIDTH, HASH_RENDER_HEIGHT),
   );
 }
@@ -133,6 +144,9 @@ export function MetadataStudio() {
   const [keywordInput, setKeywordInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [provider, setProvider] = useState<ByokProviderId>("gemini");
+  const [apiKey, setApiKey] = useState("");
+  const [busyAi, setBusyAi] = useState(false);
 
   const profile = MARKETPLACE_PROFILES[platform] ?? MARKETPLACE_PROFILES.adobe;
   const current = variants[active];
@@ -229,6 +243,38 @@ export function MetadataStudio() {
       ].slice(0, profile.maxKeywords),
     });
     setKeywordInput("");
+  };
+
+  const updateKey = (value: string) => {
+    setApiKey(value);
+  };
+
+  const suggestKeywords = async () => {
+    if (!current) return;
+    const index = active;
+    const prompt = buildKeywordPrompt(current.metadata, profile.maxKeywords);
+    setBusyAi(true);
+    setMessage("");
+    try {
+      const text = await askByok(provider, prompt, { key: apiKey });
+      const suggested = parseKeywordResponse(text, profile.maxKeywords);
+      setVariants((items) =>
+        items.map((item, itemIndex) => {
+          if (itemIndex !== index) return item;
+          const keywords = Array.from(
+            new Set([...item.metadata.keywords, ...suggested]),
+          ).slice(0, profile.maxKeywords);
+          return { ...item, metadata: { ...item.metadata, keywords } };
+        }),
+      );
+      setMessage(
+        `${suggested.length} AI keywords suggested · the key stayed in this tab`,
+      );
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "AI request failed");
+    } finally {
+      setBusyAi(false);
+    }
   };
 
   const csv = useMemo(
@@ -545,6 +591,63 @@ export function MetadataStudio() {
                 No variant selected.
               </p>
             )}
+          </section>
+
+          <section className="space-y-2 rounded-xl border bg-card p-3">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-semibold">AI assist (BYO key)</h2>
+              <Badge variant="secondary" className="text-[9px]">
+                optional
+              </Badge>
+            </div>
+            <Select
+              value={provider}
+              onValueChange={(value) => {
+                setProvider((value ?? "gemini") as ByokProviderId);
+                setApiKey("");
+              }}
+            >
+              <SelectTrigger aria-label="AI provider" className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {BYOK_PROVIDERS.map((item) => (
+                  <SelectItem key={item.id} value={item.id}>
+                    {item.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Input
+              type="password"
+              aria-label="API key"
+              autoComplete="off"
+              placeholder={
+                BYOK_PROVIDERS.find((item) => item.id === provider)?.keyHint ??
+                "API key"
+              }
+              value={apiKey}
+              onChange={(event) => updateKey(event.target.value)}
+              className="h-7 text-xs"
+            />
+            <Button
+              className="w-full"
+              size="sm"
+              variant="outline"
+              onClick={() => void suggestKeywords()}
+              disabled={busyAi || !current || !apiKey}
+            >
+              {busyAi ? (
+                <Loader2 className="animate-spin" />
+              ) : (
+                <Sparkles className="size-4" />
+              )}
+              Suggest keywords
+            </Button>
+            <p className="text-[10px] text-muted-foreground">
+              The key stays in memory for this tab only and is sent only to the
+              provider you choose. Off unless you add a key.
+            </p>
           </section>
 
           <section className="space-y-3 rounded-xl border bg-card p-3">

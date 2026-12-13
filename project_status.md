@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: M2
+- Current step: M3
 - Phase gate: none
 
 ## Steps
@@ -128,7 +128,7 @@
 | J6 | | done | 8fde624 | 041ff8c | | |
 | J7 | | done | 8fde624 | 041ff8c | | |
 | J8 | Read file metadata locally | done | 634465b | d7c9ef1 | | PNG tEXt/iTXt + JPEG EXIF/XMP parsed in browser; files never leave the browser |
-| J9 | Optional BYOK AI | review | 0439356 | | | Four providers, direct browser calls, in-memory keys; independent review fixes applied (Claude CORS header, dHash ties, Gemini key header) |
+| J9 | Optional BYOK AI | done | 0a46393 | | | Four providers, direct browser calls, in-memory keys; review APPROVE after fixes (Claude CORS header, exact mirror hashing, Gemini key header) |
 | J10 | Embed metadata + sidecar | done | 124a53c | | | CSV + JSON sidecar; metadata embedded in PNG tEXt and JPEG XMP |
 | K1 | | todo | | | | |
 | K2 | | todo | | | | |

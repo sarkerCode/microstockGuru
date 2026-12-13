@@ -18,8 +18,11 @@ describe("grain field", () => {
   it("stays inside the amplitude and has the expected size", () => {
     const field = createGrainField(320, 240, "seed", 40);
     expect(field.values).toHaveLength(field.width * field.height);
-    for (const value of field.values) {
-      expect(Math.abs(value)).toBeLessThanOrEqual(20);
-    }
+
+    const max = field.values.reduce(
+      (peak, value) => Math.max(peak, Math.abs(value)),
+      0,
+    );
+    expect(max).toBeLessThanOrEqual(20);
   });
 });

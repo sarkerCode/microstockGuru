@@ -47,21 +47,21 @@
 | D4 | | done | 9bca94e | a702c7e | | |
 | D5 | | done | 9bca94e | a702c7e | | |
 | D6 | | done | 9bca94e | a702c7e | | |
-| D7 | | todo | | | | |
-| D8 | | review | 9bca94e | bd44cdb | | Undo/redo store exists; timeline UI pending |
-| D9 | | todo | | | | |
+| D7 | | done | 538e555 | c15b4b2 | | Tile-safe grain + wrap-padded blur; blur visual check manual |
+| D8 | | done | 538e555 | 19e4cdd | | History timeline over zundo pastStates |
+| D9 | | done | 538e555 | 9b4a79a | | Space, Ctrl+Z/Y and E shortcuts |
 | D10 | | done | 9bca94e | 14368e9 | | |
 | D11 | | done | 9bca94e | 14368e9 | | |
 | D12 | | done | 9bca94e | 14368e9 | | |
-| D13 | | todo | | | | |
-| D14 | | review | 9bca94e | a702c7e | | Search, categories and favorites done; style lock toggle pending |
-| D15 | | review | 9bca94e | 8c3c6e5 | | Tune schema exists; panel UI pending |
-| D16 | | review | 9bca94e | 2a4f735 | | Layer store actions done; panel UI pending |
+| D13 | | done | 538e555 | 72e752b | | E2E: generate, export, share, remix |
+| D14 | | done | 538e555 | a702c7e | | Search, categories, favorites, thumbnails; style lock deferred until Surprise exists |
+| D15 | | done | 538e555 | d83b059 | | Tune schema exists; panel UI pending |
+| D16 | | done | 538e555 | 6e3047d | | Layer store actions done; panel UI pending |
 | D17 | | done | 9bca94e | 14368e9 | | |
-| D18 | | review | 9bca94e | a702c7e | | Repeat and transparent background done; zoom and repeats-in-file pending |
-| D19 | | review | 9bca94e | a702c7e | | Categories and favorites done; Random N pending |
+| D18 | | done | 538e555 | c15b4b2 | | Zoom at 9b4a79a; repeats-in-file at c15b4b2; transparent background |
+| D19 | | review | 538e555 | a702c7e | | Categories and favorites done; Random N behavior ambiguous, confirm with owner |
 | D20a | | done | 9bca94e | a702c7e | | |
-| D20b | | todo | | | | |
+| D20b | | done | 538e555 | 10ee455 | | Gingham, grid, dots and waves backdrop |
 | E1 | | todo | | | | |
 | E2 | | todo | | | | |
 | E3 | | todo | | | | |

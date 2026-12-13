@@ -9,6 +9,10 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 
+import { user } from "./auth-schema";
+
+export * from "./auth-schema";
+
 export type DesignVisibility = "private" | "unlisted" | "public";
 export type ModerationStatus = "pending" | "approved" | "rejected" | "removed";
 export type ReportStatus = "open" | "reviewing" | "actioned" | "dismissed";
@@ -17,7 +21,9 @@ export const design = pgTable(
   "design",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    userId: text("user_id").notNull(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
     studio: text("studio").notNull(),
     title: text("title").notNull(),
     recipe: jsonb("recipe").notNull(),
@@ -52,7 +58,9 @@ export const collection = pgTable(
   "collection",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    userId: text("user_id").notNull(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
     name: text("name").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()
@@ -91,7 +99,9 @@ export const favorite = pgTable(
   "favorite",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    userId: text("user_id").notNull(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
     designId: uuid("design_id")
       .notNull()
       .references(() => design.id, { onDelete: "cascade" }),
@@ -109,7 +119,9 @@ export const preset = pgTable(
   "preset",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    ownerId: text("owner_id"),
+    ownerId: text("owner_id").references(() => user.id, {
+      onDelete: "cascade",
+    }),
     studio: text("studio").notNull(),
     name: text("name").notNull(),
     category: text("category").notNull(),
@@ -125,7 +137,9 @@ export const report = pgTable(
   "report",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    reporterId: text("reporter_id").notNull(),
+    reporterId: text("reporter_id").references(() => user.id, {
+      onDelete: "set null",
+    }),
     designId: uuid("design_id")
       .notNull()
       .references(() => design.id, { onDelete: "cascade" }),

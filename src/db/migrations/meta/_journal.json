@@ -8,6 +8,13 @@
       "when": 1797205294967,
       "tag": "0000_reflective_annihilus",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797205704622,
+      "tag": "0001_safe_omega_sentinel",
+      "breakpoints": true
     }
   ]
 }

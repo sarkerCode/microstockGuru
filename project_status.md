@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: G2
+- Current step: G3
 - Phase gate: none
 
 ## Steps
@@ -92,7 +92,7 @@
 | F10 | | done | 0a81259 | 1ea6578 | | SVG vector-safe unit test |
 | G0 | Email + shared rate limit | done | e3c4478 | 6fa5820 | | Resend + Upstash via REST (no new deps: npm registry unreachable); Turnstile deferred per handoff; mocked unit tests |
 | G1 | Neon + Drizzle + migrations | done | e315fe5 | | | Schema for design/collection/items/favorites/presets/reports; migration committed and applied to Neon; better-auth + resend also installed |
-| G2 | | todo | | | | |
+| G2 | Better Auth config | done | b37e979 | | | Lazy `lib/auth.ts` + `/api/auth/[...all]` route + `lib/auth-client.ts`; `/api/auth/ok` responds in unit test |
 | G3 | | todo | | | | |
 | G4a | | todo | | | | |
 | G4b | | todo | | | | |

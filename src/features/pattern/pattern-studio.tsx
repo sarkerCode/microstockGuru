@@ -1,14 +1,17 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { ExportPanel } from "@/components/studio/export-panel";
+import { HistoryPanel } from "@/components/studio/history-panel";
+import { LayerPanel } from "@/components/studio/layer-panel";
 import { PaletteEditor } from "@/components/studio/palette-editor";
 import { PatternCanvas } from "@/components/studio/pattern-canvas";
 import { PatternControls } from "@/components/studio/pattern-controls";
 import { PresetBrowser } from "@/components/studio/preset-browser";
 import { StudioShell } from "@/components/studio/studio-shell";
+import { TunePanel } from "@/components/studio/tune-panel";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { decodeRecipe } from "@/recipe/codec";
@@ -23,6 +26,7 @@ export function PatternStudio() {
   const [repeat, setRepeat] = useState(1);
   const [boundary, setBoundary] = useState(false);
   const [offset, setOffset] = useState(false);
+  const [zoom, setZoom] = useState(100);
 
   useEffect(() => {
     const hash = window.location.hash;
@@ -34,6 +38,47 @@ export function PatternStudio() {
       // Ignore malformed share links.
     }
   }, [setRecipe]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.isContentEditable ||
+          ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
+      ) {
+        return;
+      }
+
+      const temporal = useStudio.temporal.getState();
+      const key = event.key.toLowerCase();
+
+      if ((event.ctrlKey || event.metaKey) && key === "z") {
+        event.preventDefault();
+        if (event.shiftKey) temporal.redo();
+        else temporal.undo();
+        return;
+      }
+      if ((event.ctrlKey || event.metaKey) && key === "y") {
+        event.preventDefault();
+        temporal.redo();
+        return;
+      }
+      if (event.code === "Space") {
+        event.preventDefault();
+        useStudio.getState().nextSeed();
+        return;
+      }
+      if (key === "e") {
+        document
+          .getElementById("export-panel")
+          ?.scrollIntoView({ behavior: "smooth" });
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   return (
     <StudioShell
@@ -76,6 +121,26 @@ export function PatternStudio() {
               ))}
             </div>
 
+            <div className="flex items-center gap-1">
+              <Button
+                size="icon-sm"
+                variant="outline"
+                aria-label="Zoom out"
+                onClick={() => setZoom((value) => Math.max(50, value - 25))}
+              >
+                <Minus />
+              </Button>
+              <span className="w-10 text-center font-mono text-xs">{zoom}%</span>
+              <Button
+                size="icon-sm"
+                variant="outline"
+                aria-label="Zoom in"
+                onClick={() => setZoom((value) => Math.min(200, value + 25))}
+              >
+                <Plus />
+              </Button>
+            </div>
+
             <div className="flex items-center gap-3 text-xs">
               <label className="flex items-center gap-1.5">
                 <Switch
@@ -96,12 +161,16 @@ export function PatternStudio() {
             </div>
           </div>
 
-          <PatternCanvas
-            recipe={recipe}
-            repeat={repeat}
-            boundary={boundary}
-            offset={offset}
-          />
+          <div className="overflow-auto rounded-xl">
+            <div style={{ width: `${zoom}%` }} className="min-w-[240px]">
+              <PatternCanvas
+                recipe={recipe}
+                repeat={repeat}
+                boundary={boundary}
+                offset={offset}
+              />
+            </div>
+          </div>
 
           <div className="flex justify-between text-xs text-muted-foreground">
             <span>
@@ -118,6 +187,9 @@ export function PatternStudio() {
         <div className="space-y-3">
           <PatternControls />
           <PaletteEditor />
+          <TunePanel />
+          <LayerPanel />
+          <HistoryPanel />
           <ExportPanel />
         </div>
       }

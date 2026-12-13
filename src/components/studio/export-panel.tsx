@@ -126,7 +126,7 @@ export function ExportPanel() {
   };
 
   return (
-    <section className="space-y-3 rounded-xl border bg-card p-3">
+    <section id="export-panel" className="space-y-3 rounded-xl border bg-card p-3">
       <h2 className="text-sm font-semibold">Export</h2>
 
       <div className="grid grid-cols-3 gap-1">

@@ -1,14 +1,11 @@
-import { Grid2x2 } from "lucide-react";
+import type { Metadata } from "next";
 
-import { ComingSoon } from "@/components/coming-soon";
+import { PatternStudio } from "@/features/pattern/pattern-studio";
+
+export const metadata: Metadata = {
+  title: "Pattern Studio",
+};
 
 export default function PatternStudioPage() {
-  return (
-    <ComingSoon
-      icon={Grid2x2}
-      release="Release 0.1"
-      title="Seamless Pattern Studio"
-      description="Generate tile-perfect patterns, tune every layer, inspect seams and export marketplace-ready PNG, JPG or SVG."
-    />
-  );
+  return <PatternStudio />;
 }

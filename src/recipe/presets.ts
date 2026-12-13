@@ -3,7 +3,21 @@ import { PALETTE_PRESETS } from "@/engine/palette";
 
 import { DEFAULT_RECIPE, type Recipe } from "./schema";
 
-export type Preset = { id: string; name: string; recipe: Recipe };
+export type Preset = {
+  id: string;
+  name: string;
+  category: string;
+  recipe: Recipe;
+};
+
+const CATEGORIES: Record<string, string> = {
+  dots: "Dots",
+  blob: "Organic",
+  ribbon: "Organic",
+  leaf: "Botanical",
+  hex: "Geometric",
+  chevron: "Geometric",
+};
 
 function makePreset(
   index: number,
@@ -15,6 +29,7 @@ function makePreset(
   return {
     id: `${motif}-${index + 1}`,
     name: `${palette.name} ${motif}`,
+    category: CATEGORIES[motif] ?? "General",
     recipe: {
       ...DEFAULT_RECIPE,
       seed: `${motif}-${index + 1}`,

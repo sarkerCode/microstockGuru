@@ -1,0 +1,126 @@
+"use client";
+
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useState } from "react";
+
+import { ExportPanel } from "@/components/studio/export-panel";
+import { PaletteEditor } from "@/components/studio/palette-editor";
+import { PatternCanvas } from "@/components/studio/pattern-canvas";
+import { PatternControls } from "@/components/studio/pattern-controls";
+import { PresetBrowser } from "@/components/studio/preset-browser";
+import { StudioShell } from "@/components/studio/studio-shell";
+import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
+import { decodeRecipe } from "@/recipe/codec";
+import { useStudio } from "@/store/studio";
+
+export function PatternStudio() {
+  const recipe = useStudio((state) => state.recipe);
+  const setRecipe = useStudio((state) => state.setRecipe);
+  const nextSeed = useStudio((state) => state.nextSeed);
+  const previousSeed = useStudio((state) => state.previousSeed);
+
+  const [repeat, setRepeat] = useState(1);
+  const [boundary, setBoundary] = useState(false);
+  const [offset, setOffset] = useState(false);
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash.startsWith("#r=")) return;
+
+    try {
+      setRecipe(decodeRecipe(hash.slice(3)));
+    } catch {
+      // Ignore malformed share links.
+    }
+  }, [setRecipe]);
+
+  return (
+    <StudioShell
+      left={<PresetBrowser />}
+      center={
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-card p-2">
+            <div className="flex items-center gap-1">
+              <Button
+                size="icon-sm"
+                variant="outline"
+                onClick={previousSeed}
+                aria-label="Previous seed"
+              >
+                <ChevronLeft />
+              </Button>
+              <span className="min-w-32 px-1 text-center font-mono text-xs">
+                {recipe.seed}
+              </span>
+              <Button
+                size="icon-sm"
+                variant="outline"
+                onClick={nextSeed}
+                aria-label="Next seed"
+              >
+                <ChevronRight />
+              </Button>
+            </div>
+
+            <div className="flex items-center gap-1">
+              {[1, 2, 3].map((value) => (
+                <Button
+                  key={value}
+                  size="sm"
+                  variant={repeat === value ? "default" : "outline"}
+                  onClick={() => setRepeat(value)}
+                >
+                  {value}×{value}
+                </Button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-3 text-xs">
+              <label className="flex items-center gap-1.5">
+                <Switch
+                  aria-label="Toggle tile boundary"
+                  checked={boundary}
+                  onCheckedChange={setBoundary}
+                />
+                Boundary
+              </label>
+              <label className="flex items-center gap-1.5">
+                <Switch
+                  aria-label="Toggle half-offset preview"
+                  checked={offset}
+                  onCheckedChange={setOffset}
+                />
+                Half offset
+              </label>
+            </div>
+          </div>
+
+          <PatternCanvas
+            recipe={recipe}
+            repeat={repeat}
+            boundary={boundary}
+            offset={offset}
+          />
+
+          <div className="flex justify-between text-xs text-muted-foreground">
+            <span>
+              {recipe.tile.w}×{recipe.tile.h} px · {recipe.symmetry.toUpperCase()}
+            </span>
+            <span>
+              {recipe.layers.length} layer
+              {recipe.layers.length > 1 ? "s" : ""}
+            </span>
+          </div>
+        </div>
+      }
+      right={
+        <div className="space-y-3">
+          <PatternControls />
+          <PaletteEditor />
+          <ExportPanel />
+        </div>
+      }
+    />
+  );
+}

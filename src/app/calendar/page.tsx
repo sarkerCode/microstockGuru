@@ -1,14 +1,11 @@
-import { CalendarDays } from "lucide-react";
+import type { Metadata } from "next";
 
-import { ComingSoon } from "@/components/coming-soon";
+import { CalendarStudio } from "@/features/calendar/calendar-studio";
+
+export const metadata: Metadata = {
+  title: "Event Calendar",
+};
 
 export default function CalendarPage() {
-  return (
-    <ComingSoon
-      icon={CalendarDays}
-      release="Release 1.2"
-      title="Event Calendar"
-      description="Plan stock designs around commercial events with shoot and upload windows, keyword and prompt generators, and CSV or ICS export."
-    />
-  );
+  return <CalendarStudio />;
 }

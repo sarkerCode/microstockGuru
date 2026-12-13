@@ -143,7 +143,7 @@
 | K10 | | todo | | | | |
 | M1 | Sourced event dataset | done | 269449e | | | 50 events across 8 regions with sourceUrl + lastVerified; links unverified offline |
 | M2 | Date engine | done | b17ea0d | | | Fixed, nth/last weekday, western+orthodox Easter, Meeus moon phases, tabular Islamic; fixtures 2026-2030 |
-| M3 | | todo | | | | |
+| M3 | Year tabs, month grid and filters | done | cfd3733 | | | Year tabs, search, region/category/sort, legend toggles, month grid, reset; unit + axe e2e |
 | M4 | | todo | | | | |
 | M5 | | todo | | | | |
 | M6 | | todo | | | | |

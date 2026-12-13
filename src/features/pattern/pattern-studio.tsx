@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
+import { ChevronLeft, ChevronRight, Dices, Minus, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { BackdropPanel } from "@/components/studio/backdrop-panel";
@@ -15,6 +15,7 @@ import { StudioShell } from "@/components/studio/studio-shell";
 import { TunePanel } from "@/components/studio/tune-panel";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import { randomRecipe } from "@/features/pattern/random-recipe";
 import { decodeRecipe } from "@/recipe/codec";
 import { useStudio } from "@/store/studio";
 
@@ -192,6 +193,20 @@ export function PatternStudio() {
       }
       right={
         <div className="space-y-3">
+          <Button
+            className="w-full"
+            variant="secondary"
+            onClick={() =>
+              setRecipe(
+                randomRecipe(
+                  recipe,
+                  `surprise-${Math.floor(Math.random() * 1_000_000)}`,
+                ),
+              )
+            }
+          >
+            <Dices /> Random variant
+          </Button>
           <PatternControls />
           <BackdropPanel />
           <PaletteEditor

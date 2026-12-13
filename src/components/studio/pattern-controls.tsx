@@ -9,7 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Slider } from "@/components/ui/slider";
+import { SliderRow } from "@/components/studio/slider-row";
 import { Button } from "@/components/ui/button";
 import { LAYOUTS, LAYOUT_IDS } from "@/engine/layouts";
 import { MOTIFS, MOTIF_IDS } from "@/engine/motifs";
@@ -27,43 +27,6 @@ const SYMMETRY: { value: SymmetryGroup; label: string }[] = [
   { value: "p4m", label: "p4m · square" },
   { value: "p6m", label: "p6m · hex" },
 ];
-
-function SliderRow({
-  label,
-  value,
-  min,
-  max,
-  step = 1,
-  onChange,
-}: {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step?: number;
-  onChange: (value: number) => void;
-}) {
-  return (
-    <label className="block space-y-1.5">
-      <span className="flex items-center justify-between text-xs">
-        <span className="font-medium">{label}</span>
-        <span aria-hidden className="font-mono text-muted-foreground">
-          {value}
-        </span>
-      </span>
-      <Slider
-        min={min}
-        max={max}
-        step={step}
-        value={[value]}
-        onValueChange={(next) => {
-          const raw = Array.isArray(next) ? next[0] : next;
-          if (typeof raw === "number") onChange(raw);
-        }}
-      />
-    </label>
-  );
-}
 
 export function PatternControls() {
   const recipe = useStudio((state) => state.recipe);

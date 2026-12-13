@@ -123,7 +123,7 @@
 | J1 | | done | 8fde624 | 9ebca12 | | |
 | J2 | | done | 8fde624 | 041ff8c | | |
 | J3 | | done | 8fde624 | 9ebca12 | | |
-| J4 | Near-duplicate guard | done | 3be629c | | | Recipe-diff + dHash guard (flip-aware); flags recolors and flips |
+| J4 | Near-duplicate guard | done | 3be629c | 659ec41 | | Recipe-diff + dHash guard (flip-aware); flags recolors and flips |
 | J5 | | done | 8fde624 | 041ff8c | | |
 | J6 | | done | 8fde624 | 041ff8c | | |
 | J7 | | done | 8fde624 | 041ff8c | | |

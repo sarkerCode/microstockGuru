@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: G12
+- Current step: M1
 - Phase gate: none
 
 ## Steps
@@ -141,7 +141,7 @@
 | K8 | | todo | | | | |
 | K9 | | todo | | | | |
 | K10 | | todo | | | | |
-| M1 | | todo | | | | |
+| M1 | Sourced event dataset | done | 269449e | | | 50 events across 8 regions with sourceUrl + lastVerified; links unverified offline |
 | M2 | | todo | | | | |
 | M3 | | todo | | | | |
 | M4 | | todo | | | | |

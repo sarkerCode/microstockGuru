@@ -23,6 +23,10 @@ import {
   isNearDuplicate,
 } from "@/engine/metadata/duplicate";
 import {
+  dHash,
+  isPerceptualDuplicate,
+} from "@/engine/metadata/dhash";
+import {
   generateMetadata,
   type GeneratedMetadata,
 } from "@/engine/metadata/generate";
@@ -40,8 +44,30 @@ type Variant = {
   recipe: Recipe;
   selected: boolean;
   metadata: GeneratedMetadata;
+  hash: string | null;
   duplicateOf: number | null;
 };
+
+const HASH_RENDER_WIDTH = 72;
+const HASH_RENDER_HEIGHT = 64;
+
+/** Perceptual hash of the rendered design, or null when canvas is unavailable. */
+function recipeDHash(recipe: Recipe): string | null {
+  const canvas = document.createElement("canvas");
+  canvas.width = HASH_RENDER_WIDTH;
+  canvas.height = HASH_RENDER_HEIGHT;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) return null;
+
+  context.scale(
+    HASH_RENDER_WIDTH / recipe.tile.w,
+    HASH_RENDER_HEIGHT / recipe.tile.h,
+  );
+  renderScene(context, buildPatternScene(recipe));
+  return dHash(
+    context.getImageData(0, 0, HASH_RENDER_WIDTH, HASH_RENDER_HEIGHT),
+  );
+}
 
 function Thumb({ recipe, size = 96 }: { recipe: Recipe; size?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -114,8 +140,13 @@ export function MetadataStudio() {
       const metadata = generateMetadata(recipe, {
         maxKeywords: profile.maxKeywords,
       });
-      const duplicateOf = items.findIndex((item) =>
-        isNearDuplicate(item.recipe, recipe),
+      const hash = recipeDHash(recipe);
+      const duplicateOf = items.findIndex(
+        (item) =>
+          isNearDuplicate(item.recipe, recipe) ||
+          (hash !== null &&
+            item.hash !== null &&
+            isPerceptualDuplicate(item.hash, hash)),
       );
 
       items.push({
@@ -123,6 +154,7 @@ export function MetadataStudio() {
         recipe,
         selected: duplicateOf < 0,
         metadata,
+        hash,
         duplicateOf: duplicateOf < 0 ? null : duplicateOf,
       });
     }

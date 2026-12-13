@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: G0
+- Current step: J4
 - Phase gate: none
 
 ## Steps
@@ -123,7 +123,7 @@
 | J1 | | done | 8fde624 | 9ebca12 | | |
 | J2 | | done | 8fde624 | 041ff8c | | |
 | J3 | | done | 8fde624 | 9ebca12 | | |
-| J4 | | review | 8fde624 | 9ebca12 | | Recipe-diff guard done; perceptual dHash pending |
+| J4 | Near-duplicate guard | done | 3be629c | | | Recipe-diff + dHash guard (flip-aware); flags recolors and flips |
 | J5 | | done | 8fde624 | 041ff8c | | |
 | J6 | | done | 8fde624 | 041ff8c | | |
 | J7 | | done | 8fde624 | 041ff8c | | |

@@ -91,7 +91,7 @@
 | F9 | | todo | | | | |
 | F10 | | todo | | | | |
 | G0 | | todo | | | | |
-| G1 | | todo | | | | |
+| G1 | Neon + Drizzle + migrations | in_progress | | | | Neon project bitter-fog-58784601 linked; env in .env.local (ignored); @neon deps landed with A2; Drizzle/migrations pending |
 | G2 | | todo | | | | |
 | G3 | | todo | | | | |
 | G4a | | todo | | | | |

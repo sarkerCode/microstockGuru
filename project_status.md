@@ -9,7 +9,7 @@
 
 | ID | Step | Status | Base | Merge | PR | Notes |
 |---|---|---|---|---|---|---|
-| A0 | | done | | | | |
+| A0 | Repo intake | done | - | fde4548 | - | Initial commit on main |
 | A1 | | todo | | | | |
 | A2 | | todo | | | | |
 | A3 | | todo | | | | |

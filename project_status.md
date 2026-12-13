@@ -127,7 +127,7 @@
 | J5 | | done | 8fde624 | 041ff8c | | |
 | J6 | | done | 8fde624 | 041ff8c | | |
 | J7 | | done | 8fde624 | 041ff8c | | |
-| J8 | Read file metadata locally | done | 634465b | | | PNG tEXt/iTXt + JPEG EXIF/XMP parsed in browser; files never leave the browser |
+| J8 | Read file metadata locally | done | 634465b | d7c9ef1 | | PNG tEXt/iTXt + JPEG EXIF/XMP parsed in browser; files never leave the browser |
 | J9 | | todo | | | | |
 | J10 | | review | 8fde624 | 9ebca12 | | CSV export done; file-level metadata embedding pending |
 | K1 | | todo | | | | |

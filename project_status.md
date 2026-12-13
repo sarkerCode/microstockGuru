@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: M3
+- Current step: M4 (next)
 - Phase gate: none
 
 ## Steps
@@ -103,7 +103,7 @@
 | G9 | | todo | | | | |
 | G10 | | todo | | | | |
 | G11 | | todo | | | | |
-| G12 | Minimal legal docs | done | 0a46393 | | | Terms, privacy, retention/erasure in docs/legal; contact placeholder filled at deploy |
+| G12 | Minimal legal docs | done | 0a46393 | 269449e | | Terms, privacy, retention/erasure in docs/legal; contact placeholder filled at deploy |
 | H1 | | todo | | | | |
 | H2 | | todo | | | | |
 | H3 | | todo | | | | |
@@ -128,8 +128,8 @@
 | J6 | | done | 8fde624 | 041ff8c | | |
 | J7 | | done | 8fde624 | 041ff8c | | |
 | J8 | Read file metadata locally | done | 634465b | d7c9ef1 | | PNG tEXt/iTXt + JPEG EXIF/XMP parsed in browser; files never leave the browser |
-| J9 | Optional BYOK AI | done | 0a46393 | | | Four providers, direct browser calls, in-memory keys; review APPROVE after fixes (Claude CORS header, exact mirror hashing, Gemini key header) |
-| J10 | Embed metadata + sidecar | done | 124a53c | | | CSV + JSON sidecar; metadata embedded in PNG tEXt and JPEG XMP |
+| J9 | Optional BYOK AI | done | 0a46393 | cfd3733 | | Four providers, direct browser calls, in-memory keys; review APPROVE after fixes (Claude CORS header, exact mirror hashing, Gemini key header) |
+| J10 | Embed metadata + sidecar | done | 124a53c | 0a46393 | | CSV + JSON sidecar; metadata embedded in PNG tEXt and JPEG XMP |
 | K1 | | todo | | | | |
 | K2 | | todo | | | | |
 | K3a | | todo | | | | |
@@ -141,9 +141,9 @@
 | K8 | | todo | | | | |
 | K9 | | todo | | | | |
 | K10 | | todo | | | | |
-| M1 | Sourced event dataset | done | 269449e | | | 50 events across 8 regions with sourceUrl + lastVerified; links unverified offline |
-| M2 | Date engine | done | b17ea0d | | | Fixed, nth/last weekday, western+orthodox Easter, Meeus moon phases, tabular Islamic; fixtures 2026-2030 |
-| M3 | Year tabs, month grid and filters | done | cfd3733 | | | Year tabs, search, region/category/sort, legend toggles, month grid, reset; unit + axe e2e |
+| M1 | Sourced event dataset | done | 269449e | b17ea0d | | 50 events across 8 regions with sourceUrl + lastVerified; links unverified offline |
+| M2 | Date engine | done | b17ea0d | 0439356 | | Fixed, nth/last weekday, western+orthodox Easter, Meeus moon phases, tabular Islamic; fixtures 2026-2030 |
+| M3 | Year tabs, month grid and filters | done | cfd3733 | df0619c | | Year tabs, search, region/category/sort, legend toggles, month grid, reset; unit + axe e2e |
 | M4 | | todo | | | | |
 | M5 | | todo | | | | |
 | M6 | | todo | | | | |

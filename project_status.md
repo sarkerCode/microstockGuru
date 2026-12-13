@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: M1
+- Current step: M2
 - Phase gate: none
 
 ## Steps
@@ -142,7 +142,7 @@
 | K9 | | todo | | | | |
 | K10 | | todo | | | | |
 | M1 | Sourced event dataset | done | 269449e | | | 50 events across 8 regions with sourceUrl + lastVerified; links unverified offline |
-| M2 | | todo | | | | |
+| M2 | Date engine | done | b17ea0d | | | Fixed, nth/last weekday, western+orthodox Easter, Meeus moon phases, tabular Islamic; fixtures 2026-2030 |
 | M3 | | todo | | | | |
 | M4 | | todo | | | | |
 | M5 | | todo | | | | |

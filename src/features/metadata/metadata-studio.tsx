@@ -1,6 +1,13 @@
 "use client";
 
-import { FileArchive, FileSpreadsheet, Loader2, Upload, Wand2 } from "lucide-react";
+import {
+  FileArchive,
+  FileJson,
+  FileSpreadsheet,
+  Loader2,
+  Upload,
+  Wand2,
+} from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { strToU8, zipSync } from "fflate";
 
@@ -35,6 +42,7 @@ import { randomRecipe } from "@/features/pattern/random-recipe";
 import { downloadBlob } from "@/lib/download";
 import { planSize } from "@/lib/export";
 import { toAdobeCsv } from "@/lib/metadata/csv";
+import { embedPngMetadata, toMetadataJson } from "@/lib/metadata/embed";
 import { readImageMetadata } from "@/lib/metadata/read";
 import type { Recipe } from "@/recipe/schema";
 import { renderScene } from "@/renderers/canvas";
@@ -244,6 +252,27 @@ export function MetadataStudio() {
     );
   };
 
+  const sidecar = useMemo(
+    () =>
+      toMetadataJson(
+        selected.map((variant) => ({
+          filename: `microstockguru-${variant.recipe.seed}.png`,
+          title: variant.metadata.title,
+          description: variant.metadata.description,
+          keywords: variant.metadata.keywords,
+          category: variant.metadata.category,
+        })),
+      ),
+    [selected],
+  );
+
+  const exportJson = () => {
+    downloadBlob(
+      new Blob([sidecar], { type: "application/json" }),
+      "microstockguru-metadata.json",
+    );
+  };
+
   const exportZip = async () => {
     setBusy(true);
     setMessage("");
@@ -253,12 +282,20 @@ export function MetadataStudio() {
 
       for (const variant of selected) {
         const blob = await recipeBlob(variant.recipe);
-        files[`microstockguru-${variant.recipe.seed}.png`] = new Uint8Array(
-          await blob.arrayBuffer(),
+        const png = new Uint8Array(await blob.arrayBuffer());
+        files[`microstockguru-${variant.recipe.seed}.png`] = embedPngMetadata(
+          png,
+          {
+            title: variant.metadata.title,
+            description: variant.metadata.description,
+            keywords: variant.metadata.keywords,
+            category: variant.metadata.category,
+          },
         );
       }
 
       files["metadata.csv"] = strToU8(csv);
+      files["metadata.json"] = strToU8(sidecar);
       const zipped = zipSync(files);
       const buffer = new ArrayBuffer(zipped.byteLength);
       new Uint8Array(buffer).set(zipped);
@@ -267,7 +304,7 @@ export function MetadataStudio() {
         new Blob([buffer], { type: "application/zip" }),
         "microstockguru-batch.zip",
       );
-      setMessage(`${selected.length} images + metadata.csv zipped`);
+      setMessage(`${selected.length} images + metadata.csv/json zipped`);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "ZIP export failed");
     } finally {
@@ -519,6 +556,14 @@ export function MetadataStudio() {
               disabled={selected.length === 0}
             >
               <FileSpreadsheet /> Export CSV ({selected.length})
+            </Button>
+            <Button
+              className="w-full"
+              variant="outline"
+              onClick={exportJson}
+              disabled={selected.length === 0}
+            >
+              <FileJson /> Export JSON sidecar ({selected.length})
             </Button>
             <Button
               className="w-full"

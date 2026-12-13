@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: G4a
+- Current step: G4b
 - Phase gate: none
 
 ## Steps
@@ -94,7 +94,7 @@
 | G1 | Neon + Drizzle + migrations | done | e315fe5 | | | Schema for design/collection/items/favorites/presets/reports; migration committed and applied to Neon; better-auth + resend also installed |
 | G2 | Better Auth config | done | b37e979 | | | Lazy `lib/auth.ts` + `/api/auth/[...all]` route + `lib/auth-client.ts`; `/api/auth/ok` responds in unit test |
 | G3 | Auth schema + audit log | done | 505abf8 | | | user/session/account/verification with admin fields + audit_log; domain-table FKs; migration 0001 applied |
-| G4a | | todo | | | | |
+| G4a | Sign-up | done | 2b50aae | | | Form + zod validation + inline errors + axe e2e; Turnstile deferred; live sign-up email check deferred to G5 |
 | G4b | | todo | | | | |
 | G5 | | todo | | | | |
 | G6 | | todo | | | | |

@@ -22,6 +22,14 @@ export function SiteHeader() {
           <ThemeToggle />
           <Button
             size="sm"
+            variant="ghost"
+            nativeButton={false}
+            render={<Link href="/sign-in" />}
+          >
+            Sign in
+          </Button>
+          <Button
+            size="sm"
             className="hidden lg:inline-flex"
             nativeButton={false}
             render={<Link href="/studio/pattern" />}

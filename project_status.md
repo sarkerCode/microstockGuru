@@ -41,26 +41,26 @@
 | C6 | | done | 1ef8326 | d3d5296 | | |
 | C7 | | done | d3d5296 | 2a4f735 | | |
 | C8 | | done | 2a4f735 | 14235a9 | | |
-| D1 | | todo | | | | |
-| D2 | | todo | | | | |
-| D3 | | todo | | | | |
-| D4 | | todo | | | | |
-| D5 | | todo | | | | |
-| D6 | | todo | | | | |
+| D1 | | done | 9bca94e | a702c7e | | |
+| D2 | | done | 9bca94e | a702c7e | | |
+| D3 | | done | 9bca94e | a702c7e | | |
+| D4 | | done | 9bca94e | a702c7e | | |
+| D5 | | done | 9bca94e | a702c7e | | |
+| D6 | | done | 9bca94e | a702c7e | | |
 | D7 | | todo | | | | |
-| D8 | | todo | | | | |
+| D8 | | review | 9bca94e | bd44cdb | | Undo/redo store exists; timeline UI pending |
 | D9 | | todo | | | | |
-| D10 | | todo | | | | |
-| D11 | | todo | | | | |
-| D12 | | todo | | | | |
+| D10 | | done | 9bca94e | 14368e9 | | |
+| D11 | | done | 9bca94e | 14368e9 | | |
+| D12 | | done | 9bca94e | 14368e9 | | |
 | D13 | | todo | | | | |
-| D14 | | todo | | | | |
-| D15 | | todo | | | | |
-| D16 | | todo | | | | |
-| D17 | | todo | | | | |
-| D18 | | todo | | | | |
-| D19 | | todo | | | | |
-| D20a | | todo | | | | |
+| D14 | | review | 9bca94e | a702c7e | | Search, categories and favorites done; style lock toggle pending |
+| D15 | | review | 9bca94e | 8c3c6e5 | | Tune schema exists; panel UI pending |
+| D16 | | review | 9bca94e | 2a4f735 | | Layer store actions done; panel UI pending |
+| D17 | | done | 9bca94e | 14368e9 | | |
+| D18 | | review | 9bca94e | a702c7e | | Repeat and transparent background done; zoom and repeats-in-file pending |
+| D19 | | review | 9bca94e | a702c7e | | Categories and favorites done; Random N pending |
+| D20a | | done | 9bca94e | a702c7e | | |
 | D20b | | todo | | | | |
 | E1 | | todo | | | | |
 | E2 | | todo | | | | |

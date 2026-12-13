@@ -120,16 +120,16 @@
 | I5 | | todo | | | | |
 | I6 | | todo | | | | |
 | I7 | | todo | | | | |
-| J1 | | todo | | | | |
-| J2 | | todo | | | | |
-| J3 | | todo | | | | |
-| J4 | | todo | | | | |
-| J5 | | todo | | | | |
-| J6 | | todo | | | | |
-| J7 | | todo | | | | |
+| J1 | | done | 8fde624 | 9ebca12 | | |
+| J2 | | done | 8fde624 | 041ff8c | | |
+| J3 | | done | 8fde624 | 9ebca12 | | |
+| J4 | | review | 8fde624 | 9ebca12 | | Recipe-diff guard done; perceptual dHash pending |
+| J5 | | done | 8fde624 | 041ff8c | | |
+| J6 | | done | 8fde624 | 041ff8c | | |
+| J7 | | done | 8fde624 | 041ff8c | | |
 | J8 | | todo | | | | |
 | J9 | | todo | | | | |
-| J10 | | todo | | | | |
+| J10 | | review | 8fde624 | 9ebca12 | | CSV export done; file-level metadata embedding pending |
 | K1 | | todo | | | | |
 | K2 | | todo | | | | |
 | K3a | | todo | | | | |

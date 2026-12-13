@@ -1,6 +1,6 @@
 "use client";
 
-import { Dices, Download, Loader2, RotateCcw } from "lucide-react";
+import { Dices, Download, Loader2, RotateCcw, Star } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { PaletteEditor } from "@/components/studio/palette-editor";
@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { checkExport } from "@/config/marketplace";
+import { sceneBounds } from "@/engine/bounds";
 import { PALETTE_PRESETS } from "@/engine/palette";
 import {
   PNG_MODES,
@@ -158,10 +159,24 @@ function PngPreview({
   );
 }
 
+type SavedPreset = {
+  name: string;
+  key: Partial<KeyOptions>;
+  fit: "trim" | "full" | "square";
+  padding: number;
+};
+
+const CUSTOM_PRESETS_KEY = "microstockguru:png-presets";
+const FAVORITE_MODES_KEY = "microstockguru:png-favorites";
+
 export function PngStudio() {
   const [mode, setMode] = useState<PngModeId>("bokeh");
   const [seed, setSeed] = useState("png-1");
   const [query, setQuery] = useState("");
+  const [modeFilter, setModeFilter] = useState<"all" | "favorites">("all");
+  const [favoriteModes, setFavoriteModes] = useState<string[]>([]);
+  const [customPresets, setCustomPresets] = useState<SavedPreset[]>([]);
+  const [presetName, setPresetName] = useState("");
   const [palette, setPalette] = useState<string[]>([
     "#0b0d10",
     "#f5f5f2",
@@ -198,6 +213,23 @@ export function PngStudio() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
+  useEffect(() => {
+    try {
+      setCustomPresets(
+        JSON.parse(localStorage.getItem(CUSTOM_PRESETS_KEY) ?? "[]"),
+      );
+    } catch {
+      setCustomPresets([]);
+    }
+    try {
+      setFavoriteModes(
+        JSON.parse(localStorage.getItem(FAVORITE_MODES_KEY) ?? "[]"),
+      );
+    } catch {
+      setFavoriteModes([]);
+    }
+  }, []);
+
   const ratio =
     shape === "custom"
       ? Math.max(0.1, custom.w / custom.h)
@@ -233,7 +265,19 @@ export function PngStudio() {
     [ratio, longSide],
   );
 
+  const contentEstimate = useMemo(() => {
+    const bounds = sceneBounds(buildPngScene(settings));
+    if (!bounds) return null;
+
+    const scaleToExport = longSide / Math.max(settings.width, settings.height);
+    const width = Math.round(bounds.w * scaleToExport);
+    const height = Math.round(bounds.h * scaleToExport);
+
+    return { width, height, megapixels: (width * height) / 1e6 };
+  }, [settings, longSide]);
+
   const visibleModes = PNG_MODE_IDS.filter((id) => {
+    if (modeFilter === "favorites" && !favoriteModes.includes(id)) return false;
     const value = query.trim().toLowerCase();
     return (
       !value ||
@@ -254,6 +298,31 @@ export function PngStudio() {
       hue: Math.round(Math.random() * 360 - 180),
       colorStrength: Math.round(60 + Math.random() * 100),
     });
+  };
+
+  const toggleFavoriteMode = (id: string) => {
+    const next = favoriteModes.includes(id)
+      ? favoriteModes.filter((value) => value !== id)
+      : [...favoriteModes, id];
+    setFavoriteModes(next);
+    localStorage.setItem(FAVORITE_MODES_KEY, JSON.stringify(next));
+  };
+
+  const applyPreset = (preset: SavedPreset) => {
+    setKeyOptions({ ...keyOptions, ...preset.key });
+    setFit(preset.fit);
+    setPadding(preset.padding);
+  };
+
+  const saveCustomPreset = () => {
+    const name = presetName.trim() || `My preset ${customPresets.length + 1}`;
+    const next = [
+      ...customPresets,
+      { name, key: { ...keyOptions }, fit, padding },
+    ];
+    setCustomPresets(next);
+    localStorage.setItem(CUSTOM_PRESETS_KEY, JSON.stringify(next));
+    setPresetName("");
   };
 
   const reset = () => {
@@ -304,7 +373,7 @@ export function PngStudio() {
         const stats = keyImage(image, keyOptions);
         context.putImageData(image, 0, 0);
 
-        if (finishGrain > 0) {
+        if (finishGrain > 0 && exportBackground !== "transparent") {
           applyPostProcessing(canvas, {
             grain: finishGrain,
             blur: 0,
@@ -428,14 +497,30 @@ export function PngStudio() {
             onChange={(event) => setQuery(event.target.value)}
             className="h-8"
           />
+          <div className="flex gap-1">
+            <Button
+              size="sm"
+              variant={modeFilter === "all" ? "default" : "outline"}
+              onClick={() => setModeFilter("all")}
+            >
+              All
+            </Button>
+            <Button
+              size="sm"
+              variant={modeFilter === "favorites" ? "default" : "outline"}
+              onClick={() => setModeFilter("favorites")}
+            >
+              Favorites
+            </Button>
+          </div>
           <ul className="space-y-1">
             {visibleModes.map((id) => (
-              <li key={id}>
+              <li key={id} className="flex items-start gap-1">
                 <button
                   type="button"
                   onClick={() => setMode(id)}
                   aria-pressed={mode === id}
-                  className={`w-full rounded-md px-2 py-2 text-left text-xs transition-colors hover:bg-accent ${
+                  className={`flex-1 rounded-md px-2 py-2 text-left text-xs transition-colors hover:bg-accent ${
                     mode === id ? "bg-accent text-accent-foreground" : ""
                   }`}
                 >
@@ -445,6 +530,20 @@ export function PngStudio() {
                   <span className="block text-[10px] text-muted-foreground">
                     {PNG_MODES[id].category}
                   </span>
+                </button>
+                <button
+                  type="button"
+                  aria-label={
+                    favoriteModes.includes(id)
+                      ? "Remove mode from favorites"
+                      : "Add mode to favorites"
+                  }
+                  onClick={() => toggleFavoriteMode(id)}
+                  className="p-1 text-muted-foreground hover:text-primary"
+                >
+                  <Star
+                    className={`size-3.5 ${favoriteModes.includes(id) ? "fill-primary text-primary" : ""}`}
+                  />
                 </button>
               </li>
             ))}
@@ -620,6 +719,32 @@ export function PngStudio() {
                 </Button>
               ))}
             </div>
+            <div className="flex gap-1">
+              <Input
+                value={presetName}
+                onChange={(event) => setPresetName(event.target.value)}
+                placeholder="Preset name"
+                className="h-7 text-xs"
+              />
+              <Button size="sm" variant="outline" onClick={saveCustomPreset}>
+                Save
+              </Button>
+            </div>
+            {customPresets.length > 0 ? (
+              <div className="flex flex-wrap gap-1">
+                {customPresets.map((preset, index) => (
+                  <Button
+                    key={`${preset.name}-${index}`}
+                    size="sm"
+                    variant="secondary"
+                    className="h-6 px-2 text-[10px]"
+                    onClick={() => applyPreset(preset)}
+                  >
+                    {preset.name}
+                  </Button>
+                ))}
+              </div>
+            ) : null}
             <div className="space-y-2">
               <Label className="text-xs">Method</Label>
               <Select
@@ -756,6 +881,11 @@ export function PngStudio() {
               max={20}
               onChange={setPadding}
             />
+            <p className="text-[11px] text-muted-foreground">
+              {contentEstimate
+                ? `Content ≈ ${contentEstimate.width}×${contentEstimate.height} px · ${contentEstimate.megapixels.toFixed(1)} MP · 300 DPI (before padding)`
+                : "No visible content to export"}
+            </p>
 
             <div className="space-y-2">
               <Label className="text-xs">Background</Label>

@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: J10
+- Current step: G12
 - Phase gate: none
 
 ## Steps
@@ -103,7 +103,7 @@
 | G9 | | todo | | | | |
 | G10 | | todo | | | | |
 | G11 | | todo | | | | |
-| G12 | | todo | | | | |
+| G12 | Minimal legal docs | done | 0a46393 | | | Terms, privacy, retention/erasure in docs/legal; contact placeholder filled at deploy |
 | H1 | | todo | | | | |
 | H2 | | todo | | | | |
 | H3 | | todo | | | | |

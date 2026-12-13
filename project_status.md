@@ -80,16 +80,16 @@
 | E15 | | done | 7bb7d42 | 0e42a27 | | Scene-bounds estimate before export |
 | E16 | | done | 8844f60 | f6bb28b | | |
 | E17 | | done | 8844f60 | f6bb28b | | |
-| F1 | | todo | | | | |
-| F2 | | todo | | | | |
-| F3 | | todo | | | | |
-| F4 | | todo | | | | |
-| F5 | | todo | | | | |
-| F6 | | todo | | | | |
-| F7 | | todo | | | | |
-| F8 | | todo | | | | |
-| F9 | | todo | | | | |
-| F10 | | todo | | | | |
+| F1 | | done | 0a81259 | 8350dbd | | |
+| F2 | | done | 0a81259 | 8350dbd | | |
+| F3 | | done | 0a81259 | 8350dbd | | |
+| F4 | | done | 0a81259 | 8350dbd | | |
+| F5 | | done | 0a81259 | 8350dbd | | |
+| F6 | | done | 0a81259 | 8350dbd | | |
+| F7 | | done | 0a81259 | 8350dbd | | |
+| F8 | | done | 0a81259 | 0fde029 | | |
+| F9 | | done | 0a81259 | 8350dbd | | |
+| F10 | | done | 0a81259 | 1ea6578 | | SVG vector-safe unit test |
 | G0 | | todo | | | | |
 | G1 | Neon + Drizzle + migrations | in_progress | | | | Neon project bitter-fog-58784601 linked; env in .env.local (ignored); @neon deps landed with A2; Drizzle/migrations pending |
 | G2 | | todo | | | | |

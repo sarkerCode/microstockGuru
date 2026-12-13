@@ -10,7 +10,7 @@
 | ID | Step | Status | Base | Merge | PR | Notes |
 |---|---|---|---|---|---|---|
 | A0 | Repo intake | done | - | fde4548 | - | Initial commit on main |
-| A1 | Next.js spike/scaffold | done | 26b5a4a | | | Next 16.5.1; local lint/typecheck/test/build green; Vercel preview blocked in this environment |
+| A1 | Next.js spike/scaffold | done | 26b5a4a | 38dc988 | - | Next 16.5.1; local lint/typecheck/test/build green; Vercel preview blocked in this environment |
 | A2 | | todo | | | | |
 | A3 | | todo | | | | |
 | A4 | | todo | | | | |

@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: J4
+- Current step: J8
 - Phase gate: none
 
 ## Steps
@@ -127,7 +127,7 @@
 | J5 | | done | 8fde624 | 041ff8c | | |
 | J6 | | done | 8fde624 | 041ff8c | | |
 | J7 | | done | 8fde624 | 041ff8c | | |
-| J8 | | todo | | | | |
+| J8 | Read file metadata locally | done | 634465b | | | PNG tEXt/iTXt + JPEG EXIF/XMP parsed in browser; files never leave the browser |
 | J9 | | todo | | | | |
 | J10 | | review | 8fde624 | 9ebca12 | | CSV export done; file-level metadata embedding pending |
 | K1 | | todo | | | | |

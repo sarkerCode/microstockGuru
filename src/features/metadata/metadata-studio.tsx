@@ -1,6 +1,6 @@
 "use client";
 
-import { FileArchive, FileSpreadsheet, Loader2, Wand2 } from "lucide-react";
+import { FileArchive, FileSpreadsheet, Loader2, Upload, Wand2 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { strToU8, zipSync } from "fflate";
 
@@ -35,6 +35,7 @@ import { randomRecipe } from "@/features/pattern/random-recipe";
 import { downloadBlob } from "@/lib/download";
 import { planSize } from "@/lib/export";
 import { toAdobeCsv } from "@/lib/metadata/csv";
+import { readImageMetadata } from "@/lib/metadata/read";
 import type { Recipe } from "@/recipe/schema";
 import { renderScene } from "@/renderers/canvas";
 import { useStudio } from "@/store/studio";
@@ -182,6 +183,30 @@ export function MetadataStudio() {
           : item,
       ),
     );
+  };
+
+  const importFile = async (file: File | undefined) => {
+    if (!file || !current) return;
+    const parsed = readImageMetadata(new Uint8Array(await file.arrayBuffer()));
+    const hasMetadata =
+      parsed.title ||
+      parsed.description ||
+      parsed.keywords ||
+      parsed.category;
+    if (!hasMetadata) {
+      setMessage(`No embedded metadata found in ${file.name}`);
+      return;
+    }
+
+    updateMetadata({
+      ...(parsed.title ? { title: parsed.title } : {}),
+      ...(parsed.description ? { description: parsed.description } : {}),
+      ...(parsed.keywords
+        ? { keywords: parsed.keywords.slice(0, profile.maxKeywords) }
+        : {}),
+      ...(parsed.category ? { category: parsed.category } : {}),
+    });
+    setMessage(`Read metadata from ${file.name} locally; the file was never uploaded`);
   };
 
   const addKeyword = () => {
@@ -375,6 +400,23 @@ export function MetadataStudio() {
                 </span>
               ) : null}
             </div>
+
+            {current ? (
+              <label className="flex cursor-pointer items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground">
+                <Upload className="size-3" />
+                Import metadata from image
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg"
+                  className="sr-only"
+                  aria-label="Import metadata from image file"
+                  onChange={(event) => {
+                    void importFile(event.target.files?.[0]);
+                    event.target.value = "";
+                  }}
+                />
+              </label>
+            ) : null}
 
             {current ? (
               <>

@@ -8,6 +8,7 @@
 - **Hosting:** Vercel Hobby (personal, non-commercial) + Neon Free + Resend Free
 - **Fallback host:** Netlify Free (OpenNext adapter) only if Vercel is unavailable
 - **License:** MIT
+- **Preview:** https://microstock-guru.vercel.app/
 
 ---
 
@@ -369,7 +370,7 @@ Every row = one branch, one PR, one commit. `(S/M/L)` is the T-shirt size.
 |---|---|---|---|
 | A0 (M) | Clone repo · remove old PLAN.md · copy this plan · status + AGENTS · LICENSE (MIT) · branch protection · gitleaks · Dependabot | Files committed; protections on | `chore(repo): add project status, agent rules, plan and MIT license` |
 | A1 (L) | Next 16 spike: `proxy.ts`, Turbopack build, OffscreenCanvas in Safari, Better Auth compat · scaffold TS strict, Tailwind, shadcn, pnpm · one smoke test · CI · Vercel preview · ADR-001 version pins | Spike documented; CI green; preview live | `chore(app): scaffold Next.js 16 with TypeScript, Tailwind and shadcn` |
-| A2 (M) | Vitest · Playwright · axe harness (serious/critical fails CI) · AGENTS test commands | Sample tests run in CI | `test(setup): add Vitest, Playwright and axe harness` |
+| A2 (M) | Playwright · axe harness (serious/critical fails CI) · AGENTS test commands (Vitest landed in A1) | Sample E2E and axe tests run in CI | `test(setup): add Playwright and axe harness` |
 | A3 (M) | Theme tokens · one-click toggle · persistence · no flash | Both themes pass contrast | `feat(theme): add dark and light tokens with one-click toggle` |
 | A4 (M) | Header · nav · mobile rail · footer | 360/768/1440 px | `feat(shell): add responsive header, nav, mobile rail and footer` |
 | A5 (S) | Logo · favicon · base metadata · social preview | Icons and preview render | `feat(brand): add logo, favicon and base metadata` |

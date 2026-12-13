@@ -27,6 +27,7 @@ The A1 spike must prove that the chosen stack works before the build depends on 
 ## Spike checklist
 
 - [x] `pnpm build` succeeds on Next 16.5.1 (Turbopack).
+- [x] Vercel preview deployed: https://microstock-guru.vercel.app/
 - [ ] `proxy.ts` behaves as the optimistic redirect layer (verify with the first protected route).
 - [ ] OffscreenCanvas in Safari (manual device test; not available in this environment).
 - [ ] Better Auth compatibility (verify at G2).

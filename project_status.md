@@ -16,7 +16,7 @@
 | A4 | App shell | done | 6712c03 | | | Header, nav, mobile rail, footer + placeholder studio routes; axe e2e passes |
 | A5 | Brand | done | d04195d | | | Brand mark, icon.svg, metadata and viewport |
 | A6 | Env + security + errors | done | abe4e8d | | | Typed env, CSP/security headers, 404/error/global-error; tests pass |
-| A7 | | todo | | | | |
+| A7 | Observability | done | 3faa3a6 | | | Vercel Analytics + Speed Insights; sanitized server error logging; provider DSN later |
 | B0 | | todo | | | | |
 | B1 | | todo | | | | |
 | B1b | | todo | | | | |

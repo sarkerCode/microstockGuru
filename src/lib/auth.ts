@@ -5,13 +5,38 @@ import { admin } from "better-auth/plugins";
 
 import { getDb } from "@/db";
 import * as schema from "@/db/schema";
+import { sendEmail } from "@/lib/email";
+import { passwordResetEmail, verificationEmail } from "@/lib/email-templates";
 
 function createAuth() {
   return betterAuth({
     secret: process.env.BETTER_AUTH_SECRET,
     baseURL: process.env.BETTER_AUTH_URL ?? process.env.NEXT_PUBLIC_SITE_URL,
     database: drizzleAdapter(getDb(), { provider: "pg", schema }),
-    emailAndPassword: { enabled: true },
+    emailAndPassword: {
+      enabled: true,
+      sendResetPassword: async ({ user, url }) => {
+        const content = passwordResetEmail(user.name, url);
+        await sendEmail({
+          to: user.email,
+          subject: content.subject,
+          html: content.html,
+          text: content.text,
+        });
+      },
+    },
+    emailVerification: {
+      sendOnSignUp: true,
+      sendVerificationEmail: async ({ user, url }) => {
+        const content = verificationEmail(user.name, url);
+        await sendEmail({
+          to: user.email,
+          subject: content.subject,
+          html: content.html,
+          text: content.text,
+        });
+      },
+    },
     plugins: [admin(), nextCookies()],
   });
 }

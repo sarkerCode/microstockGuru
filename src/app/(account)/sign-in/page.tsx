@@ -15,10 +15,20 @@ export default function SignInPage() {
       description="Sign in to save designs and use the gallery."
       footer={
         <>
-          New here?{" "}
-          <Link href="/sign-up" className="underline underline-offset-4">
-            Create an account
-          </Link>
+          <p>
+            <Link
+              href="/forgot-password"
+              className="underline underline-offset-4"
+            >
+              Forgot password?
+            </Link>
+          </p>
+          <p>
+            New here?{" "}
+            <Link href="/sign-up" className="underline underline-offset-4">
+              Create an account
+            </Link>
+          </p>
         </>
       }
     >

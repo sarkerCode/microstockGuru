@@ -17,21 +17,21 @@
 | A5 | Brand | done | d04195d | abe4e8d | | Brand mark, icon.svg, metadata and viewport |
 | A6 | Env + security + errors | done | abe4e8d | 068fa42 | | Typed env, CSP/security headers, 404/error/global-error; tests pass |
 | A7 | Observability | done | 3faa3a6 | b2f48ae | | Vercel Analytics + Speed Insights; sanitized server error logging; provider DSN later |
-| B0 | | todo | | | | |
-| B1 | | todo | | | | |
-| B1b | | todo | | | | |
-| B2 | | todo | | | | |
-| B3 | | todo | | | | |
-| B4 | | todo | | | | |
-| B5 | | todo | | | | |
-| B6 | | todo | | | | |
-| B7 | | todo | | | | |
-| B8 | | todo | | | | |
-| B9 | | todo | | | | |
-| B10 | | todo | | | | |
-| B11 | | todo | | | | |
-| B12 | | todo | | | | |
-| B13 | | todo | | | | |
+| B0 | | done | fca172c | 23247a3 | | |
+| B1 | | done | 23247a3 | 295cc4c | | |
+| B1b | | done | 295cc4c | aeff90b | | |
+| B2 | | done | aeff90b | c11aafb | | |
+| B3 | | done | c11aafb | 3fd6801 | | |
+| B4 | | done | 3fd6801 | d99fee4 | | |
+| B5 | | done | d99fee4 | da27f43 | | |
+| B6 | | done | da27f43 | 11a9e4b | | |
+| B7 | | done | - | - | | Combined with B6 in 11a9e4b |
+| B8 | | done | 11a9e4b | 1c2a4e5 | | |
+| B9 | | done | 1c2a4e5 | 52d438d | | |
+| B10 | | done | - | - | | Combined with B9 in 52d438d |
+| B11 | | done | 52d438d | 60a9efb | | |
+| B12 | | done | 60a9efb | 1ed3ddf | | |
+| B13 | | review | 1ed3ddf | 187cf5a | | Queue/cancel tested; OffscreenCanvas fallback and 100ms benchmark pending |
 | C0 | | todo | | | | |
 | C1 | | todo | | | | |
 | C2 | | todo | | | | |

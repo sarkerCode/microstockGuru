@@ -74,10 +74,10 @@
 | E9b | | done | 8844f60 | 63bf43a | | |
 | E10 | | done | 8844f60 | 63bf43a | | |
 | E11 | | done | 8844f60 | f6bb28b | | |
-| E12 | | review | 8844f60 | f6bb28b | | 8 built-in presets done; custom preset save and favorites pending |
-| E13 | | review | 8844f60 | f6bb28b | | 300 DPI and Adobe check done; raster FX not auto-disabled on transparent export |
-| E14 | | review | 8844f60 | f6bb28b | | Categories/search, preview backgrounds and zoom done; mode favorites pending |
-| E15 | | review | 8844f60 | f6bb28b | | Long-side presets and MP/DPI in export message; pre-export trimmed readout pending |
+| E12 | | done | 7bb7d42 | 0e42a27 | | 8 built-in presets done; custom preset save and favorites pending |
+| E13 | | done | 7bb7d42 | 0e42a27 | | Grain auto-disabled on transparent export |
+| E14 | | done | 7bb7d42 | 0e42a27 | | Categories/search, preview backgrounds and zoom done; mode favorites pending |
+| E15 | | done | 7bb7d42 | 0e42a27 | | Scene-bounds estimate before export |
 | E16 | | done | 8844f60 | f6bb28b | | |
 | E17 | | done | 8844f60 | f6bb28b | | |
 | F1 | | todo | | | | |

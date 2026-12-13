@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: M4 (next)
+- Current step: G2
 - Phase gate: none
 
 ## Steps
@@ -91,7 +91,7 @@
 | F9 | | done | 0a81259 | 8350dbd | | |
 | F10 | | done | 0a81259 | 1ea6578 | | SVG vector-safe unit test |
 | G0 | Email + shared rate limit | done | e3c4478 | 6fa5820 | | Resend + Upstash via REST (no new deps: npm registry unreachable); Turnstile deferred per handoff; mocked unit tests |
-| G1 | Neon + Drizzle + migrations | in_progress | | | | Neon project bitter-fog-58784601 linked; env in .env.local (ignored); @neon deps landed with A2; Drizzle/migrations pending |
+| G1 | Neon + Drizzle + migrations | done | e315fe5 | | | Schema for design/collection/items/favorites/presets/reports; migration committed and applied to Neon; better-auth + resend also installed |
 | G2 | | todo | | | | |
 | G3 | | todo | | | | |
 | G4a | | todo | | | | |

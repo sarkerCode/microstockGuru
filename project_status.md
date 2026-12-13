@@ -14,7 +14,7 @@
 | A2 | Test harness | done | 86ebb3f | | | Local Chrome e2e + axe passed; CI workflow configured; Chromium CDN blocked locally |
 | A3 | Theme tokens + toggle | done | c578e84 | | | Brand tokens (ink/citron, paper/teal); custom provider, no next-themes; contrast pairs 5.47+ |
 | A4 | App shell | done | 6712c03 | | | Header, nav, mobile rail, footer + placeholder studio routes; axe e2e passes |
-| A5 | | todo | | | | |
+| A5 | Brand | done | d04195d | | | Brand mark, icon.svg, metadata and viewport |
 | A6 | | todo | | | | |
 | A7 | | todo | | | | |
 | B0 | | todo | | | | |

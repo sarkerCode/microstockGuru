@@ -32,15 +32,15 @@
 | B11 | | done | 52d438d | 60a9efb | | |
 | B12 | | done | 60a9efb | 1ed3ddf | | |
 | B13 | | review | 1ed3ddf | 187cf5a | | Queue/cancel tested; OffscreenCanvas fallback and 100ms benchmark pending |
-| C0 | | todo | | | | |
-| C1 | | todo | | | | |
-| C2 | | todo | | | | |
-| C3 | | todo | | | | |
-| C4 | | todo | | | | |
-| C5 | | todo | | | | |
-| C6 | | todo | | | | |
-| C7 | | todo | | | | |
-| C8 | | todo | | | | |
+| C0 | | done | 99b2d4e | 40c22d9 | | |
+| C1 | | done | 40c22d9 | c3ecafe | | |
+| C2 | | done | c3ecafe | f90bb4d | | |
+| C3 | | done | f90bb4d | bd44cdb | | |
+| C4 | | done | bd44cdb | c8334fd | | |
+| C5 | | done | c8334fd | 1ef8326 | | |
+| C6 | | done | 1ef8326 | d3d5296 | | |
+| C7 | | done | d3d5296 | 2a4f735 | | |
+| C8 | | done | 2a4f735 | 14235a9 | | |
 | D1 | | todo | | | | |
 | D2 | | todo | | | | |
 | D3 | | todo | | | | |

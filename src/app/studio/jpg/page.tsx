@@ -1,14 +1,11 @@
-import { ImageIcon } from "lucide-react";
+import type { Metadata } from "next";
 
-import { ComingSoon } from "@/components/coming-soon";
+import { JpgStudio } from "@/features/jpg/jpg-studio";
+
+export const metadata: Metadata = {
+  title: "JPG Studio",
+};
 
 export default function JpgStudioPage() {
-  return (
-    <ComingSoon
-      icon={ImageIcon}
-      release="Release 0.2"
-      title="JPG Studio"
-      description="Build grainy gradient and paper backgrounds with a full style library, tune controls and marketplace-safe JPEG export."
-    />
-  );
+  return <JpgStudio />;
 }

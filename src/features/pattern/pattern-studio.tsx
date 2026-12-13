@@ -3,6 +3,7 @@
 import { ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { BackdropPanel } from "@/components/studio/backdrop-panel";
 import { ExportPanel } from "@/components/studio/export-panel";
 import { HistoryPanel } from "@/components/studio/history-panel";
 import { LayerPanel } from "@/components/studio/layer-panel";
@@ -29,14 +30,20 @@ export function PatternStudio() {
   const [zoom, setZoom] = useState(100);
 
   useEffect(() => {
-    const hash = window.location.hash;
-    if (!hash.startsWith("#r=")) return;
+    const load = () => {
+      const hash = window.location.hash;
+      if (!hash.startsWith("#r=")) return;
 
-    try {
-      setRecipe(decodeRecipe(hash.slice(3)));
-    } catch {
-      // Ignore malformed share links.
-    }
+      try {
+        setRecipe(decodeRecipe(hash.slice(3)));
+      } catch {
+        // Ignore malformed share links.
+      }
+    };
+
+    load();
+    window.addEventListener("hashchange", load);
+    return () => window.removeEventListener("hashchange", load);
   }, [setRecipe]);
 
   useEffect(() => {
@@ -186,6 +193,7 @@ export function PatternStudio() {
       right={
         <div className="space-y-3">
           <PatternControls />
+          <BackdropPanel />
           <PaletteEditor />
           <TunePanel />
           <LayerPanel />

@@ -33,7 +33,95 @@ function withOutline(
   });
 }
 
+function backdropNodes(
+  layer: RecipeLayer,
+  width: number,
+  height: number,
+  palette: string[],
+): SceneNode[] {
+  const type = String(layer.params.backdrop ?? "none");
+  if (type === "none") return [];
+
+  const density = Math.max(
+    2,
+    Math.min(40, Number(layer.params.density ?? 12)),
+  );
+  const strength =
+    Math.max(0, Math.min(100, Number(layer.params.strength ?? 45))) / 100;
+  const color = String(layer.params.color ?? palette[1] ?? "#000000");
+
+  const columns = Math.max(2, Math.round(density));
+  const rows = Math.max(2, Math.round(density * (height / width)));
+  const cellX = width / columns;
+  const cellY = height / rows;
+  const nodes: SceneNode[] = [];
+
+  if (type === "grid") {
+    for (let i = 0; i < columns; i++) {
+      nodes.push({ type: "rect", x: i * cellX, y: 0, w: 1, h: height, fill: color });
+    }
+    for (let j = 0; j < rows; j++) {
+      nodes.push({ type: "rect", x: 0, y: j * cellY, w: width, h: 1, fill: color });
+    }
+  } else if (type === "gingham") {
+    const vertical: SceneNode[] = [];
+    const horizontal: SceneNode[] = [];
+
+    for (let i = 0; i < columns; i++) {
+      vertical.push({ type: "rect", x: i * cellX, y: 0, w: cellX * 0.4, h: height, fill: color });
+    }
+    for (let j = 0; j < rows; j++) {
+      horizontal.push({ type: "rect", x: 0, y: j * cellY, w: width, h: cellY * 0.4, fill: color });
+    }
+
+    nodes.push(
+      { type: "group", transform: [1, 0, 0, 1, 0, 0], opacity: strength, children: vertical },
+      { type: "group", transform: [1, 0, 0, 1, 0, 0], opacity: strength * 0.6, children: horizontal },
+    );
+  } else if (type === "dots") {
+    for (let j = 0; j < rows; j++) {
+      for (let i = 0; i < columns; i++) {
+        nodes.push({
+          type: "circle",
+          x: (i + 0.5) * cellX,
+          y: (j + 0.5) * cellY,
+          r: Math.max(1, Math.min(cellX, cellY) * 0.12),
+          fill: color,
+        });
+      }
+    }
+  } else if (type === "waves") {
+    for (let row = 0; row < rows; row++) {
+      const y0 = (row + 0.5) * cellY;
+      const phase = (row / rows) * Math.PI * 2;
+      const points: [number, number][] = Array.from(
+        { length: 49 },
+        (_, index) => {
+          const t = index / 48;
+          return [
+            t * width,
+            y0 + Math.sin(t * Math.PI * 4 + phase) * cellY * 0.35,
+          ];
+        },
+      );
+
+      nodes.push({
+        type: "path",
+        points,
+        closed: false,
+        stroke: color,
+        strokeWidth: Math.max(1, cellY * 0.08),
+      });
+    }
+  }
+
+  return nodes;
+}
+
 function layerNodes(layer: RecipeLayer, recipe: Recipe, palette: string[]) {
+  if (layer.kind === "grid") {
+    return backdropNodes(layer, recipe.tile.w, recipe.tile.h, palette);
+  }
   if (layer.kind !== "motif") return [];
 
   const motif = MOTIFS[String(layer.params.motif ?? "dots")];

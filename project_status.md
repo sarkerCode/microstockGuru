@@ -62,24 +62,24 @@
 | D19 | | review | 538e555 | a702c7e | | Categories and favorites done; Random N behavior ambiguous, confirm with owner |
 | D20a | | done | 9bca94e | a702c7e | | |
 | D20b | | done | 538e555 | 10ee455 | | Gingham, grid, dots and waves backdrop |
-| E1 | | todo | | | | |
-| E2 | | todo | | | | |
-| E3 | | todo | | | | |
-| E4 | | todo | | | | |
-| E5 | | todo | | | | |
-| E6 | | todo | | | | |
-| E7 | | todo | | | | |
-| E8 | | todo | | | | |
-| E9a | | todo | | | | |
-| E9b | | todo | | | | |
-| E10 | | todo | | | | |
-| E11 | | todo | | | | |
-| E12 | | todo | | | | |
-| E13 | | todo | | | | |
-| E14 | | todo | | | | |
-| E15 | | todo | | | | |
-| E16 | | todo | | | | |
-| E17 | | todo | | | | |
+| E1 | | done | 8844f60 | f6bb28b | | |
+| E2 | | done | 8844f60 | 499cfb2 | | |
+| E3 | | done | 8844f60 | 499cfb2 | | |
+| E4 | | done | 8844f60 | 499cfb2 | | |
+| E5 | | done | 8844f60 | 499cfb2 | | |
+| E6 | | done | 8844f60 | 499cfb2 | | |
+| E7 | | done | 8844f60 | 499cfb2 | | |
+| E8 | | done | 8844f60 | f6bb28b | | |
+| E9a | | done | 8844f60 | 63bf43a | | Algorithm implemented and covered by keyer tests |
+| E9b | | done | 8844f60 | 63bf43a | | |
+| E10 | | done | 8844f60 | 63bf43a | | |
+| E11 | | done | 8844f60 | f6bb28b | | |
+| E12 | | review | 8844f60 | f6bb28b | | 8 built-in presets done; custom preset save and favorites pending |
+| E13 | | review | 8844f60 | f6bb28b | | 300 DPI and Adobe check done; raster FX not auto-disabled on transparent export |
+| E14 | | review | 8844f60 | f6bb28b | | Categories/search, preview backgrounds and zoom done; mode favorites pending |
+| E15 | | review | 8844f60 | f6bb28b | | Long-side presets and MP/DPI in export message; pre-export trimmed readout pending |
+| E16 | | done | 8844f60 | f6bb28b | | |
+| E17 | | done | 8844f60 | f6bb28b | | |
 | F1 | | todo | | | | |
 | F2 | | todo | | | | |
 | F3 | | todo | | | | |

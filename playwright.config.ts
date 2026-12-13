@@ -9,6 +9,8 @@ export default defineConfig({
   use: {
     baseURL: "http://localhost:3000",
     trace: "on-first-retry",
+    // CI downloads Chromium; locally use the installed Chrome to avoid the CDN.
+    channel: process.env.CI ? undefined : "chrome",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {

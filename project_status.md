@@ -11,7 +11,7 @@
 |---|---|---|---|---|---|---|
 | A0 | Repo intake | done | - | fde4548 | - | Initial commit on main |
 | A1 | Next.js spike/scaffold | done | 26b5a4a | 38dc988 | - | Next 16.5.1; local lint/typecheck/test/build green; preview live at https://microstock-guru.vercel.app/ |
-| A2 | Test harness | review | | | | Playwright + axe config in repo; e2e pending Chromium install |
+| A2 | Test harness | done | 86ebb3f | | | Local Chrome e2e + axe passed; CI workflow configured; Chromium CDN blocked locally |
 | A3 | | todo | | | | |
 | A4 | | todo | | | | |
 | A5 | | todo | | | | |

@@ -5,21 +5,23 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { createRng } from "@/engine/rng";
 import { randomPalette } from "@/engine/palette";
-import { useStudio } from "@/store/studio";
+import { createRng } from "@/engine/rng";
 
-export function PaletteEditor() {
-  const recipe = useStudio((state) => state.recipe);
-  const setRecipe = useStudio((state) => state.setRecipe);
+export function PaletteEditor({
+  palette,
+  seed,
+  onChange,
+}: {
+  palette: string[];
+  seed: string;
+  onChange: (palette: string[]) => void;
+}) {
   const [locked, setLocked] = useState<Set<number>>(new Set());
   const [nonce, setNonce] = useState(0);
 
   const setColor = (index: number, color: string) => {
-    setRecipe({
-      ...recipe,
-      palette: recipe.palette.map((value, i) => (i === index ? color : value)),
-    });
+    onChange(palette.map((value, i) => (i === index ? color : value)));
   };
 
   const toggleLock = (index: number) => {
@@ -32,26 +34,19 @@ export function PaletteEditor() {
   };
 
   const shuffle = () => {
-    const lockedColors = recipe.palette.filter((_, index) => locked.has(index));
-    const next = randomPalette(
-      createRng(`${recipe.seed}-${nonce}`),
-      lockedColors,
-    );
-    setRecipe({ ...recipe, palette: next });
+    const lockedColors = palette.filter((_, index) => locked.has(index));
+    onChange(randomPalette(createRng(`${seed}-${nonce}`), lockedColors));
     setNonce((value) => value + 1);
   };
 
   const addColor = () => {
-    if (recipe.palette.length >= 12) return;
-    setRecipe({ ...recipe, palette: [...recipe.palette, "#ffffff"] });
+    if (palette.length >= 12) return;
+    onChange([...palette, "#ffffff"]);
   };
 
   const removeColor = (index: number) => {
-    if (recipe.palette.length <= 1) return;
-    setRecipe({
-      ...recipe,
-      palette: recipe.palette.filter((_, i) => i !== index),
-    });
+    if (palette.length <= 1) return;
+    onChange(palette.filter((_, i) => i !== index));
     setLocked(new Set());
   };
 
@@ -70,7 +65,7 @@ export function PaletteEditor() {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        {recipe.palette.map((color, index) => (
+        {palette.map((color, index) => (
           <div key={`${color}-${index}`} className="group relative">
             <Input
               type="color"
@@ -81,9 +76,7 @@ export function PaletteEditor() {
             />
             <button
               type="button"
-              aria-label={
-                locked.has(index) ? "Unlock color" : "Lock color"
-              }
+              aria-label={locked.has(index) ? "Unlock color" : "Lock color"}
               onClick={() => toggleLock(index)}
               className="absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full border bg-background text-muted-foreground shadow-sm"
             >
@@ -108,7 +101,7 @@ export function PaletteEditor() {
       </div>
 
       <p className="text-xs text-muted-foreground">
-        {locked.size} locked · {recipe.palette.length} colors
+        {locked.size} locked · {palette.length} colors
       </p>
     </section>
   );

@@ -194,7 +194,11 @@ export function PatternStudio() {
         <div className="space-y-3">
           <PatternControls />
           <BackdropPanel />
-          <PaletteEditor />
+          <PaletteEditor
+            palette={recipe.palette}
+            seed={recipe.seed}
+            onChange={(palette) => setRecipe({ ...recipe, palette })}
+          />
           <TunePanel />
           <LayerPanel />
           <HistoryPanel />

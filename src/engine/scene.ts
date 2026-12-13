@@ -8,9 +8,22 @@ export type Mat2D = readonly [
 ];
 
 export type SceneNode =
-  | { type: "group"; transform: Mat2D; children: SceneNode[] }
+  | {
+      type: "group";
+      transform: Mat2D;
+      opacity?: number;
+      children: SceneNode[];
+    }
   | { type: "rect"; x: number; y: number; w: number; h: number; fill: string }
-  | { type: "circle"; x: number; y: number; r: number; fill: string }
+  | {
+      type: "circle";
+      x: number;
+      y: number;
+      r: number;
+      fill: string;
+      stroke?: string;
+      strokeWidth?: number;
+    }
   | {
       type: "path";
       points: [number, number][];
@@ -38,6 +51,7 @@ function canonicalNode(node: SceneNode): unknown {
       return [
         "g",
         node.transform.map(quantize),
+        node.opacity === undefined ? null : quantize(node.opacity),
         node.children.map(canonicalNode),
       ];
     case "rect":
@@ -56,6 +70,8 @@ function canonicalNode(node: SceneNode): unknown {
         quantize(node.y),
         quantize(node.r),
         node.fill,
+        node.stroke ?? null,
+        node.strokeWidth === undefined ? null : quantize(node.strokeWidth),
       ];
     case "path":
       return [

@@ -15,13 +15,13 @@ const q = (value: number) => {
 function nodeSvg(node: SceneNode): string {
   switch (node.type) {
     case "group":
-      return `<g transform="matrix(${node.transform.map(q).join(" ")})">${node.children
+      return `<g transform="matrix(${node.transform.map(q).join(" ")})"${node.opacity === undefined ? "" : ` opacity="${q(node.opacity)}"`}>${node.children
         .map(nodeSvg)
         .join("")}</g>`;
     case "rect":
       return `<rect x="${q(node.x)}" y="${q(node.y)}" width="${q(node.w)}" height="${q(node.h)}" fill="${escape(node.fill)}"/>`;
     case "circle":
-      return `<circle cx="${q(node.x)}" cy="${q(node.y)}" r="${q(node.r)}" fill="${escape(node.fill)}"/>`;
+      return `<circle cx="${q(node.x)}" cy="${q(node.y)}" r="${q(node.r)}" fill="${escape(node.fill)}"${node.stroke ? ` stroke="${escape(node.stroke)}" stroke-width="${q(node.strokeWidth ?? 1)}"` : ""}/>`;
     case "path": {
       const d = `${node.points
         .map(([x, y], index) => `${index === 0 ? "M" : "L"}${q(x)} ${q(y)}`)

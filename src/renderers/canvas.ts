@@ -5,6 +5,7 @@ function drawNode(ctx: CanvasRenderingContext2D, node: SceneNode): void {
     case "group": {
       ctx.save();
       ctx.transform(...node.transform);
+      if (node.opacity !== undefined) ctx.globalAlpha *= node.opacity;
       for (const child of node.children) drawNode(ctx, child);
       ctx.restore();
       break;
@@ -19,6 +20,11 @@ function drawNode(ctx: CanvasRenderingContext2D, node: SceneNode): void {
       ctx.beginPath();
       ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2);
       ctx.fill();
+      if (node.stroke) {
+        ctx.strokeStyle = node.stroke;
+        ctx.lineWidth = node.strokeWidth ?? 1;
+        ctx.stroke();
+      }
       break;
     }
     case "path": {

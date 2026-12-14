@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: M7
+- Current step: M8
 - Phase gate: none
 
 ## Steps
@@ -147,7 +147,7 @@
 | M4 | Event cards with score and timeline | done | 732c26a | | | Score, countdown, shoot/upload state badges and a 90-day timeline bar per event; pure engine tested |
 | M5 | Favorites + hero badge | done | 55fbd26 | | | localStorage favorites via useSyncExternalStore, hero card for the next favorite, star toggle; unit + e2e |
 | M6 | Event detail modal | done | d1c42c3 | | | Dialog with date, windows, regions, keywords and source; keyboard e2e (Enter opens, Escape closes) |
-| M7 | | todo | | | | |
+| M7 | Keyword generator | done | c53791b | | | Marketplace-capped keywords, deduped, event-specific terms first so the top 10 weigh most; platform select + copy in the modal |
 | M8 | | todo | | | | |
 | M9 | | todo | | | | |
 | M10 | | todo | | | | |

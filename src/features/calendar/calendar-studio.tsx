@@ -4,6 +4,7 @@ import { RotateCcw, Search, Star } from "lucide-react";
 import { useMemo, useState, useSyncExternalStore } from "react";
 
 import { Button } from "@/components/ui/button";
+import { MARKETPLACE_PROFILES } from "@/config/marketplace";
 import {
   Dialog,
   DialogContent,
@@ -22,6 +23,7 @@ import {
 } from "@/components/ui/select";
 import { CALENDAR_EVENTS } from "@/engine/calendar/events";
 import { daysBetween, formatDate, type CalendarDate } from "@/engine/calendar/dates";
+import { eventKeywords, topKeywords } from "@/engine/calendar/keywords";
 import {
   countdown,
   eventScore,
@@ -86,6 +88,8 @@ export function CalendarStudio({ today }: { today: CalendarDate }) {
   const [year, setYear] = useState(YEARS[0]);
   const [filters, setFilters] = useState<CalendarFilters>(DEFAULT_FILTERS);
   const [selected, setSelected] = useState<DatedEvent | null>(null);
+  const [keywordPlatform, setKeywordPlatform] = useState("adobe");
+  const [copied, setCopied] = useState(false);
 
   const dated = useMemo(() => resolveYear(CALENDAR_EVENTS, year), [year]);
   const visible = useMemo(() => filterEvents(dated, filters), [dated, filters]);
@@ -111,6 +115,25 @@ export function CalendarStudio({ today }: { today: CalendarDate }) {
   const selectedState = selectedWindows
     ? windowState(selectedWindows, today)
     : null;
+
+  const keywordProfile =
+    MARKETPLACE_PROFILES[keywordPlatform] ?? MARKETPLACE_PROFILES.adobe;
+  const selectedKeywords = selected
+    ? eventKeywords(
+        selected.event,
+        selected.date.month,
+        keywordProfile.maxKeywords,
+      )
+    : [];
+
+  const copyKeywords = async () => {
+    try {
+      await navigator.clipboard.writeText(selectedKeywords.join(", "));
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   const toggleCategory = (category: CalendarCategory) => {
     setFilters((current) => ({
@@ -447,6 +470,62 @@ export function CalendarStudio({ today }: { today: CalendarDate }) {
                     </span>
                   ))}
                 </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <p className="text-xs text-muted-foreground">
+                    Marketplace keywords
+                  </p>
+                  <span className="text-[10px] text-muted-foreground">
+                    {selectedKeywords.length} / {keywordProfile.maxKeywords}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <Select
+                    value={keywordPlatform}
+                    onValueChange={(value) =>
+                      setKeywordPlatform(value ?? "adobe")
+                    }
+                  >
+                    <SelectTrigger
+                      aria-label="Keyword platform"
+                      className="h-7 w-full text-xs"
+                    >
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {Object.values(MARKETPLACE_PROFILES).map((item) => (
+                        <SelectItem key={item.id} value={item.id}>
+                          {item.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => void copyKeywords()}
+                  >
+                    {copied ? "Copied" : "Copy"}
+                  </Button>
+                </div>
+                <div className="flex flex-wrap gap-1">
+                  {selectedKeywords.map((keyword, index) => (
+                    <span
+                      key={keyword}
+                      className={`rounded-full border px-2 py-0.5 text-[10px] ${
+                        index < 10 ? "border-primary/40 bg-primary/10" : ""
+                      }`}
+                    >
+                      {keyword}
+                    </span>
+                  ))}
+                </div>
+                <p className="text-[10px] text-muted-foreground">
+                  {topKeywords(selectedKeywords).length} highlighted terms
+                  weigh most in search.
+                </p>
               </div>
 
               <p className="text-[10px] text-muted-foreground">

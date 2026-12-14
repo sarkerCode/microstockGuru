@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: K5
+- Current step: K6
 - Phase gate: none
 
 ## Steps
@@ -135,7 +135,7 @@
 | K3a | Editable text layers | done | 782ae40 | | | Text node in the scene graph, canvas + SVG renderers, bounds, recipe kind `text`; layer panel text/size/color controls; poster presets carry a title |
 | K3b | | todo | | | | |
 | K4 | Colors, layout and banner | done | 251c9db | | | Palette swap/random (undoable via the store), symmetry layout buttons, optional banner behind text with its own color; unit tested |
-| K5 | | todo | | | | |
+| K5 | Year-aware templates | done | 381be48 | | | `{year}` (or an existing 4-digit year) replaced in text layers only; year buttons; layout/palette untouched; unit tested |
 | K6 | | todo | | | | |
 | K7 | | todo | | | | |
 | K8 | | todo | | | | |

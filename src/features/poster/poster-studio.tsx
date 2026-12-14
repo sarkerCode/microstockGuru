@@ -10,6 +10,7 @@ import { StudioShell } from "@/components/studio/studio-shell";
 import { Button } from "@/components/ui/button";
 import { coordinatedSet } from "@/engine/poster/set";
 import { randomizePalette, swapPalette } from "@/features/poster/colors";
+import { withYear } from "@/features/poster/year";
 import { buildPatternScene } from "@/features/pattern/build-scene";
 import {
   POSTER_CATEGORIES,
@@ -61,13 +62,14 @@ export function PosterStudio() {
   const [format, setFormat] = useState(POSTER_FORMATS[0].id);
   const [setSize, setSetSize] = useState(4);
   const [posterSet, setPosterSet] = useState<Recipe[]>([]);
+  const [posterYear, setPosterYear] = useState(2026);
 
   const presets = POSTER_PRESETS.filter(
     (preset) => category === "All" || preset.category === category,
   );
 
   const applyPreset = (preset: PosterPreset) => {
-    setRecipe(preset.recipe);
+    setRecipe(withYear(preset.recipe, posterYear));
     setFormat(preset.format);
   };
 
@@ -163,6 +165,26 @@ export function PosterStudio() {
                   onClick={() => setRecipe({ ...recipe, symmetry })}
                 >
                   {symmetry}
+                </Button>
+              ))}
+            </div>
+          </section>
+
+          <section className="space-y-2 rounded-xl border bg-card p-3">
+            <h2 className="text-sm font-semibold">Year</h2>
+            <div className="flex flex-wrap gap-1">
+              {[2026, 2027, 2028, 2029, 2030].map((value) => (
+                <Button
+                  key={value}
+                  size="sm"
+                  variant={posterYear === value ? "default" : "outline"}
+                  aria-pressed={posterYear === value}
+                  onClick={() => {
+                    setPosterYear(value);
+                    setRecipe(withYear(recipe, value));
+                  }}
+                >
+                  {value}
                 </Button>
               ))}
             </div>

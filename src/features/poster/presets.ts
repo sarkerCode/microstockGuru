@@ -70,7 +70,7 @@ function makePreset(
         opacity: 1,
         blend: "normal",
         params: {
-          text: palette.name,
+          text: `${palette.name} {year}`,
           fontSize: Math.max(24, Math.round(format.width * 0.07)),
           color: palette.colors[0] ?? "#0b0d10",
           font: slot % 2 === 0 ? "serif" : "sans",

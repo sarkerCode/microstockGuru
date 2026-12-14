@@ -46,6 +46,10 @@ export default async function AdminPage() {
         <p className="text-xs text-muted-foreground">
           <Link href="/admin/moderation" className="underline underline-offset-4">
             Moderation queue
+          </Link>{" "}
+          ·{" "}
+          <Link href="/admin/presets" className="underline underline-offset-4">
+            System presets
           </Link>
         </p>
       </header>

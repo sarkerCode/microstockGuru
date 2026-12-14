@@ -2,8 +2,17 @@
 
 import { revalidatePath } from "next/cache";
 
+import { and, eq, isNull } from "drizzle-orm";
+
 import { getDb } from "@/db";
-import { changeUserBan, changeUserRole, moderateDesign, type ModerationAction } from "@/lib/admin";
+import { auditLog, preset } from "@/db/schema";
+import {
+  changeUserBan,
+  changeUserRole,
+  moderateDesign,
+  type ModerationAction,
+} from "@/lib/admin";
+import { parsePresetImport } from "@/lib/presets-import";
 import { requireAdmin } from "@/lib/session";
 
 async function actorId(): Promise<string | null> {
@@ -47,4 +56,58 @@ export async function moderateDesignAction(formData: FormData): Promise<void> {
   await moderateDesign(getDb(), actor, designId, action as ModerationAction);
   revalidatePath("/admin/moderation");
   revalidatePath("/gallery");
+}
+
+export async function importSystemPresets(formData: FormData): Promise<void> {
+  const actor = await actorId();
+  if (!actor) throw new Error("Forbidden");
+
+  const { presets } = parsePresetImport(String(formData.get("json") ?? ""));
+  if (presets.length === 0) return;
+
+  const db = getDb();
+  await db.transaction(async (tx) => {
+    await tx.insert(preset).values(
+      presets.map((item) => ({
+        ownerId: null,
+        studio: item.studio,
+        name: item.name,
+        category: item.category,
+        recipe: item.recipe,
+      })),
+    );
+    await tx.insert(auditLog).values({
+      actorId: actor,
+      action: "preset.import",
+      targetType: "preset",
+      meta: { count: presets.length },
+    });
+  });
+  revalidatePath("/admin/presets");
+}
+
+export async function deleteSystemPreset(formData: FormData): Promise<void> {
+  const actor = await actorId();
+  if (!actor) throw new Error("Forbidden");
+
+  const id = String(formData.get("presetId") ?? "");
+  if (!id) throw new Error("Missing preset");
+
+  const db = getDb();
+  await db.transaction(async (tx) => {
+    // Only system presets (owner_id null) can be deleted here.
+    const rows = await tx
+      .delete(preset)
+      .where(and(eq(preset.id, id), isNull(preset.ownerId)))
+      .returning({ id: preset.id });
+    if (rows.length > 0) {
+      await tx.insert(auditLog).values({
+        actorId: actor,
+        action: "preset.delete",
+        targetType: "preset",
+        targetId: id,
+      });
+    }
+  });
+  revalidatePath("/admin/presets");
 }

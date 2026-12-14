@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: K1 (next)
+- Current step: K2
 - Phase gate: none
 
 ## Steps
@@ -130,7 +130,7 @@
 | J8 | Read file metadata locally | done | 634465b | d7c9ef1 | | PNG tEXt/iTXt + JPEG EXIF/XMP parsed in browser; files never leave the browser |
 | J9 | Optional BYOK AI | done | 0a46393 | cfd3733 | | Four providers, direct browser calls, in-memory keys; review APPROVE after fixes (Claude CORS header, exact mirror hashing, Gemini key header) |
 | J10 | Embed metadata + sidecar | done | 124a53c | 0a46393 | | CSV + JSON sidecar; metadata embedded in PNG tEXt and JPEG XMP |
-| K1 | | todo | | | | |
+| K1 | Preset library | done | 0c50a70 | | | 12 poster presets in 4 categories, 4 formats; `/studio/poster` page + nav; preset/format e2e |
 | K2 | | todo | | | | |
 | K3a | | todo | | | | |
 | K3b | | todo | | | | |

@@ -15,10 +15,23 @@ export default function SignUpPage() {
       description="Save designs, build collections and publish to the gallery."
       footer={
         <>
-          Already have an account?{" "}
-          <Link href="/sign-in" className="underline underline-offset-4">
-            Sign in
-          </Link>
+          <p>
+            By creating an account you agree to the{" "}
+            <Link href="/legal/terms" className="underline underline-offset-4">
+              Terms
+            </Link>{" "}
+            and{" "}
+            <Link href="/legal/privacy" className="underline underline-offset-4">
+              Privacy Policy
+            </Link>
+            .
+          </p>
+          <p>
+            Already have an account?{" "}
+            <Link href="/sign-in" className="underline underline-offset-4">
+              Sign in
+            </Link>
+          </p>
         </>
       }
     >

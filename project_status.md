@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: I4
+- Current step: I5
 - Phase gate: none
 
 ## Steps
@@ -116,7 +116,7 @@
 | I1 | Moderation queue | done | 60bc105 | | | Reports + hidden designs in /admin/moderation; hide/restore/remove audited; hidden designs excluded from the public gallery; integration test |
 | I2 | System preset management | done | dd3880f | | | /admin/presets JSON import (validated, max 100) and delete; system presets only; audited |
 | I3 | User detail, audit and stats | done | a8f361a | | | Stats on /admin; user detail with designs + audit trail; /admin/audit viewer; adminStats integration tested |
-| I4 | | todo | | | | |
+| I4 | Full legal pages | done | 3336864 | | | /legal/[slug] for terms, privacy, content license, DMCA; contact token resolved via NEXT_PUBLIC_CONTACT_EMAIL; linked from sign-up and footer |
 | I5 | | todo | | | | |
 | I6 | | todo | | | | |
 | I7 | | todo | | | | |

@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: G10
+- Current step: G11
 - Phase gate: none
 
 ## Steps
@@ -101,7 +101,7 @@
 | G7 | Rate limits | done | 7c97651 | | | Shared-store limits on auth routes (sign-in 10/5min, sign-up/reset 5/15min, rest 60/min per IP); Better Auth's memory limiter disabled; unit tested |
 | G8 | First admin | done | d1b1ebc | | | `scripts/grant-admin.mjs <email>`; email is runtime-only and never committed; test asserts no address in the script |
 | G9 | Account page + deletion | done | 9d681ab | | | Profile name update; account deletion via Better Auth; `audit_log.actor_id` is ON DELETE SET NULL so any deletion path anonymizes; integration test against Neon passed |
-| G10 | | todo | | | | |
+| G10 | Admin user list | done | feccb86 | | | User table with promote/demote and ban/unban server actions; last admin protected; every change audited; ban revokes sessions; integration test passed |
 | G11 | | todo | | | | |
 | G12 | Minimal legal docs | done | 0a46393 | 269449e | | Terms, privacy, retention/erasure in docs/legal; contact placeholder filled at deploy |
 | H1 | | todo | | | | |

@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: I6
+- Current step: I7
 - Phase gate: none
 
 ## Steps
@@ -118,7 +118,7 @@
 | I3 | User detail, audit and stats | done | a8f361a | | | Stats on /admin; user detail with designs + audit trail; /admin/audit viewer; adminStats integration tested |
 | I4 | Full legal pages | done | 3336864 | | | /legal/[slug] for terms, privacy, content license, DMCA; contact token resolved via NEXT_PUBLIC_CONTACT_EMAIL; linked from sign-up and footer |
 | I5 | Accessibility pass | done | d1a40ba | | | Skip-to-content link, reduced-motion CSS; full Playwright/axe suite: 15/15 pass (404 spec hardened against a dev HMR race) |
-| I6 | | todo | | | | |
+| I6 | Performance, PWA and SEO | done | 8a3a91c | | | sitemap.ts, robots.ts, manifest.ts, offline-fallback service worker; budgets documented in docs/performance.md; Lighthouse not run here |
 | I7 | | todo | | | | |
 | J1 | | done | 8fde624 | 9ebca12 | | |
 | J2 | | done | 8fde624 | 041ff8c | | |

@@ -9,13 +9,15 @@
 - [ ] Upstash database created; REST URL + token in Vercel.
 - [ ] Neon production branch is the one Vercel points at; migrations applied
       (`pnpm db:migrate` with the production `DATABASE_URL`).
-- [ ] First admin created at runtime:
+- [x] First admin created at runtime:
       `node --env-file=.env.local scripts/grant-admin.mjs <email>` (never committed).
+      Done 2026-12-14 for the owner's account.
 - [ ] GitHub: branch protection on `main`, gitleaks, Dependabot.
 - [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` green.
 - [ ] `pnpm test:e2e` green against the deployed preview.
 - [ ] Lighthouse 90+ on `/`, `/studio/pattern`, `/gallery` (record results in
-      `docs/performance.md`).
+      `docs/performance.md`). Home passes 92/100/100/100; studio/gallery
+      performance trace failed in the build environment, rerun before launch.
 - [ ] Legal pages reachable and `NEXT_PUBLIC_CONTACT_EMAIL` resolves.
 - [ ] One real design saved, published, favorited and reported end to end.
 

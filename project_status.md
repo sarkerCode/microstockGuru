@@ -119,7 +119,7 @@
 | I4 | Full legal pages | done | 3336864 | d1a40ba | | /legal/[slug] for terms, privacy, content license, DMCA; contact token resolved via NEXT_PUBLIC_CONTACT_EMAIL; linked from sign-up and footer |
 | I5 | Accessibility pass | done | d1a40ba | 8a3a91c | | Skip-to-content link, reduced-motion CSS; full Playwright/axe suite: 15/15 pass (404 spec hardened against a dev HMR race) |
 | I6 | Performance, PWA and SEO | done | 8a3a91c | 40e816f | | sitemap.ts, robots.ts, manifest.ts, offline-fallback service worker; budgets documented in docs/performance.md; Lighthouse not run here |
-| I7 | Launch checklist | review | 40e816f | 732c26a | | Restore drill on a Neon branch passed, rollback documented (docs/runbook.md), full E2E reviewed; owner-only launch items (Vercel env, Resend domain, first admin, Lighthouse) remain |
+| I7 | Launch checklist | review | 40e816f | 732c26a | | Restore drill passed, rollback documented, full E2E reviewed, production deployed, first admin created, Lighthouse partial (home passes); owner items left: contact email, Lighthouse rerun |
 | J1 | | done | 8fde624 | 9ebca12 | | |
 | J2 | | done | 8fde624 | 041ff8c | | |
 | J3 | | done | 8fde624 | 9ebca12 | | |
@@ -149,6 +149,6 @@
 | M6 | Event detail modal | done | d1c42c3 | c53791b | | Dialog with date, windows, regions, keywords and source; keyboard e2e (Enter opens, Escape closes) |
 | M7 | Keyword generator | done | c53791b | 8de94ad | | Marketplace-capped keywords, deduped, event-specific terms first so the top 10 weigh most; platform select + copy in the modal |
 | M8 | Title idea generator | done | 8de94ad | b612794 | | Five distinct title templates per event; copy-to-clipboard in the modal; unit tested |
-| M9 | AI image prompt generator | done | b612794 | 9003b5a | | Four styles × platform aspect presets, copy button in the modal; distinct output per style unit tested |
+| M9 | AI image prompt generator | done | b612794 | 9003b5a | | Four styles ï¿½ platform aspect presets, copy button in the modal; distinct output per style unit tested |
 | M10 | CSV, Word and ICS export | done | 9003b5a | 646c320 | | CSV, Word-compatible .doc and RFC 5545 ICS (folded, escaped) for the filtered year; export buttons; unit tested |
 | M11 | Admin event editor | done | 646c320 | d749755 | | DB-backed overrides with JSON import, hide/show and reset on /admin/calendar; audited; calendar merges overrides with the seed; unit + integration tests |

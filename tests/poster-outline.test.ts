@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 
-import opentype from "opentype.js";
+import { parse, type PathCommand } from "opentype.js";
 import { describe, expect, it } from "vitest";
 
 import type { Scene } from "@/engine/scene";
@@ -12,7 +12,7 @@ import {
 import { renderSvg } from "@/renderers/svg";
 
 const buffer = readFileSync("public/fonts/BebasNeue-Regular.ttf");
-const font = opentype.parse(
+const font = parse(
   buffer.buffer.slice(
     buffer.byteOffset,
     buffer.byteOffset + buffer.byteLength,
@@ -21,7 +21,7 @@ const font = opentype.parse(
 
 describe("text outlining", () => {
   it("flattens move/line/curve commands into polylines", () => {
-    const commands: opentype.PathCommand[] = [
+    const commands: PathCommand[] = [
       { type: "M", x: 0, y: 0 },
       { type: "L", x: 10, y: 0 },
       { type: "C", x1: 12, y1: 0, x2: 12, y2: 10, x: 10, y: 10 },

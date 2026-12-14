@@ -1,4 +1,4 @@
-import opentype from "opentype.js";
+import { parse, type Font, type PathCommand } from "opentype.js";
 
 import type { Scene, SceneNode } from "@/engine/scene";
 
@@ -39,7 +39,7 @@ const quadraticPoint = (
 
 /** Font outlines only contain M/L/Q/C/Z; curves become short segments. */
 export function flattenCommands(
-  commands: opentype.PathCommand[],
+  commands: PathCommand[],
   curveSteps = 8,
 ): Polyline[] {
   const polylines: Polyline[] = [];
@@ -106,7 +106,7 @@ export function flattenCommands(
 }
 
 export function textToPaths(
-  font: opentype.Font,
+  font: Font,
   text: string,
   options: {
     fontSize: number;
@@ -139,7 +139,7 @@ export function textToPaths(
 }
 
 /** Replace every text node with path contours (text as outlines). */
-export function outlineSceneText(scene: Scene, font: opentype.Font): Scene {
+export function outlineSceneText(scene: Scene, font: Font): Scene {
   const outline = (node: SceneNode): SceneNode => {
     if (node.type === "text") {
       return {
@@ -166,10 +166,10 @@ export function outlineSceneText(scene: Scene, font: opentype.Font): Scene {
 export async function loadPosterFont(
   url = POSTER_FONT_URL,
   fetchImpl: typeof fetch = fetch,
-): Promise<opentype.Font> {
+): Promise<Font> {
   const response = await fetchImpl(url);
   if (!response.ok) {
     throw new Error(`Could not load the font (HTTP ${response.status})`);
   }
-  return opentype.parse(await response.arrayBuffer());
+  return parse(await response.arrayBuffer());
 }

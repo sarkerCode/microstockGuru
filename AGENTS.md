@@ -9,7 +9,7 @@
 7. Every step adds tests for its "Done when" column.
 8. Run: `pnpm lint && pnpm typecheck && pnpm test && pnpm build`; E2E: `pnpm test:e2e`
 9. Commit format: `<type>(<scope>): <imperative summary>`
-10. Never commit secrets. Never accept `role` or `userId` from client input.
+10. Never commit secrets. Never accept `role` or `userId` from client input. First admin: `node --env-file=.env.local scripts/grant-admin.mjs <email>` (email at runtime only).
 11. BYOK keys are session-only; never `localStorage`, DB or logs.
 12. SVG export includes vector-safe layers only; warn on raster-only FX.
 13. Default to one step per commit/PR. Continue to the next step only when the owner explicitly asks for continuous building.

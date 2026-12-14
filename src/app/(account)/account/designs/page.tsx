@@ -8,7 +8,7 @@ import { DesignThumb } from "@/components/design-thumb";
 import { getDb } from "@/db";
 import { ImportDrafts } from "@/features/auth/import-drafts";
 import { deleteDesignAction } from "@/lib/gallery-actions";
-import { listUserDesigns } from "@/lib/designs";
+import { listUserDesigns, listUserFavorites } from "@/lib/designs";
 import { requireUser } from "@/lib/session";
 
 export const metadata: Metadata = {
@@ -20,7 +20,9 @@ export const instant = false;
 
 export default async function MyDesignsPage() {
   const session = await requireUser();
-  const designs = await listUserDesigns(getDb(), session.user.id);
+  const db = getDb();
+  const designs = await listUserDesigns(db, session.user.id);
+  const favorites = await listUserFavorites(db, session.user.id);
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-4 px-4 py-16">
@@ -88,6 +90,28 @@ export default async function MyDesignsPage() {
           ))}
         </ul>
       )}
+      {favorites.length > 0 ? (
+        <section className="space-y-2">
+          <h2 className="text-sm font-semibold">Favorites</h2>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {favorites.map((item) => (
+              <li key={item.id} className="flex items-center gap-2 rounded-xl border bg-card p-2 text-sm">
+                <DesignThumb
+                  recipe={item.recipe}
+                  label={item.title}
+                  className="size-10 shrink-0"
+                />
+                <Link
+                  href={`/d/${item.id}`}
+                  className="truncate underline-offset-4 hover:underline"
+                >
+                  {item.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }

@@ -2,7 +2,7 @@ import { and, desc, eq, lt, or } from "drizzle-orm";
 import type { NeonDatabase } from "drizzle-orm/neon-serverless";
 
 import * as schema from "@/db/schema";
-import { design, type DesignVisibility } from "@/db/schema";
+import { design, favorite, type DesignVisibility } from "@/db/schema";
 import { recipeSchema, type Recipe } from "@/recipe/schema";
 
 type Db = NeonDatabase<typeof schema>;
@@ -164,8 +164,7 @@ export function decodeCursor(value: string | undefined): DesignCursor | null {
   return { createdAt, id: value.slice(separator + 1) };
 }
 
-/** Public gallery pages, newest first. */
-export async function listPublicDesigns(
+/** Public gallery pages, newest first. */export async function listPublicDesigns(
   db: Db,
   cursor: DesignCursor | null,
   limit = 24,
@@ -195,4 +194,50 @@ export async function listPublicDesigns(
     )
     .orderBy(desc(design.createdAt), desc(design.id))
     .limit(limit + 1);
+}
+
+export async function isFavorited(
+  db: Db,
+  userId: string,
+  designId: string,
+): Promise<boolean> {
+  const [row] = await db
+    .select({ id: favorite.id })
+    .from(favorite)
+    .where(and(eq(favorite.userId, userId), eq(favorite.designId, designId)))
+    .limit(1);
+  return Boolean(row);
+}
+
+/** The unique (userId, designId) pair makes this idempotent. */
+export async function toggleFavorite(
+  db: Db,
+  userId: string,
+  designId: string,
+): Promise<boolean> {
+  if (await isFavorited(db, userId, designId)) {
+    await db
+      .delete(favorite)
+      .where(and(eq(favorite.userId, userId), eq(favorite.designId, designId)));
+    return false;
+  }
+
+  await db.insert(favorite).values({ userId, designId }).onConflictDoNothing();
+  return true;
+}
+
+export async function listUserFavorites(db: Db, userId: string, limit = 60) {
+  return db
+    .select({
+      id: design.id,
+      title: design.title,
+      studio: design.studio,
+      recipe: design.recipe,
+      createdAt: design.createdAt,
+    })
+    .from(favorite)
+    .innerJoin(design, eq(favorite.designId, design.id))
+    .where(eq(favorite.userId, userId))
+    .orderBy(desc(favorite.createdAt))
+    .limit(limit);
 }

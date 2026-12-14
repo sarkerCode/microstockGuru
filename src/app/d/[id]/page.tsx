@@ -1,11 +1,16 @@
+import { desc, eq } from "drizzle-orm";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { AddToCollection } from "@/components/add-to-collection";
 import { DesignThumb } from "@/components/design-thumb";
+import { FavoriteButton } from "@/components/favorite-button";
 import { RemixButton } from "@/components/remix-button";
+import { ReportForm } from "@/components/report-form";
 import { Badge } from "@/components/ui/badge";
 import { getDb } from "@/db";
-import { canView, getDesign } from "@/lib/designs";
+import { collection } from "@/db/schema";
+import { canView, getDesign, isFavorited } from "@/lib/designs";
 import { getSession } from "@/lib/session";
 import { recipeSchema } from "@/recipe/schema";
 
@@ -37,6 +42,17 @@ export default async function DesignSharePage({
 
   const isOwner = session?.user.id === row.userId;
   const recipe = recipeSchema.safeParse(row.recipe);
+  const favorited = session
+    ? await isFavorited(getDb(), session.user.id, row.id)
+    : false;
+  const collections = session
+    ? await getDb()
+        .select({ id: collection.id, name: collection.name })
+        .from(collection)
+        .where(eq(collection.userId, session.user.id))
+        .orderBy(desc(collection.createdAt))
+        .limit(20)
+    : [];
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-4 px-4 py-10">
@@ -64,6 +80,13 @@ export default async function DesignSharePage({
 
       <div className="flex flex-wrap items-center gap-2">
         {recipe.success ? <RemixButton recipe={recipe.data} /> : null}
+        {session ? (
+          <FavoriteButton designId={row.id} initial={favorited} />
+        ) : null}
+        {session ? <ReportForm designId={row.id} /> : null}
+        {session ? (
+          <AddToCollection designId={row.id} collections={collections} />
+        ) : null}
         <p className="text-sm text-muted-foreground">
           This preview is generated from the stored recipe. No image was
           uploaded.

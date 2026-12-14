@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: H4
+- Current step: I1
 - Phase gate: none
 
 ## Steps
@@ -107,12 +107,12 @@
 | H1 | Design CRUD | done | 46c4562 | | | Create/list/get/update/delete with ownership checks, server-side recipe validation + 100 KB cap; save panel in the pattern studio; integration test passed |
 | H2 | My Designs + draft import | done | f3d1b9b | | | Account designs page with delete; imports IndexedDB drafts; committed together with H3 |
 | H3 | Server-rendered thumbnails | done | f3d1b9b | | | SVG from recipe only (no user images); thumbSvg unit tested |
-| H4 | | todo | | | | |
+| H4 | Favorites | done | 7721d2f | | | Heart toggle on share page, favorites list in My Designs; unique pair; committed together with H8/H9 (shared files) |
 | H5 | Public gallery + pagination | done | d9f027e | | | Public-only listing with cursor pagination (id tie-breaker); private designs never appear; integration test |
 | H6 | Remix from gallery | done | d9f027e | | | Remix button loads the recipe into the studio store; committed together with H7 |
 | H7 | Share page | done | d9f027e | | | `/d/[id]` with recipe-only preview, owner badge, visibility enforced (private answers 404) |
-| H8 | | todo | | | | |
-| H9 | | todo | | | | |
+| H8 | Collections | done | 7721d2f | | | Collections page (create/delete/list), add-to-collection from share page; ownership enforced; committed together with H4/H9 |
+| H9 | Design reporting | done | 7721d2f | | | Report form on share page, rate limited (5/10 min), validated reason; Turnstile deferred; queue UI is I1 |
 | I1 | | todo | | | | |
 | I2 | | todo | | | | |
 | I3 | | todo | | | | |

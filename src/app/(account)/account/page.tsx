@@ -40,6 +40,13 @@ export default async function AccountPage() {
         <p className="text-xs text-muted-foreground">
           <Link href="/account/designs" className="underline underline-offset-4">
             My saved designs
+          </Link>{" "}
+          ·{" "}
+          <Link
+            href="/account/collections"
+            className="underline underline-offset-4"
+          >
+            Collections
           </Link>
         </p>
       </div>

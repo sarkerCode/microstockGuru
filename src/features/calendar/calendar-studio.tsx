@@ -24,6 +24,7 @@ import {
 import { CALENDAR_EVENTS } from "@/engine/calendar/events";
 import { daysBetween, formatDate, type CalendarDate } from "@/engine/calendar/dates";
 import { eventKeywords, topKeywords } from "@/engine/calendar/keywords";
+import { eventTitleIdeas } from "@/engine/calendar/titles";
 import {
   countdown,
   eventScore,
@@ -125,6 +126,9 @@ export function CalendarStudio({ today }: { today: CalendarDate }) {
         keywordProfile.maxKeywords,
       )
     : [];
+  const titleIdeas = selected
+    ? eventTitleIdeas(selected.event, selected.date.month)
+    : [];
 
   const copyKeywords = async () => {
     try {
@@ -132,6 +136,14 @@ export function CalendarStudio({ today }: { today: CalendarDate }) {
       setCopied(true);
     } catch {
       setCopied(false);
+    }
+  };
+
+  const copyText = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // Clipboard can be blocked; the text stays selectable.
     }
   };
 
@@ -526,6 +538,24 @@ export function CalendarStudio({ today }: { today: CalendarDate }) {
                   {topKeywords(selectedKeywords).length} highlighted terms
                   weigh most in search.
                 </p>
+              </div>
+
+              <div>
+                <p className="text-xs text-muted-foreground">Title ideas</p>
+                <ul className="mt-1 space-y-1">
+                  {titleIdeas.map((idea) => (
+                    <li key={idea}>
+                      <button
+                        type="button"
+                        title="Copy title"
+                        className="w-full rounded border px-2 py-1 text-left text-[11px] underline-offset-4 hover:underline"
+                        onClick={() => void copyText(idea)}
+                      >
+                        {idea}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <p className="text-[10px] text-muted-foreground">

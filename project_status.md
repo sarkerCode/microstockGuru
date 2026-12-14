@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: M8
+- Current step: M9
 - Phase gate: none
 
 ## Steps
@@ -148,7 +148,7 @@
 | M5 | Favorites + hero badge | done | 55fbd26 | | | localStorage favorites via useSyncExternalStore, hero card for the next favorite, star toggle; unit + e2e |
 | M6 | Event detail modal | done | d1c42c3 | | | Dialog with date, windows, regions, keywords and source; keyboard e2e (Enter opens, Escape closes) |
 | M7 | Keyword generator | done | c53791b | | | Marketplace-capped keywords, deduped, event-specific terms first so the top 10 weigh most; platform select + copy in the modal |
-| M8 | | todo | | | | |
+| M8 | Title idea generator | done | 8de94ad | | | Five distinct title templates per event; copy-to-clipboard in the modal; unit tested |
 | M9 | | todo | | | | |
 | M10 | | todo | | | | |
 | M11 | | todo | | | | |

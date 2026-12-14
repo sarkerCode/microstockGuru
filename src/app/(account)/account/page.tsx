@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { Badge } from "@/components/ui/badge";
+import { AccountSettings } from "@/features/auth/account-settings";
 import { requireUser } from "@/lib/session";
 
 export const metadata: Metadata = {
@@ -38,6 +39,12 @@ export default async function AccountPage() {
         <p className="text-xs text-muted-foreground">
           Profile editing and account deletion arrive with G9.
         </p>
+      </div>
+      <div className="rounded-xl border bg-card p-4">
+        <AccountSettings
+          name={session.user.name}
+          email={session.user.email}
+        />
       </div>
     </div>
   );

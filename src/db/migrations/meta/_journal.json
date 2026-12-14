@@ -15,6 +15,13 @@
       "when": 1797205704622,
       "tag": "0001_safe_omega_sentinel",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797206812806,
+      "tag": "0002_smiling_kang",
+      "breakpoints": true
     }
   ]
 }

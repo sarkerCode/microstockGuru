@@ -101,14 +101,17 @@ export const verification = pgTable(
 );
 
 /**
- * Security-relevant trail. `actorId` is set to null on account deletion, so the
- * remaining rows cannot be linked back to a person.
+ * Security-relevant trail. `actorId` is set to null when the account is
+ * deleted (ON DELETE SET NULL), so the remaining rows cannot be linked back
+ * to a person.
  */
 export const auditLog = pgTable(
   "audit_log",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    actorId: text("actor_id"),
+    actorId: text("actor_id").references(() => user.id, {
+      onDelete: "set null",
+    }),
     action: text("action").notNull(),
     targetType: text("target_type"),
     targetId: text("target_id"),

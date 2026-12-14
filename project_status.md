@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: G9
+- Current step: G10
 - Phase gate: none
 
 ## Steps
@@ -100,7 +100,7 @@
 | G6 | Session guards + layouts | done | dfa6472 | | | `requireUser`/`requireVerifiedUser`/`requireAdmin`; `src/proxy.ts` optimistic cookie redirect; account + admin pages; 403 view for non-admins (status stays 200 until authInterrupts is stable) |
 | G7 | Rate limits | done | 7c97651 | | | Shared-store limits on auth routes (sign-in 10/5min, sign-up/reset 5/15min, rest 60/min per IP); Better Auth's memory limiter disabled; unit tested |
 | G8 | First admin | done | d1b1ebc | | | `scripts/grant-admin.mjs <email>`; email is runtime-only and never committed; test asserts no address in the script |
-| G9 | | todo | | | | |
+| G9 | Account page + deletion | done | 9d681ab | | | Profile name update; account deletion via Better Auth; `audit_log.actor_id` is ON DELETE SET NULL so any deletion path anonymizes; integration test against Neon passed |
 | G10 | | todo | | | | |
 | G11 | | todo | | | | |
 | G12 | Minimal legal docs | done | 0a46393 | 269449e | | Terms, privacy, retention/erasure in docs/legal; contact placeholder filled at deploy |

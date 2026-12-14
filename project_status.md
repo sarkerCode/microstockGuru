@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: K6
+- Current step: K7
 - Phase gate: none
 
 ## Steps
@@ -136,7 +136,7 @@
 | K3b | | todo | | | | |
 | K4 | Colors, layout and banner | done | 251c9db | | | Palette swap/random (undoable via the store), symmetry layout buttons, optional banner behind text with its own color; unit tested |
 | K5 | Year-aware templates | done | 381be48 | | | `{year}` (or an existing 4-digit year) replaced in text layers only; year buttons; layout/palette untouched; unit tested |
-| K6 | | todo | | | | |
+| K6 | Randomize and Make N | done | 78522a2 | | | Deterministic random variants; "Make random" fills the set strip and "Randomize design" applies one immediately; unit tested |
 | K7 | | todo | | | | |
 | K8 | | todo | | | | |
 | K9 | | todo | | | | |

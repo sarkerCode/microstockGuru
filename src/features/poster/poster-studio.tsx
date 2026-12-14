@@ -10,6 +10,7 @@ import { StudioShell } from "@/components/studio/studio-shell";
 import { Button } from "@/components/ui/button";
 import { coordinatedSet } from "@/engine/poster/set";
 import { randomizePalette, swapPalette } from "@/features/poster/colors";
+import { randomPoster, randomPosterSet } from "@/features/poster/random";
 import { withYear } from "@/features/poster/year";
 import { buildPatternScene } from "@/features/pattern/build-scene";
 import {
@@ -103,13 +104,30 @@ export function PosterStudio() {
               max={8}
               onChange={setSetSize}
             />
+            <div className="flex gap-1">
+              <Button
+                className="flex-1"
+                size="sm"
+                variant="outline"
+                onClick={() => setPosterSet(coordinatedSet(recipe, setSize))}
+              >
+                Make set
+              </Button>
+              <Button
+                className="flex-1"
+                size="sm"
+                variant="outline"
+                onClick={() => setPosterSet(randomPosterSet(recipe, setSize, Date.now()))}
+              >
+                Make random
+              </Button>
+            </div>
             <Button
               className="w-full"
               size="sm"
-              variant="outline"
-              onClick={() => setPosterSet(coordinatedSet(recipe, setSize))}
+              onClick={() => setRecipe(randomPoster(recipe, Date.now()))}
             >
-              Make set
+              Randomize design
             </Button>
             <p className="text-[11px] text-muted-foreground">
               Same palette and layout, unique variants.

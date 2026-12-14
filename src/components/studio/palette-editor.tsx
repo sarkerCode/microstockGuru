@@ -78,7 +78,7 @@ export function PaletteEditor({
               type="button"
               aria-label={locked.has(index) ? "Unlock color" : "Lock color"}
               onClick={() => toggleLock(index)}
-              className="absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full border bg-background text-muted-foreground shadow-sm"
+              className="absolute -right-1.5 -top-1.5 grid size-6 place-items-center rounded-full border bg-background text-muted-foreground shadow-sm"
             >
               {locked.has(index) ? (
                 <Lock className="size-3" />
@@ -91,7 +91,7 @@ export function PaletteEditor({
                 type="button"
                 aria-label="Remove color"
                 onClick={() => removeColor(index)}
-                className="absolute -bottom-1.5 -right-1.5 hidden size-5 place-items-center rounded-full border bg-background text-xs text-muted-foreground shadow-sm group-hover:grid"
+                className="absolute -bottom-1.5 -right-1.5 hidden size-6 place-items-center rounded-full border bg-background text-xs text-muted-foreground shadow-sm group-hover:grid"
               >
                 ×
               </button>

@@ -20,7 +20,20 @@ agreed pages.
 - Run `pnpm build` and compare route output after each large step. Record a
   regression here with the date and the route.
 
+## Lighthouse results (2026-12-14, production preview)
+
+| Page | Performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|
+| `/` | 92 | 100 | 100 | 100 |
+| `/studio/pattern` | not measured* | 96 → fixed | 96 | 100 |
+| `/gallery` | not measured* | 100 | 100 | 100 |
+
+\* The trace recorder failed with `NO_NAVSTART` in this headless Windows environment;
+rerun on a normal machine or in CI before launch.
+
+The only accessibility finding was `target-size` on the palette lock buttons
+(20 px, WCAG 2.2 needs 24 px). They are now 24 px.
+
 ## Not yet measured
 
-- Lighthouse was not run in the build environment; run it against the Vercel
-  preview before launch (part of the I7 checklist).
+- Lighthouse performance on the studio and gallery pages (trace flake above).

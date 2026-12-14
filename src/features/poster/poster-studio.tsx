@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { strToU8, zipSync } from "fflate";
 
 import { ExportPanel } from "@/components/studio/export-panel";
 import { PatternCanvas } from "@/components/studio/pattern-canvas";
@@ -10,8 +11,15 @@ import { StudioShell } from "@/components/studio/studio-shell";
 import { Button } from "@/components/ui/button";
 import { coordinatedSet } from "@/engine/poster/set";
 import { randomizePalette, swapPalette } from "@/features/poster/colors";
+import {
+  jpgFileName,
+  posterJpeg,
+  setManifest,
+  svgSetZip,
+} from "@/features/poster/export";
 import { randomPoster, randomPosterSet } from "@/features/poster/random";
 import { withYear } from "@/features/poster/year";
+import { downloadBlob } from "@/lib/download";
 import { buildPatternScene } from "@/features/pattern/build-scene";
 import {
   POSTER_CATEGORIES,
@@ -64,6 +72,7 @@ export function PosterStudio() {
   const [setSize, setSetSize] = useState(4);
   const [posterSet, setPosterSet] = useState<Recipe[]>([]);
   const [posterYear, setPosterYear] = useState(2026);
+  const [exporting, setExporting] = useState(false);
 
   const presets = POSTER_PRESETS.filter(
     (preset) => category === "All" || preset.category === category,
@@ -72,6 +81,38 @@ export function PosterStudio() {
   const applyPreset = (preset: PosterPreset) => {
     setRecipe(withYear(preset.recipe, posterYear));
     setFormat(preset.format);
+  };
+
+  const exportSvgSet = () => {
+    const zipped = svgSetZip(posterSet);
+    const buffer = new ArrayBuffer(zipped.byteLength);
+    new Uint8Array(buffer).set(zipped);
+    downloadBlob(
+      new Blob([buffer], { type: "application/zip" }),
+      "microstockguru-poster-set-svg.zip",
+    );
+  };
+
+  const exportJpegSet = async () => {
+    if (posterSet.length === 0) return;
+    setExporting(true);
+    try {
+      const files: Record<string, Uint8Array> = {
+        "manifest.json": strToU8(setManifest(posterSet)),
+      };
+      for (const [index, variant] of posterSet.entries()) {
+        files[jpgFileName(variant, index)] = await posterJpeg(variant);
+      }
+      const zipped = zipSync(files);
+      const buffer = new ArrayBuffer(zipped.byteLength);
+      new Uint8Array(buffer).set(zipped);
+      downloadBlob(
+        new Blob([buffer], { type: "application/zip" }),
+        "microstockguru-poster-set-jpg.zip",
+      );
+    } finally {
+      setExporting(false);
+    }
   };
 
   return (
@@ -273,6 +314,19 @@ export function PosterStudio() {
                   </button>
                 ))}
               </div>
+              <div className="flex flex-wrap gap-1">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={exporting}
+                  onClick={() => void exportJpegSet()}
+                >
+                  {exporting ? "Exporting..." : "JPG set (ZIP)"}
+                </Button>
+                <Button size="sm" variant="outline" onClick={exportSvgSet}>
+                  SVG set + manifest
+                </Button>
+              </div>
             </div>
           ) : null}
           <p className="text-center text-xs text-muted-foreground">
@@ -282,7 +336,7 @@ export function PosterStudio() {
       }
       right={
         <div className="space-y-3">
-          <SaveDesign />
+          <SaveDesign studio="poster" />
           <ExportPanel />
         </div>
       }

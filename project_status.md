@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: K7
+- Current step: K10
 - Phase gate: none
 
 ## Steps
@@ -137,9 +137,9 @@
 | K4 | Colors, layout and banner | done | 251c9db | | | Palette swap/random (undoable via the store), symmetry layout buttons, optional banner behind text with its own color; unit tested |
 | K5 | Year-aware templates | done | 381be48 | | | `{year}` (or an existing 4-digit year) replaced in text layers only; year buttons; layout/palette untouched; unit tested |
 | K6 | Randomize and Make N | done | 78522a2 | | | Deterministic random variants; "Make random" fills the set strip and "Randomize design" applies one immediately; unit tested |
-| K7 | | todo | | | | |
-| K8 | | todo | | | | |
-| K9 | | todo | | | | |
+| K7 | Illustrator-safe SVG | done | 37ae7cf | | | Poster SVG is grouped with no clipPath/mask/image (unit tested); outlined-text variant is K3b |
+| K8 | JPG per design + set | done | 37ae7cf | | | ZIP of 300-DPI JPEGs with stable names + manifest; per-design export via the shared ExportPanel; committed together with K7/K9 |
+| K9 | SVG whole set + manifest | done | 37ae7cf | | | ZIP of one SVG per design + manifest.json; committed together with K7/K8 |
 | K10 | | todo | | | | |
 | M1 | Sourced event dataset | done | 269449e | b17ea0d | | 50 events across 8 regions with sourceUrl + lastVerified; links unverified offline |
 | M2 | Date engine | done | b17ea0d | 0439356 | | Fixed, nth/last weekday, western+orthodox Easter, Meeus moon phases, tabular Islamic; fixtures 2026-2030 |

@@ -9,7 +9,7 @@ export type EmailMessage = {
 };
 
 export type EmailConfig =
-  | { kind: "gmail"; user: string; pass: string }
+  | { kind: "gmail"; user: string; pass: string; from: string }
   | { kind: "resend"; apiKey: string; from: string };
 
 export type EmailResult = {
@@ -33,7 +33,14 @@ export function emailConfig(
 ): EmailConfig | null {
   const gmailUser = source.GMAIL_USER;
   const gmailPass = source.GMAIL_APP_PASSWORD;
-  if (gmailUser && gmailPass) return { kind: "gmail", user: gmailUser, pass: gmailPass };
+  if (gmailUser && gmailPass) {
+    return {
+      kind: "gmail",
+      user: gmailUser,
+      pass: gmailPass,
+      from: source.EMAIL_FROM_NODEMAILER ?? gmailUser,
+    };
+  }
 
   const apiKey = source.RESEND_API_KEY;
   const from = source.EMAIL_FROM;
@@ -97,8 +104,8 @@ export async function sendEmail(
     const transport =
       dependencies.transport ?? gmailTransport(config.user, config.pass);
     const info = await transport.sendMail({
-      // Gmail rewrites From to the authenticated account anyway.
-      from: config.user,
+      // Gmail rewrites From to the authenticated account; the display name is kept.
+      from: config.from,
       to,
       subject: message.subject,
       html: message.html,

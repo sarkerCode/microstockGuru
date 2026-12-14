@@ -14,6 +14,7 @@ const serverSchema = z.object({
   EMAIL_FROM: z.string().min(1).optional(),
   GMAIL_USER: z.string().min(1).optional(),
   GMAIL_APP_PASSWORD: z.string().min(1).optional(),
+  EMAIL_FROM_NODEMAILER: z.string().min(1).optional(),
   UPSTASH_REDIS_REST_URL: z.string().url().optional(),
   UPSTASH_REDIS_REST_TOKEN: z.string().min(1).optional(),
   TURNSTILE_SECRET_KEY: z.string().min(1).optional(),

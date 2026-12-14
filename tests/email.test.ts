@@ -17,6 +17,7 @@ const GMAIL_CONFIG = {
   kind: "gmail" as const,
   user: "owner@gmail.com",
   pass: "app-password",
+  from: "owner@gmail.com",
 };
 
 function jsonResponse(payload: unknown, status = 200) {
@@ -45,6 +46,13 @@ describe("email sender", () => {
       }),
     ).toEqual(GMAIL_CONFIG);
     expect(emailConfig({ GMAIL_USER: "owner@gmail.com" })).toBeNull();
+    expect(
+      emailConfig({
+        GMAIL_USER: "owner@gmail.com",
+        GMAIL_APP_PASSWORD: "app-password",
+        EMAIL_FROM_NODEMAILER: "Brand <owner@gmail.com>",
+      }),
+    ).toMatchObject({ kind: "gmail", from: "Brand <owner@gmail.com>" });
   });
 
   it("fails clearly when not configured", async () => {

@@ -77,8 +77,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {themeScript}
         </Script>
         <ThemeProvider>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:ring-2 focus:ring-ring"
+          >
+            Skip to content
+          </a>
           <SiteHeader />
-          <main className="flex flex-1 flex-col pb-20 md:pb-0">{children}</main>
+          <main id="main" className="flex flex-1 flex-col pb-20 md:pb-0">{children}</main>
           <SiteFooter />
           <MobileRail />
         </ThemeProvider>

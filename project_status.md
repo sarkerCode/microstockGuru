@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: I5
+- Current step: I6
 - Phase gate: none
 
 ## Steps
@@ -117,7 +117,7 @@
 | I2 | System preset management | done | dd3880f | | | /admin/presets JSON import (validated, max 100) and delete; system presets only; audited |
 | I3 | User detail, audit and stats | done | a8f361a | | | Stats on /admin; user detail with designs + audit trail; /admin/audit viewer; adminStats integration tested |
 | I4 | Full legal pages | done | 3336864 | | | /legal/[slug] for terms, privacy, content license, DMCA; contact token resolved via NEXT_PUBLIC_CONTACT_EMAIL; linked from sign-up and footer |
-| I5 | | todo | | | | |
+| I5 | Accessibility pass | done | d1a40ba | | | Skip-to-content link, reduced-motion CSS; full Playwright/axe suite: 15/15 pass (404 spec hardened against a dev HMR race) |
 | I6 | | todo | | | | |
 | I7 | | todo | | | | |
 | J1 | | done | 8fde624 | 9ebca12 | | |

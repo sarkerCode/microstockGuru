@@ -51,15 +51,35 @@ function makePreset(
     tile: { w: format.width, h: format.height },
     symmetry: SYMMETRY[slot % SYMMETRY.length],
     palette: palette.colors,
-    layers: DEFAULT_RECIPE.layers.map((layer) => ({
-      ...layer,
-      params: {
-        ...layer.params,
-        motif,
-        count: 16 + slot * 6,
-        size: 140 - slot * 20,
+    layers: [
+      ...DEFAULT_RECIPE.layers.map((layer) => ({
+        ...layer,
+        params: {
+          ...layer.params,
+          motif,
+          count: 16 + slot * 6,
+          size: 140 - slot * 20,
+        },
+      })),
+      {
+        id: "poster-title",
+        name: "Title",
+        kind: "text",
+        visible: true,
+        locked: false,
+        opacity: 1,
+        blend: "normal",
+        params: {
+          text: palette.name,
+          fontSize: Math.max(24, Math.round(format.width * 0.07)),
+          color: palette.colors[0] ?? "#0b0d10",
+          font: slot % 2 === 0 ? "serif" : "sans",
+          x: Math.round(format.width / 2),
+          y: Math.round(format.height * 0.85),
+          align: "center",
+        },
       },
-    })),
+    ],
     meta: {
       name: `${palette.name} ${category} poster`,
       keywords: [category.toLowerCase(), motif, "poster", "print", "wall art"],

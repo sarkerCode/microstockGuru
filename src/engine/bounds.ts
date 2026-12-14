@@ -88,6 +88,26 @@ function nodeBounds(node: SceneNode, transform: Mat2D): Bounds {
       }
       return bounds;
     }
+    case "text": {
+      // Approximation: average glyph width ~0.6em, baseline at y.
+      const width = node.text.length * node.fontSize * 0.6;
+      const left =
+        node.align === "center"
+          ? node.x - width / 2
+          : node.align === "right"
+            ? node.x - width
+            : node.x;
+      const top = node.y - node.fontSize;
+      for (const [x, y] of [
+        [left, top],
+        [left + width, top],
+        [left + width, node.y],
+        [left, node.y],
+      ]) {
+        addPoint(bounds, ...apply(transform, x, y));
+      }
+      return bounds;
+    }
   }
 }
 

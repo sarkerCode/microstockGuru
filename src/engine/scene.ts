@@ -31,6 +31,16 @@ export type SceneNode =
       fill?: string;
       stroke?: string;
       strokeWidth?: number;
+    }
+  | {
+      type: "text";
+      x: number;
+      y: number;
+      text: string;
+      fontSize: number;
+      fontFamily: string;
+      fill: string;
+      align: "left" | "center" | "right";
     };
 
 export type Scene = {
@@ -81,6 +91,17 @@ function canonicalNode(node: SceneNode): unknown {
         node.fill ?? null,
         node.stroke ?? null,
         node.strokeWidth === undefined ? null : quantize(node.strokeWidth),
+      ];
+    case "text":
+      return [
+        "t",
+        quantize(node.x),
+        quantize(node.y),
+        node.text,
+        quantize(node.fontSize),
+        node.fontFamily,
+        node.fill,
+        node.align,
       ];
   }
 }

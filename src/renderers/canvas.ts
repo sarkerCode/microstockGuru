@@ -48,6 +48,14 @@ function drawNode(ctx: CanvasRenderingContext2D, node: SceneNode): void {
       }
       break;
     }
+    case "text": {
+      ctx.fillStyle = node.fill;
+      ctx.font = `${node.fontSize}px ${node.fontFamily}`;
+      ctx.textAlign = node.align;
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText(node.text, node.x, node.y);
+      break;
+    }
   }
 }
 

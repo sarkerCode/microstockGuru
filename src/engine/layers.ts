@@ -1,5 +1,5 @@
 export type BlendMode = "normal" | "multiply" | "screen" | "overlay";
-export type LayerKind = "motif" | "stripe" | "grid" | "texture";
+export type LayerKind = "motif" | "stripe" | "grid" | "texture" | "text";
 
 export type Layer = {
   id: string;

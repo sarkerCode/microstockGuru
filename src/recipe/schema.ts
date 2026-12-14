@@ -7,7 +7,7 @@ const hex = z.string().regex(/^#[0-9a-f]{6}$/i, "Expected a hex color");
 export const layerSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
-  kind: z.enum(["motif", "stripe", "grid", "texture"]),
+  kind: z.enum(["motif", "stripe", "grid", "texture", "text"]),
   visible: z.boolean(),
   locked: z.boolean(),
   opacity: z.number().min(0).max(1),

@@ -8,6 +8,7 @@ import {
   wrappedPositions,
 } from "@/engine/symmetry";
 import { tuneHex } from "@/lib/export/tune";
+import { fontStack } from "@/engine/poster/text";
 import type { Recipe, RecipeLayer } from "@/recipe/schema";
 
 const identity: Mat2D = [1, 0, 0, 1, 0, 0];
@@ -121,6 +122,27 @@ function backdropNodes(
 function layerNodes(layer: RecipeLayer, recipe: Recipe, palette: string[]) {
   if (layer.kind === "grid") {
     return backdropNodes(layer, recipe.tile.w, recipe.tile.h, palette);
+  }
+  if (layer.kind === "text") {
+    const align: "left" | "center" | "right" =
+      layer.params.align === "left" || layer.params.align === "right"
+        ? layer.params.align
+        : "center";
+    return [
+      {
+        type: "text" as const,
+        x: Number(layer.params.x ?? recipe.tile.w / 2),
+        y: Number(layer.params.y ?? recipe.tile.h * 0.8),
+        text: String(layer.params.text ?? "Text"),
+        fontSize: Math.max(
+          8,
+          Math.min(600, Number(layer.params.fontSize ?? 96)),
+        ),
+        fontFamily: fontStack(layer.params.font),
+        fill: String(layer.params.color ?? palette[0] ?? "#000000"),
+        align,
+      },
+    ];
   }
   if (layer.kind !== "motif") return [];
 

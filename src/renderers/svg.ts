@@ -32,6 +32,15 @@ function nodeSvg(node: SceneNode): string {
         : "";
       return `<path d="${d}" fill="${fill}"${stroke}/>`;
     }
+    case "text": {
+      const anchor =
+        node.align === "center"
+          ? "middle"
+          : node.align === "right"
+            ? "end"
+            : "start";
+      return `<text x="${q(node.x)}" y="${q(node.y)}" font-size="${q(node.fontSize)}" font-family="${escape(node.fontFamily)}" fill="${escape(node.fill)}" text-anchor="${anchor}">${escape(node.text)}</text>`;
+    }
   }
 }
 

@@ -6,8 +6,9 @@ machine by `vercel link`. Never commit it.
 ## One-time setup (per machine)
 
 ```bash
-pnpm dlx vercel login     # opens the browser, saves a token locally
-pnpm dlx vercel link     # choose the ruku scope and the microstock-guru project
+npm i -g vercel        # or: pnpm add -g vercel
+vercel login           # opens the browser, saves a token locally
+vercel link            # choose the ruku scope and the microstock-guru project
 ```
 
 `vercel link` writes `.vercel/project.json` with the project and org ids.
@@ -15,7 +16,7 @@ pnpm dlx vercel link     # choose the ruku scope and the microstock-guru project
 ## Deploy
 
 ```bash
-pnpm deploy           # production: pnpm dlx vercel --prod
+pnpm deploy           # production: vercel --prod
 pnpm deploy:preview   # preview deployment
 ```
 
@@ -25,7 +26,7 @@ The project's variables live in Vercel (Settings → Environment Variables). To
 pull them into a local file:
 
 ```bash
-pnpm dlx vercel env pull .env.local
+vercel env pull .env.local
 ```
 
 ## Git integration

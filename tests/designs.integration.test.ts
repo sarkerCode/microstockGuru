@@ -90,4 +90,65 @@ describe.skipIf(!url)("design CRUD (integration)", () => {
     });
     expect(result.ok).toBe(false);
   });
+
+  it("lists only public designs with cursor pagination", async () => {
+    const { getDb } = await import("@/db");
+    const { design } = await import("@/db/schema");
+    const { DEFAULT_RECIPE } = await import("@/recipe/schema");
+    const { decodeCursor, encodeCursor, listPublicDesigns } = await import(
+      "@/lib/designs"
+    );
+    const db = getDb();
+
+    // Far future so these rows sort ahead of anything else in the database.
+    const base = new Date("2999-01-01T00:00:00.000Z").getTime();
+    const rows = await db
+      .insert(design)
+      .values([
+        {
+          userId: owner,
+          studio: "pattern",
+          title: "Public older",
+          recipe: DEFAULT_RECIPE,
+          recipeVersion: 1,
+          engineVersion: "forge",
+          visibility: "public",
+          createdAt: new Date(base),
+        },
+        {
+          userId: owner,
+          studio: "pattern",
+          title: "Public newer",
+          recipe: DEFAULT_RECIPE,
+          recipeVersion: 1,
+          engineVersion: "forge",
+          visibility: "public",
+          createdAt: new Date(base + 1000),
+        },
+        {
+          userId: owner,
+          studio: "pattern",
+          title: "Private",
+          recipe: DEFAULT_RECIPE,
+          recipeVersion: 1,
+          engineVersion: "forge",
+          visibility: "private",
+          createdAt: new Date(base + 2000),
+        },
+      ])
+      .returning({ id: design.id });
+
+    const firstPage = await listPublicDesigns(db, null, 1);
+    expect(firstPage).toHaveLength(2); // one row + the look-ahead
+    expect(firstPage[0].title).toBe("Public newer");
+
+    const cursor = encodeCursor({
+      createdAt: firstPage[0].createdAt,
+      id: firstPage[0].id,
+    });
+    const secondPage = await listPublicDesigns(db, decodeCursor(cursor), 1);
+    expect(secondPage.map((row) => row.title)).toEqual(["Public older"]);
+
+    await db.delete(design).where(inArray(design.id, rows.map((row) => row.id)));
+  });
 });

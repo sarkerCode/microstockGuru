@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: H5
+- Current step: H4
 - Phase gate: none
 
 ## Steps
@@ -108,7 +108,7 @@
 | H2 | My Designs + draft import | done | f3d1b9b | | | Account designs page with delete; imports IndexedDB drafts; committed together with H3 |
 | H3 | Server-rendered thumbnails | done | f3d1b9b | | | SVG from recipe only (no user images); thumbSvg unit tested |
 | H4 | | todo | | | | |
-| H5 | | todo | | | | |
+| H5 | Public gallery + pagination | done | d9f027e | | | Public-only listing with cursor pagination (id tie-breaker); private designs never appear; integration test |
 | H6 | | todo | | | | |
 | H7 | | todo | | | | |
 | H8 | | todo | | | | |

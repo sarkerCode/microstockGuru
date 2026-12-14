@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: M11
+- Current step: K1 (next)
 - Phase gate: none
 
 ## Steps
@@ -151,4 +151,4 @@
 | M8 | Title idea generator | done | 8de94ad | | | Five distinct title templates per event; copy-to-clipboard in the modal; unit tested |
 | M9 | AI image prompt generator | done | b612794 | | | Four styles × platform aspect presets, copy button in the modal; distinct output per style unit tested |
 | M10 | CSV, Word and ICS export | done | 9003b5a | | | CSV, Word-compatible .doc and RFC 5545 ICS (folded, escaped) for the filtered year; export buttons; unit tested |
-| M11 | | todo | | | | |
+| M11 | Admin event editor | done | 646c320 | | | DB-backed overrides with JSON import, hide/show and reset on /admin/calendar; audited; calendar merges overrides with the seed; unit + integration tests |

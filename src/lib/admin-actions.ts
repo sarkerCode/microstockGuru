@@ -13,6 +13,12 @@ import {
   type ModerationAction,
 } from "@/lib/admin";
 import { parsePresetImport } from "@/lib/presets-import";
+import {
+  deleteCalendarEventOverride,
+  parseEventImport,
+  setCalendarEventHidden,
+  upsertCalendarEvent,
+} from "@/lib/calendar-events";
 import { requireAdmin } from "@/lib/session";
 
 async function actorId(): Promise<string | null> {
@@ -110,4 +116,62 @@ export async function deleteSystemPreset(formData: FormData): Promise<void> {
     }
   });
   revalidatePath("/admin/presets");
+}
+
+export async function importCalendarEvents(formData: FormData): Promise<void> {
+  const actor = await actorId();
+  if (!actor) throw new Error("Forbidden");
+
+  const { events } = parseEventImport(String(formData.get("json") ?? ""));
+  if (events.length === 0) return;
+
+  const db = getDb();
+  for (const event of events) await upsertCalendarEvent(db, event);
+  await db.insert(auditLog).values({
+    actorId: actor,
+    action: "calendar.import",
+    targetType: "calendar_event",
+    meta: { count: events.length },
+  });
+  revalidatePath("/admin/calendar");
+  revalidatePath("/calendar");
+}
+
+export async function toggleCalendarEvent(formData: FormData): Promise<void> {
+  const actor = await actorId();
+  if (!actor) throw new Error("Forbidden");
+
+  const id = String(formData.get("eventId") ?? "");
+  const hidden = formData.get("hidden") === "true";
+  if (!id) throw new Error("Missing event");
+
+  const db = getDb();
+  await setCalendarEventHidden(db, id, hidden);
+  await db.insert(auditLog).values({
+    actorId: actor,
+    action: hidden ? "calendar.hide" : "calendar.show",
+    targetType: "calendar_event",
+    targetId: id,
+  });
+  revalidatePath("/admin/calendar");
+  revalidatePath("/calendar");
+}
+
+export async function resetCalendarEvent(formData: FormData): Promise<void> {
+  const actor = await actorId();
+  if (!actor) throw new Error("Forbidden");
+
+  const id = String(formData.get("eventId") ?? "");
+  if (!id) throw new Error("Missing event");
+
+  const db = getDb();
+  await deleteCalendarEventOverride(db, id);
+  await db.insert(auditLog).values({
+    actorId: actor,
+    action: "calendar.reset",
+    targetType: "calendar_event",
+    targetId: id,
+  });
+  revalidatePath("/admin/calendar");
+  revalidatePath("/calendar");
 }

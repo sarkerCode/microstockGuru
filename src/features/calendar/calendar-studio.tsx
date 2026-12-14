@@ -22,7 +22,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { CALENDAR_EVENTS } from "@/engine/calendar/events";
 import { daysBetween, formatDate, type CalendarDate } from "@/engine/calendar/dates";
 import { eventKeywords, topKeywords } from "@/engine/calendar/keywords";
 import { eventTitleIdeas } from "@/engine/calendar/titles";
@@ -51,6 +50,7 @@ import {
 } from "@/engine/calendar/query";
 import type {
   CalendarCategory,
+  CalendarEvent,
   CalendarRegion,
 } from "@/engine/calendar/types";
 import { calendarFavorites } from "@/lib/calendar-favorites";
@@ -98,7 +98,13 @@ const CATEGORY_DOTS: Record<CalendarCategory, string> = {
 
 const YEARS = [2026, 2027, 2028, 2029, 2030];
 
-export function CalendarStudio({ today }: { today: CalendarDate }) {
+export function CalendarStudio({
+  today,
+  events,
+}: {
+  today: CalendarDate;
+  events: CalendarEvent[];
+}) {
   const [year, setYear] = useState(YEARS[0]);
   const [filters, setFilters] = useState<CalendarFilters>(DEFAULT_FILTERS);
   const [selected, setSelected] = useState<DatedEvent | null>(null);
@@ -107,7 +113,7 @@ export function CalendarStudio({ today }: { today: CalendarDate }) {
   const [promptStyle, setPromptStyle] = useState<PromptStyle>("flat-vector");
   const [promptPlatform, setPromptPlatform] = useState("instagram");
 
-  const dated = useMemo(() => resolveYear(CALENDAR_EVENTS, year), [year]);
+  const dated = useMemo(() => resolveYear(events, year), [events, year]);
   const visible = useMemo(() => filterEvents(dated, filters), [dated, filters]);
   const months = useMemo(() => groupByMonth(visible), [visible]);
   const favorites = useSyncExternalStore(
@@ -211,9 +217,9 @@ export function CalendarStudio({ today }: { today: CalendarDate }) {
           Event Calendar
         </h1>
         <p className="text-sm text-muted-foreground">
-          Plan stock designs around commercial events. {CALENDAR_EVENTS.length}{" "}
-          sourced events · {visible.length} shown in {year}. Bars cover the 90
-          days before each event: shoot (green) then upload (red).
+          Plan stock designs around commercial events. {events.length} sourced
+          events · {visible.length} shown in {year}. Bars cover the 90 days
+          before each event: shoot (green) then upload (red).
         </p>
       </header>
 

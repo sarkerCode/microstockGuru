@@ -61,6 +61,10 @@ export default async function AdminPage() {
           ·{" "}
           <Link href="/admin/audit" className="underline underline-offset-4">
             Audit log
+          </Link>{" "}
+          ·{" "}
+          <Link href="/admin/calendar" className="underline underline-offset-4">
+            Calendar events
           </Link>
         </p>
       </header>

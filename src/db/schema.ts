@@ -1,4 +1,5 @@
 import {
+  boolean,
   index,
   integer,
   jsonb,
@@ -8,6 +9,12 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
+
+import type {
+  CalendarCategory,
+  CalendarRegion,
+  DateRule,
+} from "@/engine/calendar/types";
 
 import { user } from "./auth-schema";
 
@@ -157,3 +164,19 @@ export const report = pgTable(
     index("report_status_created_idx").on(table.status, table.createdAt),
   ],
 );
+
+/** Admin overrides for the seeded calendar events (M11). */
+export const calendarEvent = pgTable("calendar_event", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  category: text("category").$type<CalendarCategory>().notNull(),
+  regions: jsonb("regions").$type<CalendarRegion[]>().notNull(),
+  rule: jsonb("rule").$type<DateRule>().notNull(),
+  sourceUrl: text("source_url").notNull(),
+  lastVerified: text("last_verified").notNull(),
+  keywords: jsonb("keywords").$type<string[]>().notNull(),
+  hidden: boolean("hidden").notNull().default(false),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});

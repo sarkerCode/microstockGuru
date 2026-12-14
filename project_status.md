@@ -133,7 +133,7 @@
 | K1 | Preset library | done | 0c50a70 | | | 12 poster presets in 4 categories, 4 formats; `/studio/poster` page + nav; preset/format e2e |
 | K2 | Coordinated set | done | 3b7e2cf | | | Deterministic N-variant set (2-8) sharing palette/layout/format with unique seeds and density; engine tested, set strip in the studio |
 | K3a | Editable text layers | done | 782ae40 | | | Text node in the scene graph, canvas + SVG renderers, bounds, recipe kind `text`; layer panel text/size/color controls; poster presets carry a title |
-| K3b | Text outlining | todo | | | | Needs a font-parsing package and a bundled licensed font; ask the owner |
+| K3b | Text outlining | done | 038ab2d | | | opentype.js + bundled Bebas Neue (OFL); curves flattened to polylines; outlined SVG export (no `<text>`); unit tested |
 | K4 | Colors, layout and banner | done | 251c9db | | | Palette swap/random (undoable via the store), symmetry layout buttons, optional banner behind text with its own color; unit tested |
 | K5 | Year-aware templates | done | 381be48 | | | `{year}` (or an existing 4-digit year) replaced in text layers only; year buttons; layout/palette untouched; unit tested |
 | K6 | Randomize and Make N | done | 78522a2 | | | Deterministic random variants; "Make random" fills the set strip and "Randomize design" applies one immediately; unit tested |

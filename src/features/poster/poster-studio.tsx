@@ -20,6 +20,8 @@ import {
 import { randomPoster, randomPosterSet } from "@/features/poster/random";
 import { withYear } from "@/features/poster/year";
 import { downloadBlob } from "@/lib/download";
+import { loadPosterFont, outlineSceneText } from "@/lib/poster/outline";
+import { renderSvg } from "@/renderers/svg";
 import { buildPatternScene } from "@/features/pattern/build-scene";
 import {
   POSTER_CATEGORIES,
@@ -73,6 +75,7 @@ export function PosterStudio() {
   const [posterSet, setPosterSet] = useState<Recipe[]>([]);
   const [posterYear, setPosterYear] = useState(2026);
   const [exporting, setExporting] = useState(false);
+  const [outlineMessage, setOutlineMessage] = useState("");
 
   const presets = POSTER_PRESETS.filter(
     (preset) => category === "All" || preset.category === category,
@@ -109,6 +112,26 @@ export function PosterStudio() {
       downloadBlob(
         new Blob([buffer], { type: "application/zip" }),
         "microstockguru-poster-set-jpg.zip",
+      );
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  const exportOutlinedSvg = async () => {
+    setExporting(true);
+    setOutlineMessage("");
+    try {
+      const font = await loadPosterFont();
+      const svg = renderSvg(outlineSceneText(buildPatternScene(recipe), font));
+      downloadBlob(
+        new Blob([svg], { type: "image/svg+xml;charset=utf-8" }),
+        `poster-${recipe.seed}-outlined.svg`,
+      );
+      setOutlineMessage("Outlined SVG downloaded.");
+    } catch (error) {
+      setOutlineMessage(
+        error instanceof Error ? error.message : "Export failed.",
       );
     } finally {
       setExporting(false);
@@ -336,6 +359,27 @@ export function PosterStudio() {
       }
       right={
         <div className="space-y-3">
+          <section className="space-y-2 rounded-xl border bg-card p-3">
+            <h2 className="text-sm font-semibold">Outlined SVG</h2>
+            <Button
+              className="w-full"
+              size="sm"
+              variant="outline"
+              disabled={exporting}
+              onClick={() => void exportOutlinedSvg()}
+            >
+              Export outlined SVG
+            </Button>
+            <p className="text-[10px] text-muted-foreground">
+              Text becomes vector paths: marketplace-safe and editable in
+              Illustrator. Uses Bebas Neue (OFL).
+            </p>
+            {outlineMessage ? (
+              <p className="text-xs text-muted-foreground" role="status">
+                {outlineMessage}
+              </p>
+            ) : null}
+          </section>
           <SaveDesign studio="poster" />
           <ExportPanel />
         </div>

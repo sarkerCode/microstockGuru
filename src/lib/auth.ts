@@ -38,6 +38,9 @@ function createAuth() {
       },
     },
     plugins: [admin(), nextCookies()],
+    // Shared Upstash limits live in the route handler (lib/auth-rate-limit.ts);
+    // Better Auth's per-instance memory store would not be shared on Vercel.
+    rateLimit: { enabled: false },
   });
 }
 

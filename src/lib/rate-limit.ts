@@ -29,7 +29,7 @@ export function rateLimitConfig(
   return { url: url.replace(/\/+$/, ""), token };
 }
 
-type RateLimitDependencies = {
+export type RateLimitDependencies = {
   config?: RateLimitConfig | null;
   fetchImpl?: typeof fetch;
   now?: () => number;

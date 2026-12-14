@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: G7
+- Current step: G8
 - Phase gate: none
 
 ## Steps
@@ -98,7 +98,7 @@
 | G4b | Sign-in and sign-out | done | 84049d2 | | | Sign-in form + header link; sign-out wired in G6 with session UI; axe e2e |
 | G5 | Email verification + reset | done | a1ba603 | | | Resend-backed verification/reset emails with escaped templates; /verify-email, /reset-password/[token], /forgot-password pages; single-use expiry is Better Auth's default |
 | G6 | Session guards + layouts | done | dfa6472 | | | `requireUser`/`requireVerifiedUser`/`requireAdmin`; `src/proxy.ts` optimistic cookie redirect; account + admin pages; 403 view for non-admins (status stays 200 until authInterrupts is stable) |
-| G7 | | todo | | | | |
+| G7 | Rate limits | done | 7c97651 | | | Shared-store limits on auth routes (sign-in 10/5min, sign-up/reset 5/15min, rest 60/min per IP); Better Auth's memory limiter disabled; unit tested |
 | G8 | | todo | | | | |
 | G9 | | todo | | | | |
 | G10 | | todo | | | | |

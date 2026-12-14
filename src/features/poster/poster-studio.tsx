@@ -9,6 +9,7 @@ import { SliderRow } from "@/components/studio/slider-row";
 import { StudioShell } from "@/components/studio/studio-shell";
 import { Button } from "@/components/ui/button";
 import { coordinatedSet } from "@/engine/poster/set";
+import { randomizePalette, swapPalette } from "@/features/poster/colors";
 import { buildPatternScene } from "@/features/pattern/build-scene";
 import {
   POSTER_CATEGORIES,
@@ -111,6 +112,60 @@ export function PosterStudio() {
             <p className="text-[11px] text-muted-foreground">
               Same palette and layout, unique variants.
             </p>
+          </section>
+
+          <section className="space-y-2 rounded-xl border bg-card p-3">
+            <h2 className="text-sm font-semibold">Colors</h2>
+            <div className="flex flex-wrap gap-1">
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() =>
+                  setRecipe({ ...recipe, palette: swapPalette(recipe.palette) })
+                }
+              >
+                Swap
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() =>
+                  setRecipe({
+                    ...recipe,
+                    palette: randomizePalette(recipe, Date.now()),
+                  })
+                }
+              >
+                Random
+              </Button>
+            </div>
+            <div className="flex flex-wrap gap-1">
+              {recipe.palette.map((color) => (
+                <span
+                  key={color}
+                  title={color}
+                  className="size-5 rounded-full border"
+                  style={{ backgroundColor: color }}
+                />
+              ))}
+            </div>
+          </section>
+
+          <section className="space-y-2 rounded-xl border bg-card p-3">
+            <h2 className="text-sm font-semibold">Layout</h2>
+            <div className="flex flex-wrap gap-1">
+              {(["p1", "p2", "pm"] as const).map((symmetry) => (
+                <Button
+                  key={symmetry}
+                  size="sm"
+                  variant={recipe.symmetry === symmetry ? "default" : "outline"}
+                  aria-pressed={recipe.symmetry === symmetry}
+                  onClick={() => setRecipe({ ...recipe, symmetry })}
+                >
+                  {symmetry}
+                </Button>
+              ))}
+            </div>
           </section>
 
           <ul className="space-y-2">

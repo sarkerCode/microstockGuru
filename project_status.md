@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: K3b
+- Current step: K5
 - Phase gate: none
 
 ## Steps
@@ -134,7 +134,7 @@
 | K2 | Coordinated set | done | 3b7e2cf | | | Deterministic N-variant set (2-8) sharing palette/layout/format with unique seeds and density; engine tested, set strip in the studio |
 | K3a | Editable text layers | done | 782ae40 | | | Text node in the scene graph, canvas + SVG renderers, bounds, recipe kind `text`; layer panel text/size/color controls; poster presets carry a title |
 | K3b | | todo | | | | |
-| K4 | | todo | | | | |
+| K4 | Colors, layout and banner | done | 251c9db | | | Palette swap/random (undoable via the store), symmetry layout buttons, optional banner behind text with its own color; unit tested |
 | K5 | | todo | | | | |
 | K6 | | todo | | | | |
 | K7 | | todo | | | | |

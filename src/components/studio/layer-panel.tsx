@@ -204,6 +204,38 @@ export function LayerPanel() {
                     className="h-5 w-10 rounded border"
                   />
                 </label>
+                <label className="flex items-center gap-2 text-[10px] text-muted-foreground">
+                  <input
+                    type="checkbox"
+                    checked={layer.params.banner === true}
+                    aria-label={`Banner for ${layer.name}`}
+                    onChange={(event) =>
+                      updateLayer(layer.id, {
+                        params: {
+                          ...layer.params,
+                          banner: event.target.checked,
+                        },
+                      })
+                    }
+                  />
+                  Banner
+                  {layer.params.banner === true ? (
+                    <input
+                      type="color"
+                      value={String(layer.params.bannerColor ?? "#f5f5f2")}
+                      aria-label={`Banner color for ${layer.name}`}
+                      onChange={(event) =>
+                        updateLayer(layer.id, {
+                          params: {
+                            ...layer.params,
+                            bannerColor: event.target.value,
+                          },
+                        })
+                      }
+                      className="h-5 w-10 rounded border"
+                    />
+                  ) : null}
+                </label>
               </div>
             ) : null}
           </li>

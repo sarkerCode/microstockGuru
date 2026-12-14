@@ -128,21 +128,38 @@ function layerNodes(layer: RecipeLayer, recipe: Recipe, palette: string[]) {
       layer.params.align === "left" || layer.params.align === "right"
         ? layer.params.align
         : "center";
-    return [
-      {
-        type: "text" as const,
-        x: Number(layer.params.x ?? recipe.tile.w / 2),
-        y: Number(layer.params.y ?? recipe.tile.h * 0.8),
-        text: String(layer.params.text ?? "Text"),
-        fontSize: Math.max(
-          8,
-          Math.min(600, Number(layer.params.fontSize ?? 96)),
-        ),
-        fontFamily: fontStack(layer.params.font),
-        fill: String(layer.params.color ?? palette[0] ?? "#000000"),
-        align,
-      },
-    ];
+    const x = Number(layer.params.x ?? recipe.tile.w / 2);
+    const y = Number(layer.params.y ?? recipe.tile.h * 0.8);
+    const text = String(layer.params.text ?? "Text");
+    const fontSize = Math.max(8, Math.min(600, Number(layer.params.fontSize ?? 96)));
+
+    const nodes: SceneNode[] = [];
+    if (layer.params.banner === true) {
+      const width = text.length * fontSize * 0.6 + fontSize * 0.8;
+      const height = fontSize * 1.4;
+      const left =
+        align === "center" ? x - width / 2 : align === "right" ? x - width : x;
+      nodes.push({
+        type: "rect",
+        x: left,
+        y: y - fontSize * 1.1,
+        w: width,
+        h: height,
+        fill: String(layer.params.bannerColor ?? palette[1] ?? "#ffffff"),
+      });
+    }
+
+    nodes.push({
+      type: "text",
+      x,
+      y,
+      text,
+      fontSize,
+      fontFamily: fontStack(layer.params.font),
+      fill: String(layer.params.color ?? palette[0] ?? "#000000"),
+      align,
+    });
+    return nodes;
   }
   if (layer.kind !== "motif") return [];
 

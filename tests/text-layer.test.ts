@@ -113,6 +113,28 @@ describe("text layers", () => {
     expect(context.fillText).toHaveBeenCalledWith("A & <B>", 10, 20);
   });
 
+  it("draws a banner behind text when enabled", () => {
+    const recipe = recipeSchema.parse({
+      ...DEFAULT_RECIPE,
+      layers: [
+        {
+          ...textLayer,
+          params: { ...textLayer.params, banner: true, bannerColor: "#ffeeaa" },
+        },
+      ],
+    });
+    const group = buildPatternScene(recipe).nodes[0];
+    expect(group.type).toBe("group");
+    if (group.type !== "group") return;
+
+    expect(group.children.map((node) => node.type)).toEqual(["rect", "text"]);
+    const [rect] = group.children;
+    if (rect.type === "rect") {
+      expect(rect.fill).toBe("#ffeeaa");
+      expect(rect.h).toBeGreaterThan(0);
+    }
+  });
+
   it("maps font ids to safe stacks", () => {
     expect(fontStack("serif")).toContain("Georgia");
     expect(fontStack("mono")).toContain("Courier New");

@@ -133,14 +133,14 @@
 | K1 | Preset library | done | 0c50a70 | | | 12 poster presets in 4 categories, 4 formats; `/studio/poster` page + nav; preset/format e2e |
 | K2 | Coordinated set | done | 3b7e2cf | | | Deterministic N-variant set (2-8) sharing palette/layout/format with unique seeds and density; engine tested, set strip in the studio |
 | K3a | Editable text layers | done | 782ae40 | | | Text node in the scene graph, canvas + SVG renderers, bounds, recipe kind `text`; layer panel text/size/color controls; poster presets carry a title |
-| K3b | | todo | | | | |
+| K3b | Text outlining | todo | | | | Needs a font-parsing package and a bundled licensed font; ask the owner |
 | K4 | Colors, layout and banner | done | 251c9db | | | Palette swap/random (undoable via the store), symmetry layout buttons, optional banner behind text with its own color; unit tested |
 | K5 | Year-aware templates | done | 381be48 | | | `{year}` (or an existing 4-digit year) replaced in text layers only; year buttons; layout/palette untouched; unit tested |
 | K6 | Randomize and Make N | done | 78522a2 | | | Deterministic random variants; "Make random" fills the set strip and "Randomize design" applies one immediately; unit tested |
 | K7 | Illustrator-safe SVG | done | 37ae7cf | | | Poster SVG is grouped with no clipPath/mask/image (unit tested); outlined-text variant is K3b |
 | K8 | JPG per design + set | done | 37ae7cf | | | ZIP of 300-DPI JPEGs with stable names + manifest; per-design export via the shared ExportPanel; committed together with K7/K9 |
 | K9 | SVG whole set + manifest | done | 37ae7cf | | | ZIP of one SVG per design + manifest.json; committed together with K7/K8 |
-| K10 | | todo | | | | |
+| K10 | Save posters to gallery | done | 0c5a5a7 | | | SaveDesign takes a studio prop; poster saves with studio `poster`; ownership enforced by the session-based save action |
 | M1 | Sourced event dataset | done | 269449e | b17ea0d | | 50 events across 8 regions with sourceUrl + lastVerified; links unverified offline |
 | M2 | Date engine | done | b17ea0d | 0439356 | | Fixed, nth/last weekday, western+orthodox Easter, Meeus moon phases, tabular Islamic; fixtures 2026-2030 |
 | M3 | Year tabs, month grid and filters | done | cfd3733 | df0619c | | Year tabs, search, region/category/sort, legend toggles, month grid, reset; unit + axe e2e |

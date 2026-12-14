@@ -18,7 +18,7 @@ import { saveDesign } from "@/lib/gallery-actions";
 import { authClient } from "@/lib/auth-client";
 import { useStudio } from "@/store/studio";
 
-export function SaveDesign() {
+export function SaveDesign({ studio = "pattern" }: { studio?: string }) {
   const recipe = useStudio((state) => state.recipe);
   const { data: session, isPending } = authClient.useSession();
   const [title, setTitle] = useState("");
@@ -45,7 +45,7 @@ export function SaveDesign() {
       const result = await saveDesign({
         title: title || recipe.meta.name,
         recipe,
-        studio: "pattern",
+        studio,
         visibility,
       });
       setMessage(

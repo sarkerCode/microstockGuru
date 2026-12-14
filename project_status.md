@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: M4 (next)
+- Current step: M5
 - Phase gate: none
 
 ## Steps
@@ -144,7 +144,7 @@
 | M1 | Sourced event dataset | done | 269449e | b17ea0d | | 50 events across 8 regions with sourceUrl + lastVerified; links unverified offline |
 | M2 | Date engine | done | b17ea0d | 0439356 | | Fixed, nth/last weekday, western+orthodox Easter, Meeus moon phases, tabular Islamic; fixtures 2026-2030 |
 | M3 | Year tabs, month grid and filters | done | cfd3733 | df0619c | | Year tabs, search, region/category/sort, legend toggles, month grid, reset; unit + axe e2e |
-| M4 | | todo | | | | |
+| M4 | Event cards with score and timeline | done | 732c26a | | | Score, countdown, shoot/upload state badges and a 90-day timeline bar per event; pure engine tested |
 | M5 | | todo | | | | |
 | M6 | | todo | | | | |
 | M7 | | todo | | | | |

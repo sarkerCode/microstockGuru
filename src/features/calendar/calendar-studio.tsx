@@ -13,6 +13,14 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { CALENDAR_EVENTS } from "@/engine/calendar/events";
+import type { CalendarDate } from "@/engine/calendar/dates";
+import {
+  countdown,
+  eventScore,
+  eventWindows,
+  windowSegments,
+  windowState,
+} from "@/engine/calendar/score";
 import {
   ALL_CATEGORIES,
   ALL_REGIONS,
@@ -64,7 +72,7 @@ const CATEGORY_DOTS: Record<CalendarCategory, string> = {
 
 const YEARS = [2026, 2027, 2028, 2029, 2030];
 
-export function CalendarStudio() {
+export function CalendarStudio({ today }: { today: CalendarDate }) {
   const [year, setYear] = useState(YEARS[0]);
   const [filters, setFilters] = useState<CalendarFilters>(DEFAULT_FILTERS);
 
@@ -91,7 +99,8 @@ export function CalendarStudio() {
         </h1>
         <p className="text-sm text-muted-foreground">
           Plan stock designs around commercial events. {CALENDAR_EVENTS.length}{" "}
-          sourced events · {visible.length} shown in {year}.
+          sourced events · {visible.length} shown in {year}. Bars cover the 90
+          days before each event: shoot (green) then upload (red).
         </p>
       </header>
 
@@ -231,22 +240,75 @@ export function CalendarStudio() {
                     {items.length}
                   </span>
                 </h2>
-                <ul className="space-y-1">
-                  {items.map(({ event, date }) => (
-                    <li
-                      key={`${event.id}-${date.month}-${date.day}`}
-                      className="flex items-start gap-2 text-xs"
-                    >
-                      <span className="w-5 shrink-0 text-right font-mono text-muted-foreground">
-                        {date.day}
-                      </span>
-                      <span
-                        aria-hidden
-                        className={`mt-1 size-1.5 shrink-0 rounded-full ${CATEGORY_DOTS[event.category]}`}
-                      />
-                      <span className="min-w-0">{event.name}</span>
-                    </li>
-                  ))}
+                <ul className="space-y-1.5">
+                  {items.map(({ event, date }) => {
+                    const windows = eventWindows(event, year);
+                    const state = windowState(windows, today);
+                    const days = countdown(today, date);
+                    const segments = windowSegments(windows);
+                    const score = eventScore(event);
+
+                    return (
+                      <li
+                        key={`${event.id}-${date.month}-${date.day}`}
+                        className="space-y-1 text-xs"
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className="w-5 shrink-0 text-right font-mono text-muted-foreground">
+                            {date.day}
+                          </span>
+                          <span
+                            aria-hidden
+                            className={`size-1.5 shrink-0 rounded-full ${CATEGORY_DOTS[event.category]}`}
+                          />
+                          <span className="min-w-0 flex-1 truncate">
+                            {event.name}
+                          </span>
+                          {state === "shoot" ? (
+                            <span className="rounded-full bg-primary/15 px-1.5 text-[9px] text-primary">
+                              shoot
+                            </span>
+                          ) : null}
+                          {state === "upload" ? (
+                            <span className="rounded-full bg-destructive/10 px-1.5 text-[9px] text-destructive">
+                              upload
+                            </span>
+                          ) : null}
+                          <span
+                            className="rounded bg-secondary px-1 text-[9px] text-secondary-foreground"
+                            title="Commercial score"
+                          >
+                            {score}
+                          </span>
+                        </div>
+                        <div className="ml-7 flex items-center gap-2 text-[10px] text-muted-foreground">
+                          <span>
+                            {days === 0
+                              ? "today"
+                              : days > 0
+                                ? `${days} days left`
+                                : `${-days} days ago`}
+                          </span>
+                          <span className="relative ml-auto h-1 w-16 overflow-hidden rounded-full bg-muted">
+                            <span
+                              className="absolute inset-y-0 bg-primary/50"
+                              style={{
+                                left: `${(segments.shoot.start / 90) * 100}%`,
+                                width: `${(segments.shoot.width / 90) * 100}%`,
+                              }}
+                            />
+                            <span
+                              className="absolute inset-y-0 bg-destructive/60"
+                              style={{
+                                left: `${(segments.upload.start / 90) * 100}%`,
+                                width: `${(segments.upload.width / 90) * 100}%`,
+                              }}
+                            />
+                          </span>
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ul>
               </section>
             ),

@@ -66,6 +66,22 @@ describe.skipIf(!url)("admin changes (integration)", () => {
     expect(ban.ok).toBe(false);
   });
 
+  it("refuses role changes from a non-admin actor", async () => {
+    const { getDb } = await import("@/db");
+    const { user } = await import("@/db/schema");
+    const db = getDb();
+
+    // `actor` was demoted to "user" in the previous test.
+    const attempt = await changeUserRole(db, actor, bystander, "admin");
+    expect(attempt).toEqual({ ok: false, error: "Forbidden" });
+
+    const [row] = await db
+      .select({ role: user.role })
+      .from(user)
+      .where(eq(user.id, bystander));
+    expect(row.role).toBe("user");
+  });
+
   it("revokes sessions when a user is banned", async () => {
     const { getDb } = await import("@/db");
     const { session, user } = await import("@/db/schema");
@@ -78,7 +94,8 @@ describe.skipIf(!url)("admin changes (integration)", () => {
       expiresAt: new Date(Date.now() + 86_400_000),
     });
 
-    expect(await changeUserBan(db, actor, bystander, true)).toEqual({ ok: true });
+    // `target` is the remaining admin at this point.
+    expect(await changeUserBan(db, target, bystander, true)).toEqual({ ok: true });
     const remaining = await db
       .select({ id: session.id })
       .from(session)
@@ -91,6 +108,6 @@ describe.skipIf(!url)("admin changes (integration)", () => {
       .where(eq(user.id, bystander));
     expect(row.banned).toBe(true);
 
-    expect(await changeUserBan(db, actor, bystander, false)).toEqual({ ok: true });
+    expect(await changeUserBan(db, target, bystander, false)).toEqual({ ok: true });
   });
 });

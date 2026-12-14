@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: G11
+- Current step: H1
 - Phase gate: none
 
 ## Steps
@@ -102,7 +102,7 @@
 | G8 | First admin | done | d1b1ebc | | | `scripts/grant-admin.mjs <email>`; email is runtime-only and never committed; test asserts no address in the script |
 | G9 | Account page + deletion | done | 9d681ab | | | Profile name update; account deletion via Better Auth; `audit_log.actor_id` is ON DELETE SET NULL so any deletion path anonymizes; integration test against Neon passed |
 | G10 | Admin user list | done | feccb86 | | | User table with promote/demote and ban/unban server actions; last admin protected; every change audited; ban revokes sessions; integration test passed |
-| G11 | | todo | | | | |
+| G11 | Escalation tests | done | d33502d | | | Impersonation endpoints return 403 at the route; admin core re-checks the actor's role in the DB; tests for escalation, smuggled role fields, session revocation |
 | G12 | Minimal legal docs | done | 0a46393 | 269449e | | Terms, privacy, retention/erasure in docs/legal; contact placeholder filled at deploy |
 | H1 | | todo | | | | |
 | H2 | | todo | | | | |

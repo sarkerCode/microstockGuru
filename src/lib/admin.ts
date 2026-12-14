@@ -17,6 +17,16 @@ async function adminCount(db: Db): Promise<number> {
   return Number(row?.value ?? 0);
 }
 
+/** Defense in depth: the caller's role is re-read from the database. */
+async function actorIsAdmin(db: Db, actorId: string): Promise<boolean> {
+  const [actor] = await db
+    .select({ role: user.role })
+    .from(user)
+    .where(eq(user.id, actorId))
+    .limit(1);
+  return actor?.role === "admin";
+}
+
 /**
  * Role changes come from a server action that reads the actor from the
  * session; `actorId` is never taken from client input.
@@ -27,6 +37,10 @@ export async function changeUserRole(
   targetId: string,
   nextRole: "user" | "admin",
 ): Promise<AdminChangeResult> {
+  if (!(await actorIsAdmin(db, actorId))) {
+    return { ok: false, error: "Forbidden" };
+  }
+
   const [target] = await db
     .select({ id: user.id, role: user.role })
     .from(user)
@@ -58,6 +72,10 @@ export async function changeUserBan(
   targetId: string,
   banned: boolean,
 ): Promise<AdminChangeResult> {
+  if (!(await actorIsAdmin(db, actorId))) {
+    return { ok: false, error: "Forbidden" };
+  }
+
   const [target] = await db
     .select({ id: user.id, role: user.role })
     .from(user)

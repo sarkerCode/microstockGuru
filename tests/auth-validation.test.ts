@@ -41,4 +41,19 @@ describe("auth validation", () => {
     });
     expect(errors).toEqual({ password: "Enter your password" });
   });
+
+  it("drops smuggled role or userId fields", () => {
+    const { data } = fieldErrors(signUpSchema, {
+      name: "Ada",
+      email: "ada@example.com",
+      password: "longenough",
+      role: "admin",
+      userId: "someone-else",
+    });
+    expect(data).toEqual({
+      name: "Ada",
+      email: "ada@example.com",
+      password: "longenough",
+    });
+  });
 });

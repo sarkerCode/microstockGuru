@@ -4,7 +4,20 @@ import {
   EmailNotConfiguredError,
   emailConfig,
   sendEmail,
+  type MailTransport,
 } from "@/lib/email";
+
+const RESEND_CONFIG = {
+  kind: "resend" as const,
+  apiKey: "key_test",
+  from: "Guru <no-reply@example.com>",
+};
+
+const GMAIL_CONFIG = {
+  kind: "gmail" as const,
+  user: "owner@gmail.com",
+  pass: "app-password",
+};
 
 function jsonResponse(payload: unknown, status = 200) {
   return new Response(JSON.stringify(payload), {
@@ -14,12 +27,24 @@ function jsonResponse(payload: unknown, status = 200) {
 }
 
 describe("email sender", () => {
-  it("reads configuration only when both values exist", () => {
+  it("prefers Gmail when configured", () => {
     expect(emailConfig({})).toBeNull();
     expect(emailConfig({ RESEND_API_KEY: "key" })).toBeNull();
     expect(
-      emailConfig({ RESEND_API_KEY: "key", EMAIL_FROM: "from@example.com" }),
-    ).toEqual({ apiKey: "key", from: "from@example.com" });
+      emailConfig({
+        RESEND_API_KEY: "key_test",
+        EMAIL_FROM: "Guru <no-reply@example.com>",
+      }),
+    ).toEqual(RESEND_CONFIG);
+    expect(
+      emailConfig({
+        RESEND_API_KEY: "key",
+        EMAIL_FROM: "from@example.com",
+        GMAIL_USER: "owner@gmail.com",
+        GMAIL_APP_PASSWORD: "app-password",
+      }),
+    ).toEqual(GMAIL_CONFIG);
+    expect(emailConfig({ GMAIL_USER: "owner@gmail.com" })).toBeNull();
   });
 
   it("fails clearly when not configured", async () => {
@@ -29,6 +54,33 @@ describe("email sender", () => {
         { config: null },
       ),
     ).rejects.toBeInstanceOf(EmailNotConfiguredError);
+  });
+
+  it("sends through Gmail SMTP", async () => {
+    const transport: MailTransport = {
+      sendMail: vi.fn().mockResolvedValue({ messageId: "<abc@gmail.com>" }),
+    };
+
+    const result = await sendEmail(
+      {
+        to: "user@example.com",
+        subject: "Verify",
+        html: "<p>Hi</p>",
+        text: "Hi",
+        replyTo: "support@example.com",
+      },
+      { config: GMAIL_CONFIG, transport },
+    );
+
+    expect(result).toEqual({ id: "<abc@gmail.com>" });
+    expect(transport.sendMail).toHaveBeenCalledWith({
+      from: "owner@gmail.com",
+      to: ["user@example.com"],
+      subject: "Verify",
+      html: "<p>Hi</p>",
+      text: "Hi",
+      replyTo: "support@example.com",
+    });
   });
 
   it("posts to Resend with bearer auth and normalized recipients", async () => {
@@ -43,10 +95,7 @@ describe("email sender", () => {
         text: "Hi",
         replyTo: "support@example.com",
       },
-      {
-        config: { apiKey: "key_test", from: "Guru <no-reply@example.com>" },
-        fetchImpl,
-      },
+      { config: RESEND_CONFIG, fetchImpl },
     );
 
     expect(result).toEqual({ id: "msg_123" });
@@ -73,7 +122,7 @@ describe("email sender", () => {
 
     await sendEmail(
       { to: ["a@example.com", "b@example.com"], subject: "Hi", html: "Hi" },
-      { config: { apiKey: "key", from: "from@example.com" }, fetchImpl },
+      { config: RESEND_CONFIG, fetchImpl },
     );
 
     const [, init] = fetchImpl.mock.calls[0];
@@ -90,19 +139,19 @@ describe("email sender", () => {
     await expect(
       sendEmail(
         { to: "user@example.com", subject: "Hi", html: "Hi" },
-        { config: { apiKey: "key", from: "from@example.com" }, fetchImpl },
+        { config: RESEND_CONFIG, fetchImpl },
       ),
     ).rejects.toThrow("Resend rejected the email (HTTP 422)");
   });
 
-  it("rejects a response without a message id", async () => {
+  it("rejects a Resend response without a message id", async () => {
     const fetchImpl = vi.fn<typeof fetch>();
     fetchImpl.mockResolvedValue(jsonResponse({}));
 
     await expect(
       sendEmail(
         { to: "user@example.com", subject: "Hi", html: "Hi" },
-        { config: { apiKey: "key", from: "from@example.com" }, fetchImpl },
+        { config: RESEND_CONFIG, fetchImpl },
       ),
     ).rejects.toThrow("missing a message id");
   });

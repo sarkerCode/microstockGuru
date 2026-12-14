@@ -12,6 +12,8 @@ const serverSchema = z.object({
   BETTER_AUTH_URL: z.string().url().optional(),
   RESEND_API_KEY: z.string().min(1).optional(),
   EMAIL_FROM: z.string().min(1).optional(),
+  GMAIL_USER: z.string().min(1).optional(),
+  GMAIL_APP_PASSWORD: z.string().min(1).optional(),
   UPSTASH_REDIS_REST_URL: z.string().url().optional(),
   UPSTASH_REDIS_REST_TOKEN: z.string().min(1).optional(),
   TURNSTILE_SECRET_KEY: z.string().min(1).optional(),

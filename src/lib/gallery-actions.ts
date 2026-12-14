@@ -24,12 +24,11 @@ export async function saveDesign(input: DesignInput) {
   return result;
 }
 
-export async function deleteDesignAction(id: string) {
+export async function deleteDesignAction(id: string): Promise<void> {
   const session = await requireUser();
   const deleted = await deleteDesign(getDb(), session.user.id, id);
   if (deleted) {
     revalidatePath("/gallery");
     revalidatePath("/account/designs");
   }
-  return deleted;
 }

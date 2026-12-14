@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
 import { AccountSettings } from "@/features/auth/account-settings";
@@ -37,14 +38,13 @@ export default async function AccountPage() {
           )}
         </p>
         <p className="text-xs text-muted-foreground">
-          Profile editing and account deletion arrive with G9.
+          <Link href="/account/designs" className="underline underline-offset-4">
+            My saved designs
+          </Link>
         </p>
       </div>
       <div className="rounded-xl border bg-card p-4">
-        <AccountSettings
-          name={session.user.name}
-          email={session.user.email}
-        />
+        <AccountSettings name={session.user.name} email={session.user.email} />
       </div>
     </div>
   );

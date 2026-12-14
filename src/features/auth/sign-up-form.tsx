@@ -6,12 +6,14 @@ import { useState, type ChangeEvent, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { TurnstileWidget } from "@/components/turnstile-widget";
 import { fieldErrors, signUpSchema } from "@/features/auth/validation";
 import { authClient } from "@/lib/auth-client";
 
 type Values = { name: string; email: string; password: string };
 
 const EMPTY: Values = { name: "", email: "", password: "" };
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 export function SignUpForm() {
   const [values, setValues] = useState<Values>(EMPTY);
@@ -19,6 +21,7 @@ export function SignUpForm() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [created, setCreated] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
 
   const update =
     (field: keyof Values) => (event: ChangeEvent<HTMLInputElement>) => {
@@ -31,10 +34,19 @@ export function SignUpForm() {
     setErrors(parsed.errors);
     setMessage("");
     if (!parsed.data) return;
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      setMessage("Complete the verification first.");
+      return;
+    }
 
     setBusy(true);
     try {
-      const { error } = await authClient.signUp.email(parsed.data);
+      const { error } = await authClient.signUp.email({
+        ...parsed.data,
+        fetchOptions: turnstileToken
+          ? { headers: { "x-captcha-response": turnstileToken } }
+          : undefined,
+      });
       if (error) {
         setMessage(error.message ?? "Sign-up failed. Try again.");
         return;
@@ -123,6 +135,13 @@ export function SignUpForm() {
           <p className="text-xs text-muted-foreground">At least 8 characters.</p>
         )}
       </div>
+
+      {TURNSTILE_SITE_KEY ? (
+        <TurnstileWidget
+          siteKey={TURNSTILE_SITE_KEY}
+          onToken={setTurnstileToken}
+        />
+      ) : null}
 
       {message ? (
         <p className="text-xs text-destructive" role="alert">

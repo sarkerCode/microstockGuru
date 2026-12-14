@@ -16,6 +16,7 @@ import {
 } from "@/lib/designs";
 import { rateLimit } from "@/lib/rate-limit";
 import { requireUser } from "@/lib/session";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 const SAVE_RULE = { limit: 20, windowMs: 60_000 };
 
@@ -54,6 +55,7 @@ export async function toggleFavoriteAction(designId: string): Promise<boolean> {
 export async function reportDesignAction(
   designId: string,
   reason: string,
+  turnstileToken?: string | null,
 ): Promise<{ ok: boolean; error?: string }> {
   const session = await requireUser();
   const limited = await rateLimit(`report:${session.user.id}`, {
@@ -68,6 +70,9 @@ export async function reportDesignAction(
   if (trimmed.length < 3 || trimmed.length > 500) {
     return { ok: false, error: "Describe the problem in 3-500 characters." };
   }
+
+  const check = await verifyTurnstile(turnstileToken);
+  if (!check.ok) return { ok: false, error: check.error };
 
   const db = getDb();
   const row = await getDesign(db, designId);

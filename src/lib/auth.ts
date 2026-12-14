@@ -1,7 +1,7 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
-import { admin } from "better-auth/plugins";
+import { admin, captcha } from "better-auth/plugins";
 
 import { getDb } from "@/db";
 import * as schema from "@/db/schema";
@@ -9,6 +9,8 @@ import { sendEmail } from "@/lib/email";
 import { passwordResetEmail, verificationEmail } from "@/lib/email-templates";
 
 function createAuth() {
+  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+
   return betterAuth({
     secret: process.env.BETTER_AUTH_SECRET,
     baseURL: process.env.BETTER_AUTH_URL ?? process.env.NEXT_PUBLIC_SITE_URL,
@@ -37,7 +39,21 @@ function createAuth() {
         });
       },
     },
-    plugins: [admin(), nextCookies()],
+    plugins: [
+      admin(),
+      // Enforced only when a secret is configured; the sign-up form renders
+      // the widget with the matching site key.
+      ...(turnstileSecret
+        ? [
+            captcha({
+              provider: "cloudflare-turnstile",
+              secretKey: turnstileSecret,
+              endpoints: ["/sign-up/email"],
+            }),
+          ]
+        : []),
+      nextCookies(),
+    ],
     // Shared Upstash limits live in the route handler (lib/auth-rate-limit.ts);
     // Better Auth's per-instance memory store would not be shared on Vercel.
     rateLimit: { enabled: false },

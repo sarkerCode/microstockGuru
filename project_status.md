@@ -90,11 +90,11 @@
 | F8 | | done | 0a81259 | 0fde029 | | |
 | F9 | | done | 0a81259 | 8350dbd | | |
 | F10 | | done | 0a81259 | 1ea6578 | | SVG vector-safe unit test |
-| G0 | Email + shared rate limit | done | e3c4478 | 6fa5820 | | Resend + Upstash via REST (no new deps: npm registry unreachable); Turnstile deferred per handoff; mocked unit tests |
+| G0 | Email + shared rate limit | done | e3c4478 | 6fa5820 | | Resend + Upstash via REST (no new deps: npm registry unreachable); Turnstile enabled later once keys were provided; mocked unit tests |
 | G1 | Neon + Drizzle + migrations | done | e315fe5 | b37e979 | | Schema for design/collection/items/favorites/presets/reports; migration committed and applied to Neon; better-auth + resend also installed |
 | G2 | Better Auth config | done | b37e979 | 505abf8 | | Lazy `lib/auth.ts` + `/api/auth/[...all]` route + `lib/auth-client.ts`; `/api/auth/ok` responds in unit test |
 | G3 | Auth schema + audit log | done | 505abf8 | 2b50aae | | user/session/account/verification with admin fields + audit_log; domain-table FKs; migration 0001 applied |
-| G4a | Sign-up | done | 2b50aae | 84049d2 | | Form + zod validation + inline errors + axe e2e; Turnstile deferred; live sign-up email check deferred to G5 |
+| G4a | Sign-up | done | 2b50aae | 84049d2 | | Form + zod validation + inline errors + axe e2e; Turnstile widget on sign-up; live sign-up email check deferred to G5 |
 | G4b | Sign-in and sign-out | done | 84049d2 | a1ba603 | | Sign-in form + header link; sign-out wired in G6 with session UI; axe e2e |
 | G5 | Email verification + reset | done | a1ba603 | dfa6472 | | Resend-backed verification/reset emails with escaped templates; /verify-email, /reset-password/[token], /forgot-password pages; single-use expiry is Better Auth's default |
 | G6 | Session guards + layouts | done | dfa6472 | 7c97651 | | `requireUser`/`requireVerifiedUser`/`requireAdmin`; `src/proxy.ts` optimistic cookie redirect; account + admin pages; 403 view for non-admins (status stays 200 until authInterrupts is stable) |
@@ -112,7 +112,7 @@
 | H6 | Remix from gallery | done | d9f027e | 7721d2f | | Remix button loads the recipe into the studio store; committed together with H7 |
 | H7 | Share page | done | d9f027e | 7721d2f | | `/d/[id]` with recipe-only preview, owner badge, visibility enforced (private answers 404) |
 | H8 | Collections | done | 7721d2f | 60bc105 | | Collections page (create/delete/list), add-to-collection from share page; ownership enforced; committed together with H4/H9 |
-| H9 | Design reporting | done | 7721d2f | 60bc105 | | Report form on share page, rate limited (5/10 min), validated reason; Turnstile deferred; queue UI is I1 |
+| H9 | Design reporting | done | 7721d2f | 60bc105 | | Report form on share page, rate limited (5/10 min), validated reason; Turnstile on reports; queue UI is I1 |
 | I1 | Moderation queue | done | 60bc105 | dd3880f | | Reports + hidden designs in /admin/moderation; hide/restore/remove audited; hidden designs excluded from the public gallery; integration test |
 | I2 | System preset management | done | dd3880f | a8f361a | | /admin/presets JSON import (validated, max 100) and delete; system presets only; audited |
 | I3 | User detail, audit and stats | done | a8f361a | 3336864 | | Stats on /admin; user detail with designs + audit trail; /admin/audit viewer; adminStats integration tested |

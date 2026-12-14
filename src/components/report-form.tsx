@@ -4,13 +4,17 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { TurnstileWidget } from "@/components/turnstile-widget";
 import { reportDesignAction } from "@/lib/gallery-actions";
+
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 export function ReportForm({ designId }: { designId: string }) {
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
 
   if (!open) {
     return (
@@ -28,7 +32,11 @@ export function ReportForm({ designId }: { designId: string }) {
         setBusy(true);
         setMessage("");
         try {
-          const result = await reportDesignAction(designId, reason);
+          const result = await reportDesignAction(
+            designId,
+            reason,
+            turnstileToken,
+          );
           setMessage(result.ok ? "Report sent to the moderators." : (result.error ?? "Could not send the report."));
           if (result.ok) setReason("");
         } finally {
@@ -47,6 +55,9 @@ export function ReportForm({ designId }: { designId: string }) {
         onChange={(event) => setReason(event.target.value)}
         placeholder="Copyright, offensive content, spam..."
       />
+      {TURNSTILE_SITE_KEY ? (
+        <TurnstileWidget siteKey={TURNSTILE_SITE_KEY} onToken={setTurnstileToken} />
+      ) : null}
       <div className="flex items-center gap-2">
         <Button type="submit" size="sm" variant="outline" disabled={busy}>
           {busy ? "Sending..." : "Send report"}

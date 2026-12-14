@@ -21,10 +21,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import { CALENDAR_EVENTS } from "@/engine/calendar/events";
 import { daysBetween, formatDate, type CalendarDate } from "@/engine/calendar/dates";
 import { eventKeywords, topKeywords } from "@/engine/calendar/keywords";
 import { eventTitleIdeas } from "@/engine/calendar/titles";
+import {
+  imagePrompt,
+  PROMPT_PLATFORMS,
+  PROMPT_STYLES,
+  type PromptStyle,
+} from "@/engine/calendar/prompts";
 import {
   countdown,
   eventScore,
@@ -91,6 +98,8 @@ export function CalendarStudio({ today }: { today: CalendarDate }) {
   const [selected, setSelected] = useState<DatedEvent | null>(null);
   const [keywordPlatform, setKeywordPlatform] = useState("adobe");
   const [copied, setCopied] = useState(false);
+  const [promptStyle, setPromptStyle] = useState<PromptStyle>("flat-vector");
+  const [promptPlatform, setPromptPlatform] = useState("instagram");
 
   const dated = useMemo(() => resolveYear(CALENDAR_EVENTS, year), [year]);
   const visible = useMemo(() => filterEvents(dated, filters), [dated, filters]);
@@ -129,6 +138,16 @@ export function CalendarStudio({ today }: { today: CalendarDate }) {
   const titleIdeas = selected
     ? eventTitleIdeas(selected.event, selected.date.month)
     : [];
+  const promptAspect =
+    PROMPT_PLATFORMS.find((item) => item.id === promptPlatform)?.aspect ?? "1:1";
+  const prompt = selected
+    ? imagePrompt(
+        selected.event,
+        selected.date.month,
+        promptStyle,
+        promptAspect,
+      )
+    : "";
 
   const copyKeywords = async () => {
     try {
@@ -556,6 +575,66 @@ export function CalendarStudio({ today }: { today: CalendarDate }) {
                     </li>
                   ))}
                 </ul>
+              </div>
+
+              <div className="space-y-1.5">
+                <p className="text-xs text-muted-foreground">AI image prompt</p>
+                <div className="grid grid-cols-2 gap-1">
+                  <Select
+                    value={promptStyle}
+                    onValueChange={(value) =>
+                      setPromptStyle((value ?? "flat-vector") as PromptStyle)
+                    }
+                  >
+                    <SelectTrigger
+                      aria-label="Prompt style"
+                      className="h-7 text-xs"
+                    >
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {PROMPT_STYLES.map((item) => (
+                        <SelectItem key={item.id} value={item.id}>
+                          {item.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <Select
+                    value={promptPlatform}
+                    onValueChange={(value) =>
+                      setPromptPlatform(value ?? "instagram")
+                    }
+                  >
+                    <SelectTrigger
+                      aria-label="Prompt platform"
+                      className="h-7 text-xs"
+                    >
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {PROMPT_PLATFORMS.map((item) => (
+                        <SelectItem key={item.id} value={item.id}>
+                          {item.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <Textarea
+                  readOnly
+                  rows={3}
+                  value={prompt}
+                  aria-label="Generated image prompt"
+                  className="text-[11px]"
+                />
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => void copyText(prompt)}
+                >
+                  Copy prompt
+                </Button>
               </div>
 
               <p className="text-[10px] text-muted-foreground">

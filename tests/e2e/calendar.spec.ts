@@ -17,6 +17,23 @@ test("calendar renders without serious accessibility issues", async ({
   expect(serious).toEqual([]);
 });
 
+test("favorites persist across reloads", async ({ page }) => {
+  await page.goto("/calendar");
+
+  await page
+    .getByRole("button", { name: "Favorite New Year's Day" })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Unfavorite New Year's Day" }),
+  ).toHaveAttribute("aria-pressed", "true");
+
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Unfavorite New Year's Day" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("Next favorite")).toBeVisible();
+});
+
 test("filters compose and reset", async ({ page }) => {
   await page.goto("/calendar");
 

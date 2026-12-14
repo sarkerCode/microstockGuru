@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: M5
+- Current step: M6
 - Phase gate: none
 
 ## Steps
@@ -145,7 +145,7 @@
 | M2 | Date engine | done | b17ea0d | 0439356 | | Fixed, nth/last weekday, western+orthodox Easter, Meeus moon phases, tabular Islamic; fixtures 2026-2030 |
 | M3 | Year tabs, month grid and filters | done | cfd3733 | df0619c | | Year tabs, search, region/category/sort, legend toggles, month grid, reset; unit + axe e2e |
 | M4 | Event cards with score and timeline | done | 732c26a | | | Score, countdown, shoot/upload state badges and a 90-day timeline bar per event; pure engine tested |
-| M5 | | todo | | | | |
+| M5 | Favorites + hero badge | done | 55fbd26 | | | localStorage favorites via useSyncExternalStore, hero card for the next favorite, star toggle; unit + e2e |
 | M6 | | todo | | | | |
 | M7 | | todo | | | | |
 | M8 | | todo | | | | |

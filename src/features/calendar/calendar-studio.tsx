@@ -1,7 +1,7 @@
 "use client";
 
-import { RotateCcw, Search } from "lucide-react";
-import { useMemo, useState } from "react";
+import { RotateCcw, Search, Star } from "lucide-react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,7 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { CALENDAR_EVENTS } from "@/engine/calendar/events";
-import type { CalendarDate } from "@/engine/calendar/dates";
+import { daysBetween, type CalendarDate } from "@/engine/calendar/dates";
 import {
   countdown,
   eventScore,
@@ -34,6 +34,7 @@ import type {
   CalendarCategory,
   CalendarRegion,
 } from "@/engine/calendar/types";
+import { calendarFavorites } from "@/lib/calendar-favorites";
 
 const MONTHS = [
   "January",
@@ -79,6 +80,20 @@ export function CalendarStudio({ today }: { today: CalendarDate }) {
   const dated = useMemo(() => resolveYear(CALENDAR_EVENTS, year), [year]);
   const visible = useMemo(() => filterEvents(dated, filters), [dated, filters]);
   const months = useMemo(() => groupByMonth(visible), [visible]);
+  const favorites = useSyncExternalStore(
+    calendarFavorites.subscribe,
+    calendarFavorites.snapshot,
+    calendarFavorites.serverSnapshot,
+  );
+
+  const hero = useMemo(() => {
+    const starred = dated.filter(({ event }) => favorites.includes(event.id));
+    return (
+      starred.find(({ date }) => daysBetween(today, date) >= 0) ??
+      starred[0] ??
+      null
+    );
+  }, [dated, favorites, today]);
 
   const toggleCategory = (category: CalendarCategory) => {
     setFilters((current) => ({
@@ -103,6 +118,27 @@ export function CalendarStudio({ today }: { today: CalendarDate }) {
           days before each event: shoot (green) then upload (red).
         </p>
       </header>
+
+      {hero ? (
+        <section className="flex flex-wrap items-center gap-3 rounded-xl border bg-card p-3">
+          <Star aria-hidden className="size-4 fill-current text-primary" />
+          <div className="min-w-0 flex-1">
+            <p className="text-[10px] uppercase tracking-wide text-muted-foreground">
+              Next favorite
+            </p>
+            <p className="truncate text-sm font-semibold">{hero.event.name}</p>
+          </div>
+          <span className="text-xs text-muted-foreground">
+            {hero.date.year}-{String(hero.date.month).padStart(2, "0")}-
+            {String(hero.date.day).padStart(2, "0")}
+          </span>
+          <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px]">
+            {daysBetween(today, hero.date) >= 0
+              ? `${daysBetween(today, hero.date)} days left`
+              : `${-daysBetween(today, hero.date)} days ago`}
+          </span>
+        </section>
+      ) : null}
 
       <div className="flex flex-wrap items-center gap-1 rounded-xl border bg-card p-2">
         {YEARS.map((value) => (
@@ -264,6 +300,17 @@ export function CalendarStudio({ today }: { today: CalendarDate }) {
                           <span className="min-w-0 flex-1 truncate">
                             {event.name}
                           </span>
+                          <button
+                            type="button"
+                            aria-pressed={favorites.includes(event.id)}
+                            aria-label={`${favorites.includes(event.id) ? "Unfavorite" : "Favorite"} ${event.name}`}
+                            onClick={() => calendarFavorites.toggle(event.id)}
+                            className="shrink-0 text-muted-foreground hover:text-primary aria-pressed:text-primary"
+                          >
+                            <Star
+                              className={`size-3 ${favorites.includes(event.id) ? "fill-current" : ""}`}
+                            />
+                          </button>
                           {state === "shoot" ? (
                             <span className="rounded-full bg-primary/15 px-1.5 text-[9px] text-primary">
                               shoot

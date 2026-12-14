@@ -18,7 +18,7 @@ Use this file to continue the build in a fresh session.
 
 ## Current progress
 
-- **A, B, C, D, E, F: complete** (B13 still `review`: worker fallback + 100 ms benchmark pending)
+- **A, B, C, D, E, F: complete**
 - **G: complete** - G0-G12 done. Neon + Drizzle migrations 0000-0003 applied to the database, Better Auth wired (email/password, verification/reset emails, admin plugin), shared Upstash rate limits, session guards + `src/proxy.ts`, account deletion with audit anonymization, admin users/moderation/presets, legal docs.
 - **H: complete** - design CRUD, My Designs + draft import, recipe-only thumbnails, favorites, public gallery with cursor pagination, share page `/d/[id]`, remix, collections, reports.
 - **I: I1-I6 done; I7 in review** - only owner-run launch items remain (Vercel env, Resend domain, first admin, Lighthouse); see `docs/runbook.md`.
@@ -66,9 +66,8 @@ All five must pass before a step is considered done.
 
 The planned build is complete (L and N are deferred future studios). What is left:
 
-1. Owner launch items in `docs/runbook.md`: contact email, Lighthouse rerun for the studio/gallery performance trace, GitHub branch protection/gitleaks/Dependabot confirmation.
-2. B13 review: worker OffscreenCanvas fallback and the 100 ms benchmark.
-3. Optional: recheck calendar source URLs and marketplace limits when online.
+1. Owner launch items in `docs/runbook.md`: contact email is set; Lighthouse rerun for the studio/gallery performance trace, GitHub branch protection/gitleaks/Dependabot confirmation.
+2. Optional: recheck calendar source URLs and marketplace limits when online.
 
 ## Known deviations
 

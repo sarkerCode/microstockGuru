@@ -1,22 +1,12 @@
-import type { Scene } from "@/engine/scene";
 import { RenderQueue } from "@/lib/render-queue";
 import { renderScene } from "@/renderers/canvas";
 
-export type RenderRequest = {
-  type: "render";
-  id: string;
-  scene: Scene;
-  format?: "png" | "jpg";
-  quality?: number;
-};
-
-export type CancelRequest = { type: "cancel"; id: string };
-export type RenderResponse = {
-  id: string;
-  blob?: Blob;
-  ms: number;
-  error?: string;
-};
+import {
+  WORKER_UNSUPPORTED_ERROR,
+  type CancelRequest,
+  type RenderRequest,
+  type RenderResponse,
+} from "./protocol";
 
 type WorkerScope = {
   onmessage:
@@ -41,7 +31,7 @@ scope.onmessage = (event) => {
   queue
     .enqueue(data.id, async (signal) => {
       if (typeof OffscreenCanvas === "undefined") {
-        throw new Error("OffscreenCanvas is unavailable");
+        throw new Error(WORKER_UNSUPPORTED_ERROR);
       }
 
       const canvas = new OffscreenCanvas(data.scene.width, data.scene.height);

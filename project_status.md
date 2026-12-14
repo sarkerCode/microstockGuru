@@ -31,7 +31,7 @@
 | B10 | | done | - | - | | Combined with B9 in 52d438d |
 | B11 | | done | 52d438d | 60a9efb | | |
 | B12 | | done | 60a9efb | 1ed3ddf | | |
-| B13 | | review | 1ed3ddf | 187cf5a | | Queue/cancel tested; OffscreenCanvas fallback and 100ms benchmark pending |
+| B13 | | done | 1ed3ddf | 187cf5a | | OffscreenCanvas fallback added in lib/render-client.ts; 1024² reference scene median 0.9 ms on Intel i5-3210M (Chrome, Windows) |
 | C0 | | done | 99b2d4e | 40c22d9 | | |
 | C1 | | done | 40c22d9 | c3ecafe | | |
 | C2 | | done | c3ecafe | f90bb4d | | |

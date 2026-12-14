@@ -4,6 +4,14 @@ import { RotateCcw, Search, Star } from "lucide-react";
 import { useMemo, useState, useSyncExternalStore } from "react";
 
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -13,7 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { CALENDAR_EVENTS } from "@/engine/calendar/events";
-import { daysBetween, type CalendarDate } from "@/engine/calendar/dates";
+import { daysBetween, formatDate, type CalendarDate } from "@/engine/calendar/dates";
 import {
   countdown,
   eventScore,
@@ -29,6 +37,7 @@ import {
   groupByMonth,
   resolveYear,
   type CalendarFilters,
+  type DatedEvent,
 } from "@/engine/calendar/query";
 import type {
   CalendarCategory,
@@ -76,6 +85,7 @@ const YEARS = [2026, 2027, 2028, 2029, 2030];
 export function CalendarStudio({ today }: { today: CalendarDate }) {
   const [year, setYear] = useState(YEARS[0]);
   const [filters, setFilters] = useState<CalendarFilters>(DEFAULT_FILTERS);
+  const [selected, setSelected] = useState<DatedEvent | null>(null);
 
   const dated = useMemo(() => resolveYear(CALENDAR_EVENTS, year), [year]);
   const visible = useMemo(() => filterEvents(dated, filters), [dated, filters]);
@@ -94,6 +104,13 @@ export function CalendarStudio({ today }: { today: CalendarDate }) {
       null
     );
   }, [dated, favorites, today]);
+
+  const selectedWindows = selected
+    ? eventWindows(selected.event, selected.date.year)
+    : null;
+  const selectedState = selectedWindows
+    ? windowState(selectedWindows, today)
+    : null;
 
   const toggleCategory = (category: CalendarCategory) => {
     setFilters((current) => ({
@@ -297,9 +314,13 @@ export function CalendarStudio({ today }: { today: CalendarDate }) {
                             aria-hidden
                             className={`size-1.5 shrink-0 rounded-full ${CATEGORY_DOTS[event.category]}`}
                           />
-                          <span className="min-w-0 flex-1 truncate">
+                          <button
+                            type="button"
+                            className="min-w-0 flex-1 truncate text-left underline-offset-4 hover:underline"
+                            onClick={() => setSelected({ event, date })}
+                          >
                             {event.name}
-                          </span>
+                          </button>
                           <button
                             type="button"
                             aria-pressed={favorites.includes(event.id)}
@@ -362,6 +383,89 @@ export function CalendarStudio({ today }: { today: CalendarDate }) {
           )}
         </div>
       )}
+
+      {selected && selectedWindows ? (
+        <Dialog
+          open
+          onOpenChange={(open) => {
+            if (!open) setSelected(null);
+          }}
+        >
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+              <DialogTitle>{selected.event.name}</DialogTitle>
+              <DialogDescription>
+                {formatDate(selected.date)} · {selected.event.category} · score{" "}
+                {eventScore(selected.event)}
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-3 text-sm">
+              <div className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">
+                <span className="text-muted-foreground">Event</span>
+                <span>{formatDate(selectedWindows.event)}</span>
+                <span className="text-muted-foreground">Shoot</span>
+                <span>
+                  {formatDate(selectedWindows.shootStart)} →{" "}
+                  {formatDate(selectedWindows.uploadStart)}
+                </span>
+                <span className="text-muted-foreground">Upload</span>
+                <span>
+                  {formatDate(selectedWindows.uploadStart)} →{" "}
+                  {formatDate(selectedWindows.uploadEnd)}
+                </span>
+                <span className="text-muted-foreground">Status</span>
+                <span>
+                  {selectedState === "before"
+                    ? "Before the plan"
+                    : selectedState === "shoot"
+                      ? "Shoot window now"
+                      : selectedState === "upload"
+                        ? "Upload window now"
+                        : "Date passed"}
+                </span>
+              </div>
+
+              <div>
+                <p className="text-xs text-muted-foreground">Regions</p>
+                <p className="text-xs">
+                  {selected.event.regions
+                    .map((region) => REGION_LABELS[region])
+                    .join(", ")}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-xs text-muted-foreground">Keywords</p>
+                <div className="mt-1 flex flex-wrap gap-1">
+                  {selected.event.keywords.map((keyword) => (
+                    <span
+                      key={keyword}
+                      className="rounded-full border px-2 py-0.5 text-[10px]"
+                    >
+                      {keyword}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <p className="text-[10px] text-muted-foreground">
+                Source checked {selected.event.lastVerified}:{" "}
+                <a
+                  href={selected.event.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  {selected.event.sourceUrl}
+                </a>
+              </p>
+            </div>
+
+            <DialogFooter showCloseButton />
+          </DialogContent>
+        </Dialog>
+      ) : null}
     </div>
   );
 }

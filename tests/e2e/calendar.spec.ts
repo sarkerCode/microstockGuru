@@ -54,3 +54,23 @@ test("filters compose and reset", async ({ page }) => {
   await expect(search).toHaveValue("");
   await expect(page.getByText("Christmas", { exact: true })).toBeVisible();
 });
+
+test("event details open from the keyboard and close with Escape", async ({
+  page,
+}) => {
+  await page.goto("/calendar");
+
+  const trigger = page.getByRole("button", {
+    name: "New Year's Day",
+    exact: true,
+  });
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByText("Upload")).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});

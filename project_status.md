@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: K2
+- Current step: K3a
 - Phase gate: none
 
 ## Steps
@@ -131,7 +131,7 @@
 | J9 | Optional BYOK AI | done | 0a46393 | cfd3733 | | Four providers, direct browser calls, in-memory keys; review APPROVE after fixes (Claude CORS header, exact mirror hashing, Gemini key header) |
 | J10 | Embed metadata + sidecar | done | 124a53c | 0a46393 | | CSV + JSON sidecar; metadata embedded in PNG tEXt and JPEG XMP |
 | K1 | Preset library | done | 0c50a70 | | | 12 poster presets in 4 categories, 4 formats; `/studio/poster` page + nav; preset/format e2e |
-| K2 | | todo | | | | |
+| K2 | Coordinated set | done | 3b7e2cf | | | Deterministic N-variant set (2-8) sharing palette/layout/format with unique seeds and density; engine tested, set strip in the studio |
 | K3a | | todo | | | | |
 | K3b | | todo | | | | |
 | K4 | | todo | | | | |

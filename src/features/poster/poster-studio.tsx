@@ -5,8 +5,10 @@ import { useEffect, useRef, useState } from "react";
 import { ExportPanel } from "@/components/studio/export-panel";
 import { PatternCanvas } from "@/components/studio/pattern-canvas";
 import { SaveDesign } from "@/components/studio/save-design";
+import { SliderRow } from "@/components/studio/slider-row";
 import { StudioShell } from "@/components/studio/studio-shell";
 import { Button } from "@/components/ui/button";
+import { coordinatedSet } from "@/engine/poster/set";
 import { buildPatternScene } from "@/features/pattern/build-scene";
 import {
   POSTER_CATEGORIES,
@@ -56,6 +58,8 @@ export function PosterStudio() {
   const setRecipe = useStudio((state) => state.setRecipe);
   const [category, setCategory] = useState<PosterCategory | "All">("All");
   const [format, setFormat] = useState(POSTER_FORMATS[0].id);
+  const [setSize, setSetSize] = useState(4);
+  const [posterSet, setPosterSet] = useState<Recipe[]>([]);
 
   const presets = POSTER_PRESETS.filter(
     (preset) => category === "All" || preset.category === category,
@@ -85,6 +89,28 @@ export function PosterStudio() {
                 </Button>
               ))}
             </div>
+          </section>
+
+          <section className="space-y-2 rounded-xl border bg-card p-3">
+            <h2 className="text-sm font-semibold">Coordinated set</h2>
+            <SliderRow
+              label="Designs"
+              value={setSize}
+              min={2}
+              max={8}
+              onChange={setSetSize}
+            />
+            <Button
+              className="w-full"
+              size="sm"
+              variant="outline"
+              onClick={() => setPosterSet(coordinatedSet(recipe, setSize))}
+            >
+              Make set
+            </Button>
+            <p className="text-[11px] text-muted-foreground">
+              Same palette and layout, unique variants.
+            </p>
           </section>
 
           <ul className="space-y-2">
@@ -133,6 +159,27 @@ export function PosterStudio() {
           <div className="grid place-items-center rounded-xl border bg-card p-4">
             <PatternCanvas recipe={recipe} />
           </div>
+
+          {posterSet.length > 0 ? (
+            <div className="space-y-2 rounded-xl border bg-card p-3">
+              <p className="text-xs font-medium">
+                Coordinated set ({posterSet.length})
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {posterSet.map((variant) => (
+                  <button
+                    key={variant.seed}
+                    type="button"
+                    onClick={() => setRecipe(variant)}
+                    aria-label={`Open ${variant.meta.name}`}
+                    className="rounded-md border p-1 transition-colors hover:border-ring"
+                  >
+                    <PosterThumb recipe={variant} />
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
           <p className="text-center text-xs text-muted-foreground">
             {recipe.meta.name} · {recipe.tile.w}×{recipe.tile.h}
           </p>

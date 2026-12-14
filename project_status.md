@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: I3
+- Current step: I4
 - Phase gate: none
 
 ## Steps
@@ -115,7 +115,7 @@
 | H9 | Design reporting | done | 7721d2f | | | Report form on share page, rate limited (5/10 min), validated reason; Turnstile deferred; queue UI is I1 |
 | I1 | Moderation queue | done | 60bc105 | | | Reports + hidden designs in /admin/moderation; hide/restore/remove audited; hidden designs excluded from the public gallery; integration test |
 | I2 | System preset management | done | dd3880f | | | /admin/presets JSON import (validated, max 100) and delete; system presets only; audited |
-| I3 | | todo | | | | |
+| I3 | User detail, audit and stats | done | a8f361a | | | Stats on /admin; user detail with designs + audit trail; /admin/audit viewer; adminStats integration tested |
 | I4 | | todo | | | | |
 | I5 | | todo | | | | |
 | I6 | | todo | | | | |

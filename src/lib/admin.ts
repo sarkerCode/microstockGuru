@@ -147,3 +147,29 @@ export async function moderateDesign(
 
   return { ok: true };
 }
+
+export type AdminStats = {
+  users: number;
+  designs: number;
+  publicDesigns: number;
+  openReports: number;
+};
+
+export async function adminStats(db: Db): Promise<AdminStats> {
+  const [[users], [designs], [publicDesigns], [openReports]] = await Promise.all([
+    db.select({ value: count() }).from(user),
+    db.select({ value: count() }).from(design),
+    db
+      .select({ value: count() })
+      .from(design)
+      .where(eq(design.visibility, "public")),
+    db.select({ value: count() }).from(report).where(eq(report.status, "open")),
+  ]);
+
+  return {
+    users: Number(users?.value ?? 0),
+    designs: Number(designs?.value ?? 0),
+    publicDesigns: Number(publicDesigns?.value ?? 0),
+    openReports: Number(openReports?.value ?? 0),
+  };
+}

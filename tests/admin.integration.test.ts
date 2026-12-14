@@ -82,6 +82,17 @@ describe.skipIf(!url)("admin changes (integration)", () => {
     expect(row.role).toBe("user");
   });
 
+  it("reports stats", async () => {
+    const { getDb } = await import("@/db");
+    const { adminStats } = await import("@/lib/admin");
+
+    const stats = await adminStats(getDb());
+    expect(stats.users).toBeGreaterThanOrEqual(1);
+    expect(stats.designs).toBeGreaterThanOrEqual(0);
+    expect(stats.publicDesigns).toBeGreaterThanOrEqual(0);
+    expect(stats.openReports).toBeGreaterThanOrEqual(0);
+  });
+
   it("revokes sessions when a user is banned", async () => {
     const { getDb } = await import("@/db");
     const { session, user } = await import("@/db/schema");

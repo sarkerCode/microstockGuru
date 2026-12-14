@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getDb } from "@/db";
 import { user } from "@/db/schema";
+import { adminStats } from "@/lib/admin";
 import { updateUserBan, updateUserRole } from "@/lib/admin-actions";
 import { requireAdmin } from "@/lib/session";
 
@@ -33,6 +34,8 @@ export default async function AdminPage() {
     .orderBy(desc(user.createdAt))
     .limit(100);
 
+  const stats = await adminStats(getDb());
+
   return (
     <div className="mx-auto w-full max-w-4xl space-y-4 px-4 py-16">
       <header className="space-y-1">
@@ -44,12 +47,20 @@ export default async function AdminPage() {
           first). Every change is audited, and the last admin is protected.
         </p>
         <p className="text-xs text-muted-foreground">
+          {stats.users} users · {stats.designs} designs ({stats.publicDesigns}{" "}
+          public) · {stats.openReports} open reports
+        </p>
+        <p className="text-xs text-muted-foreground">
           <Link href="/admin/moderation" className="underline underline-offset-4">
             Moderation queue
           </Link>{" "}
           ·{" "}
           <Link href="/admin/presets" className="underline underline-offset-4">
             System presets
+          </Link>{" "}
+          ·{" "}
+          <Link href="/admin/audit" className="underline underline-offset-4">
+            Audit log
           </Link>
         </p>
       </header>
@@ -70,6 +81,12 @@ export default async function AdminPage() {
                 <td className="p-2">
                   <p className="font-medium">{item.name}</p>
                   <p className="text-xs text-muted-foreground">{item.email}</p>
+                  <Link
+                    href={`/admin/users/${item.id}`}
+                    className="text-[10px] underline underline-offset-4"
+                  >
+                    detail
+                  </Link>
                 </td>
                 <td className="p-2">
                   <Badge variant={item.role === "admin" ? "default" : "secondary"}>

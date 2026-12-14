@@ -1,6 +1,6 @@
 "use client";
 
-import { RotateCcw, Search, Star } from "lucide-react";
+import { Download, RotateCcw, Search, Star } from "lucide-react";
 import { useMemo, useState, useSyncExternalStore } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -54,6 +54,12 @@ import type {
   CalendarRegion,
 } from "@/engine/calendar/types";
 import { calendarFavorites } from "@/lib/calendar-favorites";
+import {
+  toCalendarCsv,
+  toIcs,
+  toWordHtml,
+} from "@/lib/calendar-export";
+import { downloadBlob } from "@/lib/download";
 
 const MONTHS = [
   "January",
@@ -166,6 +172,27 @@ export function CalendarStudio({ today }: { today: CalendarDate }) {
     }
   };
 
+  const exportFile = (kind: "csv" | "doc" | "ics") => {
+    if (kind === "csv") {
+      downloadBlob(
+        new Blob([toCalendarCsv(visible)], { type: "text/csv;charset=utf-8" }),
+        `microstockguru-${year}-events.csv`,
+      );
+    } else if (kind === "ics") {
+      downloadBlob(
+        new Blob([toIcs(visible, { calendarName: `microstockGuru ${year}` })], {
+          type: "text/calendar;charset=utf-8",
+        }),
+        `microstockguru-${year}-events.ics`,
+      );
+    } else {
+      downloadBlob(
+        new Blob([toWordHtml(visible, year)], { type: "application/msword" }),
+        `microstockguru-${year}-events.doc`,
+      );
+    }
+  };
+
   const toggleCategory = (category: CalendarCategory) => {
     setFilters((current) => ({
       ...current,
@@ -223,6 +250,18 @@ export function CalendarStudio({ today }: { today: CalendarDate }) {
             {value}
           </Button>
         ))}
+        <div className="ml-auto flex items-center gap-1">
+          {(["csv", "doc", "ics"] as const).map((kind) => (
+            <Button
+              key={kind}
+              size="sm"
+              variant="ghost"
+              onClick={() => exportFile(kind)}
+            >
+              <Download /> {kind === "doc" ? "Word" : kind.toUpperCase()}
+            </Button>
+          ))}
+        </div>
       </div>
 
       <div className="grid gap-3 rounded-xl border bg-card p-3 md:grid-cols-[minmax(0,1fr)_180px_160px_auto] md:items-end">

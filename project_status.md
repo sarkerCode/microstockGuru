@@ -109,8 +109,8 @@
 | H3 | Server-rendered thumbnails | done | f3d1b9b | | | SVG from recipe only (no user images); thumbSvg unit tested |
 | H4 | | todo | | | | |
 | H5 | Public gallery + pagination | done | d9f027e | | | Public-only listing with cursor pagination (id tie-breaker); private designs never appear; integration test |
-| H6 | | todo | | | | |
-| H7 | | todo | | | | |
+| H6 | Remix from gallery | done | d9f027e | | | Remix button loads the recipe into the studio store; committed together with H7 |
+| H7 | Share page | done | d9f027e | | | `/d/[id]` with recipe-only preview, owner badge, visibility enforced (private answers 404) |
 | H8 | | todo | | | | |
 | H9 | | todo | | | | |
 | I1 | | todo | | | | |

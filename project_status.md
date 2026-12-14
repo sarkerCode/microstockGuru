@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: G6
+- Current step: G7
 - Phase gate: none
 
 ## Steps
@@ -97,7 +97,7 @@
 | G4a | Sign-up | done | 2b50aae | | | Form + zod validation + inline errors + axe e2e; Turnstile deferred; live sign-up email check deferred to G5 |
 | G4b | Sign-in and sign-out | done | 84049d2 | | | Sign-in form + header link; sign-out wired in G6 with session UI; axe e2e |
 | G5 | Email verification + reset | done | a1ba603 | | | Resend-backed verification/reset emails with escaped templates; /verify-email, /reset-password/[token], /forgot-password pages; single-use expiry is Better Auth's default |
-| G6 | | todo | | | | |
+| G6 | Session guards + layouts | done | dfa6472 | | | `requireUser`/`requireVerifiedUser`/`requireAdmin`; `src/proxy.ts` optimistic cookie redirect; account + admin pages; 403 view for non-admins (status stays 200 until authInterrupts is stable) |
 | G7 | | todo | | | | |
 | G8 | | todo | | | | |
 | G9 | | todo | | | | |

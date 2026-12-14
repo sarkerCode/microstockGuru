@@ -36,3 +36,8 @@ test("sign-in page is accessible and validates", async ({ page }) => {
   await expect(page.getByText("Enter a valid email")).toBeVisible();
   await expect(page.getByText("Enter your password")).toBeVisible();
 });
+
+test("guests are redirected from protected pages", async ({ page }) => {
+  await page.goto("/account");
+  await expect(page).toHaveURL(/\/sign-in\?next=%2Faccount/);
+});

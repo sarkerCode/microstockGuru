@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { AccountMenu } from "@/components/account-menu";
 import { Brand } from "@/components/brand";
 import { NavLink } from "@/components/nav-link";
 import { navItems } from "@/components/nav-items";
@@ -20,14 +21,7 @@ export function SiteHeader() {
 
         <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
-          <Button
-            size="sm"
-            variant="ghost"
-            nativeButton={false}
-            render={<Link href="/sign-in" />}
-          >
-            Sign in
-          </Button>
+          <AccountMenu />
           <Button
             size="sm"
             className="hidden lg:inline-flex"

@@ -1,5 +1,6 @@
 import { desc } from "drizzle-orm";
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { Forbidden } from "@/components/forbidden";
 import { Badge } from "@/components/ui/badge";
@@ -41,6 +42,11 @@ export default async function AdminPage() {
         <p className="text-sm text-muted-foreground">
           Signed in as {session.user.email} · {users.length} users (newest
           first). Every change is audited, and the last admin is protected.
+        </p>
+        <p className="text-xs text-muted-foreground">
+          <Link href="/admin/moderation" className="underline underline-offset-4">
+            Moderation queue
+          </Link>
         </p>
       </header>
 

@@ -1,4 +1,4 @@
-import { and, desc, eq, lt, or } from "drizzle-orm";
+import { and, desc, eq, lt, ne, or } from "drizzle-orm";
 import type { NeonDatabase } from "drizzle-orm/neon-serverless";
 
 import * as schema from "@/db/schema";
@@ -169,6 +169,11 @@ export function decodeCursor(value: string | undefined): DesignCursor | null {
   cursor: DesignCursor | null,
   limit = 24,
 ) {
+  const publicOnly = and(
+    eq(design.visibility, "public"),
+    ne(design.moderationStatus, "rejected"),
+  );
+
   return db
     .select({
       id: design.id,
@@ -181,7 +186,7 @@ export function decodeCursor(value: string | undefined): DesignCursor | null {
     .where(
       cursor
         ? and(
-            eq(design.visibility, "public"),
+            publicOnly,
             or(
               lt(design.createdAt, cursor.createdAt),
               and(
@@ -190,7 +195,7 @@ export function decodeCursor(value: string | undefined): DesignCursor | null {
               ),
             ),
           )
-        : eq(design.visibility, "public"),
+        : publicOnly,
     )
     .orderBy(desc(design.createdAt), desc(design.id))
     .limit(limit + 1);

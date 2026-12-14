@@ -1,7 +1,7 @@
 import { count, eq } from "drizzle-orm";
 import type { NeonDatabase } from "drizzle-orm/neon-serverless";
 
-import { auditLog, session, user } from "@/db/schema";
+import { auditLog, design, report, session, user } from "@/db/schema";
 import * as schema from "@/db/schema";
 import { roleChangeBlocked } from "@/lib/access";
 
@@ -98,6 +98,50 @@ export async function changeUserBan(
       action: banned ? "user.ban" : "user.unban",
       targetType: "user",
       targetId,
+    });
+  });
+
+  return { ok: true };
+}
+
+export type ModerationAction = "hide" | "restore" | "remove";
+
+/** Hide, restore or remove a design and close its reports. Audited. */
+export async function moderateDesign(
+  db: Db,
+  actorId: string,
+  designId: string,
+  action: ModerationAction,
+): Promise<AdminChangeResult> {
+  if (!(await actorIsAdmin(db, actorId))) {
+    return { ok: false, error: "Forbidden" };
+  }
+
+  const [target] = await db
+    .select({ id: design.id })
+    .from(design)
+    .where(eq(design.id, designId))
+    .limit(1);
+  if (!target) return { ok: false, error: "Design not found" };
+
+  await db.transaction(async (tx) => {
+    if (action === "remove") {
+      await tx.delete(design).where(eq(design.id, designId));
+    } else {
+      await tx
+        .update(design)
+        .set({ moderationStatus: action === "hide" ? "rejected" : "approved" })
+        .where(eq(design.id, designId));
+      await tx
+        .update(report)
+        .set({ status: action === "restore" ? "dismissed" : "actioned" })
+        .where(eq(report.designId, designId));
+    }
+    await tx.insert(auditLog).values({
+      actorId,
+      action: `design.${action}`,
+      targetType: "design",
+      targetId: designId,
     });
   });
 

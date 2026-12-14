@@ -24,9 +24,10 @@ Use this file to continue the build in a fresh session.
 - **I: I1-I6 done; I7 in review** - only owner-run launch items remain (Vercel env, Resend domain, first admin, Lighthouse); see `docs/runbook.md`.
 - **J: complete** - J1-J10 done; J9 (BYOK AI) passed an independent review gate.
 - **M: complete** - M1-M11 done: sourced dataset, pure date engine, calendar UI with filters, event cards, favorites, modal, keyword/title/prompt generators, CSV/Word/ICS export, admin event editor.
-- **K: not started** - Poster Studio is the next plan phase.
+- **K: complete** - K1-K10 done (poster presets/formats, coordinated + random sets, text layers with outlining, colors/layout/banner, year templates, whole-set SVG/JPG exports with manifests, save to gallery)
+- L and N are deferred future studios.
 
-Working pages: `/studio/pattern`, `/studio/png`, `/studio/jpg`, `/metadata`, `/calendar`, `/gallery`, `/d/[id]`, `/sign-in`, `/sign-up`, `/account`, `/account/designs`, `/account/collections`, `/admin`, `/admin/moderation`, `/admin/presets`, `/admin/users/[id]`, `/admin/audit`, `/admin/calendar`, `/legal/[slug]`.
+Working pages: `/studio/pattern`, `/studio/png`, `/studio/jpg`, `/studio/poster`, `/metadata`, `/calendar`, `/gallery`, `/d/[id]`, `/sign-in`, `/sign-up`, `/account`, `/account/designs`, `/account/collections`, `/admin`, `/admin/moderation`, `/admin/presets`, `/admin/users/[id]`, `/admin/audit`, `/admin/calendar`, `/legal/[slug]`.
 
 ## Environment
 
@@ -36,10 +37,14 @@ Working pages: `/studio/pattern`, `/studio/png`, `/studio/jpg`, `/metadata`, `/c
 DATABASE_URL, DATABASE_URL_UNPOOLED
 BETTER_AUTH_SECRET, BETTER_AUTH_URL
 RESEND_API_KEY, EMAIL_FROM
+GMAIL_USER, GMAIL_APP_PASSWORD, EMAIL_FROM_NODEMAILER
 NEXT_PUBLIC_SITE_URL
 UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN
+TURNSTILE_SECRET_KEY, NEXT_PUBLIC_TURNSTILE_SITE_KEY
 NEON_* (from neon init)
 ```
+
+Email uses Gmail SMTP when `GMAIL_USER` + `GMAIL_APP_PASSWORD` are set, otherwise Resend.
 
 For local development set `BETTER_AUTH_URL` and `NEXT_PUBLIC_SITE_URL` to `http://localhost:3000`. Keep the production values in Vercel.
 
@@ -59,9 +64,11 @@ All five must pass before a step is considered done.
 
 ## Next step
 
-Only **K (Poster Studio)** remains in the plan: K1 preset library → K2 coordinated sets → K3a text layers → K3b text outlining → K4-K9 controls and whole-set exports → K10 save to gallery. K3b needs a font-parsing package; ask the owner first.
+The planned build is complete (L and N are deferred future studios). What is left:
 
-Owner-only launch items for I7 are in `docs/runbook.md` (Vercel env, Resend domain, first admin, Lighthouse).
+1. Owner launch items in `docs/runbook.md`: contact email, Lighthouse rerun for the studio/gallery performance trace, GitHub branch protection/gitleaks/Dependabot confirmation.
+2. B13 review: worker OffscreenCanvas fallback and the 100 ms benchmark.
+3. Optional: recheck calendar source URLs and marketplace limits when online.
 
 ## Known deviations
 

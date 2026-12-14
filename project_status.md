@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-14
 - Current release: 1.0
-- Current step: H1
+- Current step: H2
 - Phase gate: none
 
 ## Steps
@@ -104,7 +104,7 @@
 | G10 | Admin user list | done | feccb86 | | | User table with promote/demote and ban/unban server actions; last admin protected; every change audited; ban revokes sessions; integration test passed |
 | G11 | Escalation tests | done | d33502d | | | Impersonation endpoints return 403 at the route; admin core re-checks the actor's role in the DB; tests for escalation, smuggled role fields, session revocation |
 | G12 | Minimal legal docs | done | 0a46393 | 269449e | | Terms, privacy, retention/erasure in docs/legal; contact placeholder filled at deploy |
-| H1 | | todo | | | | |
+| H1 | Design CRUD | done | 46c4562 | | | Create/list/get/update/delete with ownership checks, server-side recipe validation + 100 KB cap; save panel in the pattern studio; integration test passed |
 | H2 | | todo | | | | |
 | H3 | | todo | | | | |
 | H4 | | todo | | | | |

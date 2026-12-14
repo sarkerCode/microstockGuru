@@ -11,6 +11,7 @@ import { PaletteEditor } from "@/components/studio/palette-editor";
 import { PatternCanvas } from "@/components/studio/pattern-canvas";
 import { PatternControls } from "@/components/studio/pattern-controls";
 import { PresetBrowser } from "@/components/studio/preset-browser";
+import { SaveDesign } from "@/components/studio/save-design";
 import { StudioShell } from "@/components/studio/studio-shell";
 import { TunePanel } from "@/components/studio/tune-panel";
 import { Button } from "@/components/ui/button";
@@ -217,6 +218,7 @@ export function PatternStudio() {
           <TunePanel />
           <LayerPanel />
           <HistoryPanel />
+          <SaveDesign />
           <ExportPanel />
         </div>
       }

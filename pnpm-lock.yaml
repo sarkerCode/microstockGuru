@@ -228,8 +228,8 @@ importers:
         specifier: 16.5.1
         version: 16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@20.19.43)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       nodemailer:
-        specifier: ^10.6.6
-        version: 10.6.6
+        specifier: ^10.6.7
+        version: 10.6.7
       opentype.js:
         specifier: ^2.0.2
         version: 2.0.2
@@ -3520,8 +3520,8 @@ packages:
     resolution: {integrity: sha512-d5F42lBs2joQkGNrIMVwWvM9wfSqvU/a3Lg+1GJMbNhflgOE6riYjwjkfCyNzNpvblWPeLIUn5Z78Rx6mAGXBg==}
     engines: {node: '>=18'}
 
-  nodemailer@10.6.6:
-    resolution: {integrity: sha512-ExGtgSByaI7csV6iLLlyFGMRo8c9xvVR+p8zvnguI4/ndjIHpAiSlA3mK7G6GGzl6IkCUvdt2ibUnf4SBDOHoA==}
+  nodemailer@10.6.7:
+    resolution: {integrity: sha512-oM3qCUHeOdWD7Y88IymeI/zl33dbg585hKl49e1inGhb5Z9fSOGSdrXXTCkbw6389t6Dhwf369nyF1z2tGnvLQ==}
     engines: {node: '>=20.0.0'}
 
   npm-run-path@4.0.1:
@@ -7107,7 +7107,7 @@ snapshots:
 
   node-releases@2.0.69: {}
 
-  nodemailer@10.6.6: {}
+  nodemailer@10.6.7: {}
 
   npm-run-path@4.0.1:
     dependencies:
